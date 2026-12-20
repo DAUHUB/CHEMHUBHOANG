@@ -1,0 +1,2029 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ChemHub Pro — Bản Cứu Gốc Hóa 10–11 & Nền Tảng VSAT (Chuyên sâu)</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Be Vietnam Pro', 'Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <!-- Google Fonts: Be Vietnam Pro, Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    .dark ::-webkit-scrollbar-thumb { background: #475569; }
+
+    /* Highlight 5 colors */
+    mark.hl-yellow { background-color: #fef08a; color: #1e293b; padding: 0 3px; border-radius: 4px; }
+    mark.hl-green  { background-color: #bbf7d0; color: #14532d; padding: 0 3px; border-radius: 4px; }
+    mark.hl-blue   { background-color: #bfdbfe; color: #1e3a8a; padding: 0 3px; border-radius: 4px; }
+    mark.hl-pink   { background-color: #fbcfe8; color: #831843; padding: 0 3px; border-radius: 4px; }
+    mark.hl-purple { background-color: #e9d5ff; color: #581c87; padding: 0 3px; border-radius: 4px; }
+
+    /* Learning Mode: CORE (Hide deep explanations) */
+    .mode-core .detail-only { display: none !important; }
+
+    /* Learning Mode: ACTIVE RECALL (Cloze Deletion) */
+    .cloze {
+      display: inline-block;
+      transition: all 0.22s ease;
+      border-radius: 5px;
+      padding: 0 4px;
+      font-weight: 600;
+    }
+    .mode-recall .cloze {
+      background-color: #4f46e5;
+      color: transparent !important;
+      text-shadow: 0 0 8px rgba(255, 255, 255, 0.75);
+      cursor: pointer;
+      user-select: none;
+      box-shadow: 0 1px 2px rgba(79,70,229,0.25);
+    }
+    .mode-recall .cloze * { color: transparent !important; }
+    .mode-recall .cloze:hover { background-color: #4338ca; transform: translateY(-1px); }
+    .mode-recall .cloze.revealed {
+      background-color: #e0e7ff;
+      color: #312e81 !important;
+      text-shadow: none;
+      box-shadow: inset 0 0 0 1px #818cf8;
+    }
+    .dark .mode-recall .cloze.revealed {
+      background-color: #312e81;
+      color: #e0e7ff !important;
+    }
+    .mode-recall .cloze.revealed * { color: inherit !important; }
+
+    /* Formula Box */
+    .formula-box {
+      font-family: 'JetBrains Mono', monospace;
+      background: linear-gradient(135deg, #f8fafc 0%, #eef2ff 100%);
+      border-left: 4px solid #4f46e5;
+      padding: 0.75rem 1rem;
+      border-radius: 0.75rem;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: #1e1b4b;
+      margin: 0.65rem 0;
+      overflow-x: auto;
+    }
+    .dark .formula-box {
+      background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+      color: #e0e7ff;
+      border-left-color: #818cf8;
+    }
+
+    /* Semantic Callouts */
+    .callout-nature { background: #eff6ff; border: 1px solid #bfdbfe; border-left: 4px solid #2563eb; border-radius: 0.85rem; padding: 0.9rem 1rem; }
+    .dark .callout-nature { background: rgba(30, 58, 138, 0.22); border-color: rgba(59, 130, 246, 0.35); border-left-color: #60a5fa; }
+
+    .callout-rule { background: #f5f3ff; border: 1px solid #ddd6fe; border-left: 4px solid #7c3aed; border-radius: 0.85rem; padding: 0.9rem 1rem; }
+    .dark .callout-rule { background: rgba(76, 29, 149, 0.22); border-color: rgba(139, 92, 246, 0.35); border-left-color: #a78bfa; }
+
+    .callout-example { background: #ecfdf5; border: 1px solid #a7f3d0; border-left: 4px solid #059669; border-radius: 0.85rem; padding: 0.9rem 1rem; }
+    .dark .callout-example { background: rgba(6, 78, 59, 0.22); border-color: rgba(16, 185, 129, 0.35); border-left-color: #34d399; }
+
+    .callout-trap { background: #fff1f2; border: 1px solid #fecdd3; border-left: 4px solid #e11d48; border-radius: 0.85rem; padding: 0.9rem 1rem; }
+    .dark .callout-trap { background: rgba(136, 19, 55, 0.24); border-color: rgba(244, 63, 94, 0.35); border-left-color: #fb7185; }
+
+    /* Tables */
+    .chem-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+    .chem-table th { background: #f1f5f9; color: #0f172a; font-weight: 700; text-align: left; padding: 0.6rem 0.75rem; border: 1px solid #e2e8f0; }
+    .dark .chem-table th { background: #1e293b; color: #f8fafc; border-color: #334155; }
+    .chem-table td { padding: 0.55rem 0.75rem; border: 1px solid #e2e8f0; vertical-align: top; }
+    .dark .chem-table td { border-color: #334155; }
+    .chem-table tr:nth-child(even) td { background: #f8fafc; }
+    .dark .chem-table tr:nth-child(even) td { background: rgba(30,41,59,0.45); }
+
+    /* Keycap for Flexio */
+    .keycap {
+      display: inline-flex; align-items: center; justify-content: center;
+      font-family: 'JetBrains Mono', monospace; font-size: 0.74rem; font-weight: 700;
+      padding: 0.15rem 0.48rem; border-radius: 0.375rem; border-bottom-width: 3px;
+      margin: 0 2px; box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+    }
+    .key-dark { background: #1e293b; color: #f8fafc; border-color: #0f172a; }
+    .key-shift { background: #f59e0b; color: #1e293b; border-color: #b45309; }
+    .key-alpha { background: #ec4899; color: #ffffff; border-color: #be185d; }
+    .key-blue { background: #2563eb; color: #ffffff; border-color: #1d4ed8; }
+    .key-light { background: #f1f5f9; color: #0f172a; border-color: #cbd5e1; }
+
+    sub, sup { font-size: 0.72em; line-height: 0; position: relative; vertical-align: baseline; }
+    sup { top: -0.45em; }
+    sub { bottom: -0.22em; }
+
+    .accordion-chevron { transition: transform 0.2s ease; }
+    .accordion-open .accordion-chevron { transform: rotate(180deg); }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased transition-colors duration-200">
+
+  <!-- TOP READING PROGRESS BAR -->
+  <div class="fixed top-0 left-0 right-0 h-1 z-50 bg-transparent pointer-events-none">
+    <div id="readingProgressBar" class="h-full bg-gradient-to-r from-indigo-500 via-teal-400 to-cyan-500 transition-all duration-100" style="width: 0%"></div>
+  </div>
+
+  <!-- Mobile Sidebar Backdrop -->
+  <div id="sidebarBackdrop" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-30 hidden lg:hidden" onclick="toggleSidebar(false)"></div>
+
+  <div class="flex min-h-screen">
+    <!-- ==================== LEFT SIDEBAR ==================== -->
+    <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-40 h-screen w-72 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-in-out shrink-0">
+      <!-- Brand -->
+      <div class="p-5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-teal-500 flex items-center justify-center text-white font-extrabold text-lg shadow-md">
+            Ch
+          </div>
+          <div>
+            <h1 class="font-extrabold text-base tracking-tight text-slate-900 dark:text-white leading-tight">ChemHub Pro</h1>
+            <p class="text-[11px] font-semibold text-indigo-600 dark:text-indigo-400">Cứu Gốc 10–11 • Chuyên sâu</p>
+          </div>
+        </div>
+        <button onclick="toggleSidebar(false)" class="lg:hidden p-2 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800" aria-label="Đóng menu">✕</button>
+      </div>
+
+      <!-- Granular Sub-topic Progress Widget -->
+      <div class="p-4 mx-3 mt-4 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/60">
+        <div class="flex items-center justify-between text-xs font-bold mb-1.5">
+          <span class="text-slate-600 dark:text-slate-300">Tiến độ tiểu mục</span>
+          <span id="progressText" class="text-indigo-600 dark:text-indigo-400">0% (0/32)</span>
+        </div>
+        <div class="w-full h-2.5 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+          <div id="progressBar" class="h-full bg-gradient-to-r from-indigo-500 to-teal-400 rounded-full transition-all duration-500" style="width: 0%"></div>
+        </div>
+        <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-2">Tích chọn "Đã nắm vững" ở từng mục nhỏ trong bài học.</p>
+      </div>
+
+      <!-- Navigation -->
+      <nav class="flex-1 overflow-y-auto p-3 space-y-1.5 mt-1">
+        <button onclick="switchTab('lessons')" id="nav-lessons" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-all">
+          <span class="text-lg">📚</span><span>Lộ trình 8 Bài học</span>
+        </button>
+        <button onclick="switchTab('svgs')" id="nav-svgs" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-all">
+          <span class="text-lg">🧪</span><span>9 Sơ đồ SVG Trực quan</span>
+        </button>
+        <button onclick="switchTab('chains')" id="nav-chains" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-all">
+          <span class="text-lg">⛓️</span><span>Chuỗi Phản ứng</span>
+        </button>
+        <button onclick="switchTab('quiz')" id="nav-quiz" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-all">
+          <span class="text-lg">📝</span><span>Ngân hàng Đề VSAT</span>
+        </button>
+        <button onclick="switchTab('calc')" id="nav-calc" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-all">
+          <span class="text-lg">🧮</span><span>Flexio &amp; Lab Tính nhanh</span>
+        </button>
+        <button onclick="switchTab('notes')" id="nav-notes" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-all">
+          <span class="text-lg">🗒️</span><span>Sổ tay &amp; Sao lưu</span>
+        </button>
+      </nav>
+
+      <!-- Footer -->
+      <div class="p-4 border-t border-slate-200 dark:border-slate-800 text-xs text-slate-500 dark:text-slate-400">
+        <p class="font-semibold text-slate-700 dark:text-slate-300">Chuẩn GDPT 2018 &amp; VSAT</p>
+        <p class="mt-0.5">Tự động lưu Offline (localStorage)</p>
+      </div>
+    </aside>
+
+    <!-- ==================== MAIN AREA ==================== -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Sticky Header -->
+      <header class="sticky top-0 z-20 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 flex-1 min-w-[200px]">
+          <button onclick="toggleSidebar(true)" class="lg:hidden p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200" aria-label="Mở menu">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+          <!-- Global Search -->
+          <div class="relative flex-1 max-w-md">
+            <input id="globalSearch" type="text" placeholder="Tìm nhanh: Pauli, ΔrH, Markovnikov, Tollens, IR..." oninput="handleSearch(this.value)" class="w-full pl-9 pr-4 py-2 text-sm rounded-xl bg-slate-100 dark:bg-slate-800 border border-transparent focus:border-indigo-500 focus:bg-white dark:focus:bg-slate-900 outline-none transition-all" />
+            <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+            <div id="searchResults" class="hidden absolute left-0 right-0 mt-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl shadow-xl max-h-80 overflow-y-auto z-50 divide-y divide-slate-100 dark:divide-slate-800"></div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <!-- Slide-over Quick Note Button -->
+          <button onclick="toggleNoteDrawer(true)" class="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-teal-50 dark:bg-teal-950/60 text-teal-700 dark:text-teal-300 border border-teal-200 dark:border-teal-800 hover:bg-teal-100 dark:hover:bg-teal-900/60 transition">
+            <span>📝</span><span class="hidden sm:inline">Ghi chú nhanh</span>
+          </button>
+          <!-- Theme Toggle -->
+          <button id="btnTheme" onclick="toggleTheme()" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-amber-400 hover:bg-slate-200 dark:hover:bg-slate-700 transition" title="Chuyển chế độ Sáng/Tối">
+            <span id="themeIcon">🌙</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- MAIN SECTIONS -->
+      <main class="flex-1 p-4 sm:p-6 lg:p-8 max-w-5xl w-full mx-auto">
+
+        <!-- ==================== TAB 1: 8 DEEP LESSONS ==================== -->
+        <section id="tab-lessons" class="tab-section space-y-5">
+          <!-- Lesson Selector Pills -->
+          <div id="lessonPills" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2"></div>
+
+          <!-- Smart Study Control Bar (Sticky): Learning Modes + Highlight 5 Colors -->
+          <div class="sticky top-[61px] z-10 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border border-slate-200 dark:border-slate-800 rounded-2xl p-3 shadow-sm space-y-2.5">
+            <!-- Row 1: 3 Learning Modes & Recall Controls -->
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="inline-flex p-1 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                <button onclick="setLearningMode('full')" id="mode-full" class="mode-btn px-3 py-1.5 rounded-lg text-xs font-bold transition">📖 Chuyên sâu (Full)</button>
+                <button onclick="setLearningMode('core')" id="mode-core" class="mode-btn px-3 py-1.5 rounded-lg text-xs font-bold transition">⚡ Tóm tắt (Core)</button>
+                <button onclick="setLearningMode('recall')" id="mode-recall" class="mode-btn px-3 py-1.5 rounded-lg text-xs font-bold transition">🧠 Active Recall</button>
+              </div>
+
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <div id="recallActions" class="hidden items-center gap-1.5">
+                  <button onclick="revealAllCloze(true)" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-200 transition">👁️ Hiện tất cả</button>
+                  <button onclick="revealAllCloze(false)" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-300 transition">🙈 Ẩn tất cả</button>
+                </div>
+                <button onclick="toggleAllAccordions(true)" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition">Mở tất cả</button>
+                <button onclick="toggleAllAccordions(false)" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition">Thu gọn</button>
+              </div>
+            </div>
+
+            <!-- Row 2: Highlight 5 Colors + Section Jump Pills -->
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
+              <div class="flex items-center gap-1 flex-wrap">
+                <span class="text-[11px] font-bold text-slate-500 dark:text-slate-400 mr-1">🖍️ Highlight:</span>
+                <button onclick="applyHighlight('hl-yellow')" class="w-6 h-6 rounded-full bg-yellow-300 border border-yellow-500 hover:scale-110 transition" title="Vàng - Trọng tâm"></button>
+                <button onclick="applyHighlight('hl-green')" class="w-6 h-6 rounded-full bg-green-300 border border-green-500 hover:scale-110 transition" title="Xanh lá - Công thức"></button>
+                <button onclick="applyHighlight('hl-blue')" class="w-6 h-6 rounded-full bg-blue-300 border border-blue-500 hover:scale-110 transition" title="Xanh dương - Hiện tượng"></button>
+                <button onclick="applyHighlight('hl-pink')" class="w-6 h-6 rounded-full bg-pink-300 border border-pink-500 hover:scale-110 transition" title="Hồng - Bẫy đề thi"></button>
+                <button onclick="applyHighlight('hl-purple')" class="w-6 h-6 rounded-full bg-purple-300 border border-purple-500 hover:scale-110 transition" title="Tím - Cần xem lại"></button>
+                <button onclick="clearLessonHighlights()" class="ml-1 px-2 py-0.5 rounded-lg text-[11px] font-bold text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-950/50 hover:bg-rose-100 transition">Xóa HL</button>
+              </div>
+              <!-- Sticky Section Jump Pills -->
+              <div id="sectionJumpPills" class="flex items-center gap-1.5 overflow-x-auto max-w-full pb-0.5"></div>
+            </div>
+          </div>
+
+          <!-- Active Lesson Content -->
+          <div id="lessonContainer" class="space-y-4"></div>
+        </section>
+
+        <!-- ==================== TAB 2: 9 SVG DIAGRAMS LIBRARY ==================== -->
+        <section id="tab-svgs" class="tab-section hidden space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h2 class="text-2xl font-extrabold text-slate-900 dark:text-white">9 Sơ đồ Thí nghiệm &amp; Mô phỏng SVG Trực quan</h2>
+              <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Bấm nút giải thích để xem hiện tượng &amp; PTHH. Đặc biệt có <b>Mô phỏng Phổ IR &amp; MS tương tác</b> ở sơ đồ số 7!</p>
+            </div>
+            <select id="svgFilter" onchange="renderSvgLibrary(this.value)" class="px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm font-semibold outline-none">
+              <option value="all">Tất cả 9 Sơ đồ</option>
+              <option value="1">Bài 1: Orbital &amp; Liên kết σ, π</option>
+              <option value="2">Bài 2: Enthalpy &amp; Xúc tác Ea</option>
+              <option value="3">Bài 3: Điều chế &amp; tẩy màu Cl₂</option>
+              <option value="4">Bài 4: Chuẩn độ Acid – Base</option>
+              <option value="5">Bài 5: Vòi phun NH₃</option>
+              <option value="6">Bài 6: Chưng cất, Chiết &amp; Phổ IR/MS</option>
+              <option value="7">Bài 7: C₂H₄/C₂H₂ + Br₂/AgNO₃</option>
+              <option value="8">Bài 8: Nhận biết bộ tứ Hữu cơ</option>
+            </select>
+          </div>
+          <div id="svgLibraryGrid" class="grid grid-cols-1 lg:grid-cols-2 gap-6"></div>
+        </section>
+
+        <!-- ==================== TAB 3: 4 INTERACTIVE REACTION CHAINS ==================== -->
+        <section id="tab-chains" class="tab-section hidden space-y-6">
+          <div>
+            <h2 class="text-2xl font-extrabold text-slate-900 dark:text-white">4 Chuỗi Phản ứng Tương tác (Vô cơ &amp; Hữu cơ)</h2>
+            <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Bấm vào từng <b>mũi tên (1), (2)...</b> để xem PTHH đã cân bằng, điều kiện, loại phản ứng và bẫy đề thi.</p>
+          </div>
+
+          <div class="flex flex-wrap gap-2">
+            <button onclick="renderChain('nitrogen')" id="btnChain-nitrogen" class="chain-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition">1. Vô cơ Nitrogen</button>
+            <button onclick="renderChain('sulfur')" id="btnChain-sulfur" class="chain-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition">2. Vô cơ Sulfur</button>
+            <button onclick="renderChain('openOrg')" id="btnChain-openOrg" class="chain-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition">3. Hữu cơ Mạch hở</button>
+            <button onclick="renderChain('areneOrg')" id="btnChain-areneOrg" class="chain-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition">4. Hữu cơ Vòng thơm</button>
+          </div>
+
+          <div id="chainDiagramBox" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm"></div>
+          <div id="chainDetailPanel" class="bg-gradient-to-br from-indigo-50 to-teal-50 dark:from-slate-900 dark:to-indigo-950/40 border border-indigo-200 dark:border-indigo-800/60 rounded-2xl p-5 shadow-sm"></div>
+        </section>
+
+        <!-- ==================== TAB 4: 20 VSAT & THPT QG QUESTIONS ==================== -->
+        <section id="tab-quiz" class="tab-section hidden space-y-6">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <h2 class="text-2xl font-extrabold text-slate-900 dark:text-white">Ngân hàng 20 Câu Đề ôn VSAT &amp; THPT QG</h2>
+              <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Đầy đủ 3 dạng chuẩn mới: Phần I (10 Trắc nghiệm), Phần II (4 Đúng/Sai 4 ý), Phần III (4 Trả lời ngắn + 2 Ghép nối VSAT).</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <select id="quizLessonFilter" onchange="renderQuiz()" class="px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm font-semibold outline-none">
+                <option value="all">Tất cả 8 Bài (20 câu)</option>
+                <option value="1">Bài 1: Nguyên tử &amp; Liên kết</option>
+                <option value="2">Bài 2: Oxi hóa khử &amp; Enthalpy</option>
+                <option value="3">Bài 3: Tốc độ &amp; Halogen</option>
+                <option value="4">Bài 4: Cân bằng &amp; pH</option>
+                <option value="5">Bài 5: Nitrogen &amp; Sulfur</option>
+                <option value="6">Bài 6: Đại cương Hữu cơ &amp; Phổ</option>
+                <option value="7">Bài 7: Hydrocarbon</option>
+                <option value="8">Bài 8: Dẫn xuất Hydrocarbon</option>
+              </select>
+              <button onclick="gradeQuiz()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold shadow-sm transition">✅ Nộp bài &amp; Chấm điểm</button>
+              <button onclick="resetQuiz()" class="px-3.5 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 text-sm font-semibold transition">↺ Làm lại</button>
+            </div>
+          </div>
+
+          <div id="quizScoreBanner" class="hidden rounded-2xl p-5 bg-gradient-to-r from-indigo-600 to-teal-600 text-white shadow-lg flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div>
+              <h3 class="text-lg font-extrabold">Kết quả làm bài của bạn</h3>
+              <p id="quizScoreDetail" class="text-sm text-indigo-100 mt-0.5"></p>
+            </div>
+            <div id="quizScoreNumber" class="text-3xl font-black bg-white/20 px-5 py-2 rounded-xl backdrop-blur">0 / 20</div>
+          </div>
+
+          <div id="quizContainer" class="space-y-5"></div>
+        </section>
+
+        <!-- ==================== TAB 5: FLEXIO FX-799VN & LAB TÍNH NHANH ==================== -->
+        <section id="tab-calc" class="tab-section hidden space-y-6">
+          <div>
+            <h2 class="text-2xl font-extrabold text-slate-900 dark:text-white">Cẩm nang Flexio Fx-799VN &amp; Lab Tính nhanh Hóa học</h2>
+            <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Thao tác bấm máy từng phím cho kỳ thi VSAT / THPT QG kèm 4 công cụ tính nhanh tích hợp.</p>
+          </div>
+
+          <!-- 4 Mini Calculators -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- 1. Nguyên tử khối trung bình -->
+            <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-2.5">
+              <div class="font-extrabold text-sm text-indigo-600 dark:text-indigo-400">1. Tính Nguyên tử khối trung bình (Ā)</div>
+              <div class="grid grid-cols-2 gap-2 text-xs">
+                <input id="isoA1" type="number" step="any" placeholder="Số khối A₁ (VD: 35)" class="px-2.5 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700" />
+                <input id="isoP1" type="number" step="any" placeholder="% đồng vị 1 (VD: 75.77)" class="px-2.5 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700" />
+                <input id="isoA2" type="number" step="any" placeholder="Số khối A₂ (VD: 37)" class="px-2.5 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700" />
+                <input id="isoP2" type="number" step="any" placeholder="% đồng vị 2 (tự tính nếu trống)" class="px-2.5 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700" />
+              </div>
+              <button onclick="runCalcIso()" class="w-full py-1.5 rounded-xl bg-indigo-600 text-white text-xs font-bold hover:bg-indigo-700">Tính Ā</button>
+              <div id="resIso" class="text-xs font-mono font-bold text-indigo-700 dark:text-indigo-300 min-h-[1.2rem]"></div>
+            </div>
+
+            <!-- 2. pH / pOH -->
+            <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-2.5">
+              <div class="font-extrabold text-sm text-teal-600 dark:text-teal-400">2. Tính pH &amp; pOH từ [H⁺] / [OH⁻]</div>
+              <select id="calcPhType" class="w-full px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700">
+                <option value="H">Nhập nồng độ [H⁺] (M)</option>
+                <option value="OH">Nhập nồng độ [OH⁻] (M)</option>
+              </select>
+              <input id="calcPhVal" type="number" step="any" placeholder="VD: 0.005" class="w-full px-3 py-1.5 rounded-lg text-xs bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700" />
+              <button onclick="runCalcPH()" class="w-full py-1.5 rounded-xl bg-teal-600 text-white text-xs font-bold hover:bg-teal-700">Tính pH</button>
+              <div id="resPH" class="text-xs font-mono font-bold text-teal-700 dark:text-teal-300 min-h-[1.2rem]"></div>
+            </div>
+
+            <!-- 3. Độ bất bão hòa k -->
+            <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-2.5">
+              <div class="font-extrabold text-sm text-purple-600 dark:text-purple-400">3. Tính độ bất bão hòa k (Hữu cơ)</div>
+              <div class="grid grid-cols-4 gap-1.5 text-xs">
+                <input id="calcKC" type="number" placeholder="C" class="px-2 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-center" />
+                <input id="calcKH" type="number" placeholder="H" class="px-2 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-center" />
+                <input id="calcKN" type="number" placeholder="N (0)" class="px-2 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-center" />
+                <input id="calcKX" type="number" placeholder="X (0)" class="px-2 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-center" />
+              </div>
+              <button onclick="runCalcK()" class="w-full py-1.5 rounded-xl bg-purple-600 text-white text-xs font-bold hover:bg-purple-700">Tính k = (2C + 2 + N - H - X) / 2</button>
+              <div id="resK" class="text-xs font-mono font-bold text-purple-700 dark:text-purple-300 min-h-[1.2rem]"></div>
+            </div>
+
+            <!-- 4. Số mol khí đkc & đktc -->
+            <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-2.5">
+              <div class="font-extrabold text-sm text-amber-600 dark:text-amber-400">4. Số mol khí đkc (24,79) &amp; đktc (22,4)</div>
+              <div class="flex gap-2 text-xs">
+                <input id="calcGasV" type="number" step="any" placeholder="Thể tích khí V (lít)" class="flex-1 px-3 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700" />
+                <select id="calcGasMode" class="px-2.5 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 font-semibold">
+                  <option value="24.79">đkc (24,79)</option>
+                  <option value="22.4">đktc (22,4)</option>
+                </select>
+              </div>
+              <button onclick="runCalcGas()" class="w-full py-1.5 rounded-xl bg-amber-600 text-white text-xs font-bold hover:bg-amber-700">Tính số mol n</button>
+              <div id="resGas" class="text-xs font-mono font-bold text-amber-700 dark:text-amber-300 min-h-[1.2rem]"></div>
+            </div>
+          </div>
+
+          <!-- Flexio Guides -->
+          <div id="flexioGuidesContainer" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+        </section>
+
+        <!-- ==================== TAB 6: NOTES, HIGHLIGHTS & BACKUP ==================== -->
+        <section id="tab-notes" class="tab-section hidden space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h2 class="text-2xl font-extrabold text-slate-900 dark:text-white">Sổ tay Ghi chú, Highlight &amp; Sao lưu JSON</h2>
+              <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Quản lý ghi chú theo bài, xem lại các đoạn đã Highlight và thống kê tiến độ chi tiết.</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="exportDataJSON()" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm">⬇️ Xuất JSON</button>
+              <label class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm cursor-pointer">
+                ⬆️ Nhập JSON
+                <input type="file" accept=".json" class="hidden" onchange="importDataJSON(event)" />
+              </label>
+              <button onclick="openResetModal()" class="px-3.5 py-2 rounded-xl bg-rose-100 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 text-xs font-bold">🗑️ Đặt lại tất cả</button>
+            </div>
+          </div>
+
+          <!-- Progress Stats by Lesson -->
+          <div id="lessonStatsGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <!-- Note Editor -->
+            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 space-y-4 shadow-sm">
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="font-bold text-sm">📝 Ghi chú theo bài</h3>
+                <select id="noteLessonSelect" onchange="loadSelectedNote()" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-semibold outline-none"></select>
+              </div>
+              <textarea id="noteTextarea" rows="8" oninput="saveCurrentNote()" placeholder="Ghi lại công thức hay quên, bẫy đề thi hoặc phương trình khó..." class="w-full p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 text-sm outline-none focus:border-indigo-500 resize-y"></textarea>
+              <div class="flex justify-between text-xs text-slate-500">
+                <span>✓ Tự động lưu</span>
+                <span id="noteCharCount">0 ký tự</span>
+              </div>
+            </div>
+
+            <!-- Saved Highlights List -->
+            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 space-y-3 shadow-sm">
+              <h3 class="font-bold text-sm">🖍️ Các đoạn bạn đã Highlight</h3>
+              <div id="savedHighlightsList" class="space-y-2 max-h-72 overflow-y-auto text-xs"></div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- SLIDE-OVER QUICK NOTE DRAWER -->
+  <div id="noteDrawerBackdrop" class="fixed inset-0 bg-slate-900/40 backdrop-blur-xs z-40 hidden" onclick="toggleNoteDrawer(false)"></div>
+  <aside id="noteDrawer" class="fixed top-0 right-0 z-50 h-screen w-full max-w-sm bg-white dark:bg-slate-900 border-l border-slate-200 dark:border-slate-800 shadow-2xl transform translate-x-full transition-transform duration-200 flex flex-col">
+    <div class="p-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+      <div>
+        <h3 class="font-extrabold text-sm text-slate-900 dark:text-white">📝 Ghi chú nhanh song song</h3>
+        <p id="drawerLessonLabel" class="text-xs text-indigo-600 dark:text-indigo-400 font-semibold">Đang ghi cho Bài 1</p>
+      </div>
+      <button onclick="toggleNoteDrawer(false)" class="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">✕</button>
+    </div>
+    <div class="p-4 flex-1 flex flex-col gap-3">
+      <textarea id="drawerNoteArea" oninput="saveDrawerNote()" placeholder="Ghi nhanh ý chính, phương trình cần nhớ của bài đang đọc..." class="flex-1 w-full p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 text-sm outline-none focus:border-indigo-500 resize-none"></textarea>
+      <p class="text-[11px] text-slate-500">Tự động đồng bộ với Sổ tay cá nhân &amp; lưu Offline.</p>
+    </div>
+  </aside>
+
+  <!-- TOAST -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 bg-slate-900 dark:bg-white text-white dark:text-slate-900 px-4 py-3 rounded-xl shadow-2xl text-sm font-semibold pointer-events-none">
+    <span id="toastMsg">Thông báo</span>
+  </div>
+
+  <!-- RESET CONFIRM MODAL -->
+  <div id="resetModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
+      <h3 class="text-lg font-extrabold text-rose-600 dark:text-rose-400">Xác nhận đặt lại dữ liệu?</h3>
+      <p class="text-sm text-slate-600 dark:text-slate-300">Thao tác này sẽ xóa tiến độ tiểu mục, toàn bộ Highlight và ghi chú cá nhân. Hãy xuất file JSON trước nếu muốn sao lưu.</p>
+      <div class="flex justify-end gap-2 pt-2">
+        <button onclick="closeResetModal()" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-sm font-semibold">Hủy bỏ</button>
+        <button onclick="confirmResetAll()" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-bold">Đồng ý xóa</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. STATE MANAGEMENT
+    // =========================================================================
+    const STORAGE_KEY = 'chemhub_pro_deep_v2';
+    let appState = {
+      completedSubtopics: [], // e.g. ["1-0", "1-1", ...]
+      notes: {},
+      highlights: {},         // { "1": { "0": "<html...>" } }
+      darkMode: false,
+      activeLessonId: 1,
+      learningMode: 'full'    // 'full' | 'core' | 'recall'
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) appState = { ...appState, ...JSON.parse(raw) };
+      } catch (e) { console.error(e); }
+      applyTheme(appState.darkMode);
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); } catch (e) {}
+      updateProgressUI();
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      document.getElementById('toastMsg').textContent = msg;
+      t.classList.remove('translate-y-20', 'opacity-0');
+      clearTimeout(window._tt);
+      window._tt = setTimeout(() => t.classList.add('translate-y-20', 'opacity-0'), 2500);
+    }
+
+    // =========================================================================
+    // 2. DEEP THEORY DATA — 8 LESSONS (GDPT 2018 + THPT QG + VSAT)
+    // =========================================================================
+    const LESSONS = [
+      {
+        id: 1, grade: 'Hóa 10', short: 'Bài 1: Nguyên tử & Liên kết',
+        title: 'Bài 1: Cấu tạo nguyên tử, Bảng tuần hoàn & Liên kết hóa học',
+        summary: 'Sổ tay chuyên sâu: Đồng vị & Ā, Orbital s/p, 3 quy tắc điền e (Pauli, Vững bền, Hund), cấu hình Cr/Cu/Fe³⁺, quy luật tuần hoàn & bản chất liên kết ion – CHT – Hydrogen.',
+        sections: [
+          {
+            jump: '1. Nguyên tử & Đồng vị',
+            title: '1. Cấu tạo nguyên tử, Đồng vị & Nguyên tử khối trung bình (Ā)',
+            content: `
+              <div class="callout-nature text-sm space-y-1.5 mb-3">
+                <div class="font-bold text-blue-700 dark:text-blue-300">🔬 Bản chất cốt lõi</div>
+                <p>Nguyên tử trung hòa về điện gồm hạt nhân mang điện dương (<span class="cloze">proton p: +1</span> và <span class="cloze">neutron n: 0</span>) và lớp vỏ gồm các <span class="cloze">electron (e: -1)</span>. Trong nguyên tử: <b>Z = P = E</b> và số khối <b>A = Z + N</b>.</p>
+                <p class="detail-only text-xs text-slate-600 dark:text-slate-300">Đồng vị là các nguyên tử của cùng một nguyên tố hóa học (cùng số proton Z) nhưng khác nhau về số neutron (N) nên khác nhau về số khối A. VD: Chlorine có 2 đồng vị bền là <sup>35</sup><sub>17</sub>Cl (75,77%) và <sup>37</sup><sub>17</sub>Cl (24,23%).</p>
+              </div>
+              <div class="formula-box">
+                Ā = (A₁·x₁ + A₂·x₂ + ... + Aₙ·xₙ) / 100 &nbsp;&nbsp;(với x₁ + x₂ + ... + xₙ = 100%)
+              </div>
+              <div class="callout-example detail-only text-sm space-y-1.5 mt-3">
+                <div class="font-bold text-emerald-700 dark:text-emerald-300">✅ Ví dụ mẫu: Tính % khối lượng đồng vị trong hợp chất</div>
+                <p><b>Đề bài:</b> Copper (Cu) có 2 đồng vị <sup>63</sup>Cu (73%) và <sup>65</sup>Cu (27%). Tính Ā<sub>Cu</sub> và % khối lượng của <sup>63</sup>Cu trong CuO (cho O = 16).</p>
+                <p><b>Giải:</b><br>• Ā<sub>Cu</sub> = (63 × 73 + 65 × 27) / 100 = <span class="cloze">63,54</span>.<br>• Trong 1 mol CuO (M = 63,54 + 16 = 79,54 g) có 0,73 mol <sup>63</sup>Cu → %m(<sup>63</sup>Cu) = (0,73 × 63 / 79,54) × 100% ≈ <b>57,82%</b>.</p>
+              </div>`
+          },
+          {
+            jump: '2. Orbital & Cấu hình e',
+            title: '2. Orbital nguyên tử (AO) & 3 Nguyên lý viết Cấu hình Electron',
+            content: `
+              <ul class="list-disc pl-5 space-y-2 text-sm leading-relaxed">
+                <li><b>Hình dạng AO:</b> AO <span class="cloze">s có dạng hình cầu</span>; các AO <span class="cloze">p (pₓ, pᵧ, p_z) có dạng hình số 8 nổi</span> định hướng theo 3 trục tọa độ.</li>
+                <li><b>Số lượng AO &amp; e tối đa:</b> Phân lớp s (1 AO, 2e), p (3 AO, 6e), d (5 AO, 10e), f (7 AO, 14e). Lớp thứ n chứa tối đa <span class="cloze">2n² electron</span> (n ≤ 4).</li>
+                <li><b>3 quy tắc vàng:</b> (1) <b>Nguyên lý Pauli</b>: mỗi AO chứa tối đa <span class="cloze">2e có chiều tự quay ngược nhau</span>; (2) <b>Nguyên lý vững bền</b>: điền từ mức năng lượng thấp đến cao (1s 2s 2p 3s 3p <span class="cloze">4s 3d</span> 4p); (3) <b>Quy tắc Hund</b>: trong cùng phân lớp, các e phân bố sao cho <span class="cloze">số e độc thân là lớn nhất</span>.</li>
+              </ul>
+              <div class="callout-rule text-sm mt-3 space-y-1.5">
+                <div class="font-bold text-purple-700 dark:text-purple-300">⚡ 2 Ngoại lệ bắt buộc nhớ &amp; Cách viết cấu hình Cation</div>
+                <p>• <b>Cr (Z = 24):</b> <span class="cloze font-mono">[Ar]3d⁵4s¹</span> (bán bão hòa 3d⁵ bền vững).<br>• <b>Cu (Z = 29):</b> <span class="cloze font-mono">[Ar]3d¹⁰4s¹</span> (bão hòa 3d¹⁰ bền vững).<br>• <b>Cấu hình Cation:</b> Bớt electron ở <span class="cloze">phân lớp ngoài cùng (4s) trước</span> rồi mới đến 3d. VD: Fe (Z=26): [Ar]3d⁶4s² → <b>Fe²⁺: <span class="cloze font-mono">[Ar]3d⁶</span></b> → <b>Fe³⁺: <span class="cloze font-mono">[Ar]3d⁵</span></b>.</p>
+              </div>`
+          },
+          {
+            jump: '3. Bảng tuần hoàn',
+            title: '3. Bảng tuần hoàn & Quy luật biến đổi tính chất',
+            content: `
+              <p class="text-sm mb-2.5"><b>Xác định vị trí:</b> Số thứ tự ô = <span class="cloze">Z</span>; Số thứ tự chu kì = <span class="cloze">số lớp electron</span>; Nhóm A = số e lớp ngoài cùng (nguyên tố s, p); Nhóm B gồm nguyên tố d, f.</p>
+              <div class="overflow-x-auto">
+                <table class="chem-table">
+                  <thead>
+                    <tr><th>Đại lượng / Tính chất</th><th>Trong 1 Chu kì (Trái → Phải)</th><th>Trong 1 Nhóm A (Trên → Dưới)</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><b>Bán kính nguyên tử (r)</b></td><td><span class="cloze">Giảm dần</span> (Z tăng, lực hút hạt nhân tăng)</td><td><span class="cloze">Tăng dần</span> (số lớp e tăng)</td></tr>
+                    <tr><td><b>Độ âm điện (χ)</b></td><td><span class="cloze">Tăng dần</span> (lớn nhất là F = 3,98)</td><td><span class="cloze">Giảm dần</span></td></tr>
+                    <tr><td><b>Tính kim loại / Tính base</b></td><td>Giảm dần</td><td>Tăng dần</td></tr>
+                    <tr><td><b>Tính phi kim / Tính acid</b></td><td>Tăng dần (oxide/hydroxide cao nhất)</td><td>Giảm dần</td></tr>
+                  </tbody>
+                </table>
+              </div>`
+          },
+          {
+            jump: '4. Liên kết hóa học',
+            title: '4. Liên kết Ion, Cộng hóa trị, Hydrogen & Tương tác van der Waals',
+            content: `
+              <div class="overflow-x-auto mb-3">
+                <table class="chem-table">
+                  <thead>
+                    <tr><th>Loại liên kết</th><th>Hiệu độ âm điện (Δχ)</th><th>Bản chất &amp; Ví dụ</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><b>Liên kết Ion</b></td><td><span class="cloze">Δχ ≥ 1,7</span></td><td>Lực hút tĩnh điện giữa ion trái dấu (NaCl, MgO, CaCl₂).</td></tr>
+                    <tr><td><b>CHT phân cực</b></td><td><span class="cloze">0,4 ≤ Δχ &lt; 1,7</span></td><td>Cặp e chung lệch về nguyên tử có χ lớn hơn (HCl, H₂O, NH₃).</td></tr>
+                    <tr><td><b>CHT không cực</b></td><td><span class="cloze">0 ≤ Δχ &lt; 0,4</span></td><td>Cặp e chung không lệch (H₂, Cl₂, N₂, CH₄).</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="callout-nature text-sm space-y-1.5">
+                <div class="font-bold text-blue-700 dark:text-blue-300">💧 Liên kết Hydrogen &amp; Tương tác van der Waals</div>
+                <p>• <b>Liên kết Hydrogen (X–H···Y):</b> Hình thành giữa nguyên tử H linh động (gắn với <span class="cloze">F, O, N</span>) và nguyên tử <span class="cloze">F, O, N</span> còn cặp e hóa trị riêng → làm <b>tăng nhiệt độ sôi và độ tan trong nước</b>. Giải thích nhiệt độ sôi bất thường: <span class="cloze font-mono">H₂O (100°C) &gt; HF (19,5°C) &gt; NH₃ (-33°C)</span>.</p>
+                <p class="detail-only text-xs">• <b>Liên kết σ (xen phủ trục)</b> bền hơn <b>liên kết π (xen phủ bên)</b>. Liên kết đơn = 1σ; liên kết đôi = 1σ + 1π; liên kết ba = 1σ + 2π.</p>
+              </div>`
+          }
+        ],
+        traps: [
+          'Bẫy cấu hình Fe²⁺, Fe³⁺: Nhiều bạn bớt nhầm e ở 3d trước 4s! Nhớ luôn bớt ở <b>4s trước</b>.',
+          'Bẫy hợp chất có cả 2 loại liên kết: <b>NH₄Cl, NaOH, Na₂SO₄</b> vừa có liên kết ion vừa có liên kết cộng hóa trị.',
+          'Bẫy hiệu độ âm điện: <b>HF</b> có Δχ = 1,78 > 1,7 nhưng thực tế là phân tử có liên kết <b>cộng hóa trị phân cực</b>.',
+          'Bẫy liên kết hydrogen: <b>CH₄, H₂S, HCl</b> KHÔNG tạo liên kết hydrogen dù có nguyên tử H.'
+        ]
+      },
+      {
+        id: 2, grade: 'Hóa 10', short: 'Bài 2: Oxi hóa khử & Enthalpy',
+        title: 'Bài 2: Phản ứng Oxi hóa – Khử & Năng lượng hóa học (Enthalpy)',
+        summary: 'Nắm trọn 4 quy tắc số oxi hóa (và các ngoại lệ bẫy), cân bằng thăng bằng electron có môi trường, và 2 công thức tính biến thiên Enthalpy ΔᵣH°₂₉₈ chuẩn GDPT 2018.',
+        sections: [
+          {
+            jump: '1. Số oxi hóa & Ngoại lệ',
+            title: '1. Quy tắc xác định Số oxi hóa & Các ngoại lệ hay bẫy',
+            content: `
+              <ul class="list-disc pl-5 space-y-1.5 text-sm">
+                <li>Đơn chất có số oxi hóa = <span class="cloze">0</span>. Tổng số oxi hóa trong phân tử = 0; trong ion đa nguyên tử = điện tích ion.</li>
+                <li>Kim loại kiềm (IA) luôn +1; Kiềm thổ (IIA) luôn +2; Al luôn +3; Fluorine (F) luôn <span class="cloze">-1</span>.</li>
+                <li>Thông thường: H là +1, O là -2. <b>Các ngoại lệ hay bẫy VSAT:</b>
+                  <span class="cloze font-mono">OF₂ (O = +2)</span>, <span class="cloze font-mono">H₂O₂ (O = -1)</span>, <span class="cloze font-mono">NaH (H = -1)</span>, <span class="cloze font-mono">Fe₃O₄ (Fe = +8/3)</span>, <span class="cloze font-mono">FeS₂ (Fe = +2, S = -1)</span>.
+                </li>
+              </ul>`
+          },
+          {
+            jump: '2. Thăng bằng Electron',
+            title: '2. Bản chất Oxi hóa – Khử & 4 Bước Cân bằng Thăng bằng Electron',
+            content: `
+              <div class="callout-rule text-sm mb-3">
+                <div class="font-bold text-purple-700 dark:text-purple-300">💡 Mẹo nhớ: "KHỬ CHO – O NHẬN"</div>
+                <p><b>Chất khử</b> (bị oxi hóa): nhường e → số oxi hóa <span class="cloze">tăng</span>. <b>Chất oxi hóa</b> (bị khử): nhận e → số oxi hóa <span class="cloze">giảm</span>. Nguyên tắc cân bằng: <b>Σnₑ nhường = Σnₑ nhận</b>.</p>
+              </div>
+              <div class="callout-example detail-only text-sm space-y-2">
+                <div class="font-bold text-emerald-700 dark:text-emerald-300">✅ Ví dụ cân bằng có môi trường (Chuẩn thi)</div>
+                <p><b>1) Cu + HNO₃ (loãng):</b><br>
+                • Cu⁰ → Cu⁺² + 2e (×3) &nbsp;|&nbsp; N⁺⁵ + 3e → N⁺² (×2)<br>
+                • <b>3Cu + <span class="cloze">8</span>HNO₃(loãng) → 3Cu(NO₃)₂ + 2NO↑ + 4H₂O</b> (6 HNO₃ làm môi trường + 2 HNO₃ làm chất oxi hóa).</p>
+                <p><b>2) KMnO₄ + HCl (đặc):</b><br>
+                • Mn⁺⁷ + 5e → Mn⁺² (×2) &nbsp;|&nbsp; 2Cl⁻¹ → Cl₂⁰ + 2e (×5)<br>
+                • <b>2KMnO₄ + <span class="cloze">16</span>HCl → 2KCl + 2MnCl₂ + 5Cl₂↑ + 8H₂O</b>.</p>
+                <p><b>3) Tự oxi hóa – khử:</b> <b>Cl₂ + 2NaOH → NaCl + NaClO + H₂O</b> (Cl⁰ vừa giảm xuống -1 vừa tăng lên +1).</p>
+              </div>`
+          },
+          {
+            jump: '3. Biến thiên Enthalpy',
+            title: '3. Năng lượng hóa học: Phản ứng Tỏa nhiệt vs Thu nhiệt & 2 Công thức tính ΔᵣH°₂₉₈',
+            content: `
+              <div class="callout-nature text-sm mb-3 space-y-1.5">
+                <div class="font-bold text-blue-700 dark:text-blue-300">🔥 Dấu của Biến thiên Enthalpy chuẩn (ΔᵣH°₂₉₈)</div>
+                <p>• <b>Phản ứng tỏa nhiệt:</b> <span class="cloze font-mono text-rose-600">ΔᵣH°₂₉₈ &lt; 0</span> (hệ mất năng lượng, tỏa nhiệt ra môi trường → thường diễn ra thuận lợi).</p>
+                <p>• <b>Phản ứng thu nhiệt:</b> <span class="cloze font-mono text-blue-600">ΔᵣH°₂₉₈ &gt; 0</span> (hệ hấp thụ nhiệt từ môi trường, VD: nung đá vôi CaCO₃).</p>
+              </div>
+              <div class="formula-box">
+                (1) Theo Enthalpy tạo thành chuẩn (ΔfH°₂₉₈):<br>
+                ΔᵣH°₂₉₈ = <span class="cloze">ΣΔfH°(Sản phẩm) − ΣΔfH°(Chất đầu)</span> &nbsp;[Đơn chất bền có ΔfH° = 0]
+              </div>
+              <div class="formula-box">
+                (2) Theo Năng lượng liên kết E_b (chỉ áp dụng cho chất khí):<br>
+                ΔᵣH°₂₉₈ = <span class="cloze">ΣE_b(Chất đầu) − ΣE_b(Sản phẩm)</span>
+              </div>
+              <div class="callout-example detail-only text-sm mt-3 space-y-1.5">
+                <div class="font-bold text-emerald-700 dark:text-emerald-300">✅ Ví dụ tính ΔᵣH° đốt cháy Methane (CH₄)</div>
+                <p>CH₄(g) + 2O₂(g) → CO₂(g) + 2H₂O(l). Cho ΔfH°(kJ/mol): CH₄ = -74,8; CO₂ = -393,5; H₂O(l) = -285,8; O₂ = 0.</p>
+                <p><b>Giải:</b> ΔᵣH° = [(-393,5) + 2×(-285,8)] − [(-74,8) + 2×0] = <span class="cloze font-mono">-890,3 kJ</span> → Phản ứng tỏa rất nhiều nhiệt.</p>
+              </div>`
+          }
+        ],
+        traps: [
+          'Bẫy ngược dấu công thức Enthalpy: Theo <b>ΔfH°</b> lấy <b>Sau trừ Trước</b> (SP − CĐ); theo <b>E_b</b> lấy <b>Trước trừ Sau</b> (CĐ − SP).',
+          'Quên nhân hệ số cân bằng khi tính ΔᵣH° hoặc quên đơn chất bền (O₂, N₂, H₂, C graphite) có ΔfH° = 0.',
+          'Bẫy trạng thái chất: ΔfH° của H₂O(lỏng) khác H₂O(hơi), cần đọc kỹ ký hiệu (l) hay (g) trong đề.'
+        ]
+      },
+      {
+        id: 3, grade: 'Hóa 10', short: 'Bài 3: Tốc độ & Halogen',
+        title: 'Bài 3: Tốc độ phản ứng & Nhóm Halogen (VIIA)',
+        summary: 'Định luật tác dụng khối lượng, quy tắc Van\'t Hoff, 5 yếu tố ảnh hưởng tốc độ và hệ thống toàn diện tính chất đơn chất Halogen, HX và ion halide X⁻.',
+        sections: [
+          {
+            jump: '1. Tốc độ & Van\'t Hoff',
+            title: '1. Tốc độ phản ứng, Định luật Tác dụng khối lượng & Quy tắc Van\'t Hoff',
+            content: `
+              <div class="formula-box">
+                • Tốc độ trung bình (aA + bB → cC + dD): v̄ = -(1/a)·(ΔC_A/Δt) = +(1/c)·(ΔC_C/Δt)<br>
+                • Tốc độ tức thời (phản ứng đơn giản): <span class="cloze">v = k · C_Aᵃ · C_Bᵇ</span><br>
+                • Quy tắc Van't Hoff: <span class="cloze">v₂ / v₁ = γ^((T₂ - T₁) / 10)</span>
+              </div>
+              <p class="text-sm mt-2"><b>5 yếu tố ảnh hưởng tốc độ:</b> Nồng độ, Áp suất (chất khí), Nhiệt độ, Diện tích bề mặt (chất rắn), Chất xúc tác (làm <span class="cloze">giảm năng lượng hoạt hóa Ea</span>, không bị tiêu hao sau phản ứng, không làm chuyển dịch cân bằng).</p>`
+          },
+          {
+            jump: '2. Đơn chất Halogen',
+            title: '2. Bảng tổng hợp & Tính chất hóa học của Đơn chất Halogen (F₂, Cl₂, Br₂, I₂)',
+            content: `
+              <div class="overflow-x-auto mb-3">
+                <table class="chem-table">
+                  <thead>
+                    <tr><th>Halogen</th><th>Trạng thái &amp; Màu sắc (đk thường)</th><th>Tính oxi hóa</th><th>Phản ứng với H₂O</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><b>F₂</b></td><td>Khí, lục nhạt</td><td>Mạnh nhất</td><td>Nổ mạnh: <span class="cloze font-mono">2F₂ + 2H₂O → 4HF + O₂↑</span></td></tr>
+                    <tr><td><b>Cl₂</b></td><td>Khí, vàng lục</td><td>Mạnh</td><td>Thuận nghịch: <span class="cloze font-mono">Cl₂ + H₂O ⇌ HCl + HClO</span> (tẩy màu)</td></tr>
+                    <tr><td><b>Br₂</b></td><td>Lỏng, nâu đỏ</td><td>Trung bình</td><td>Chậm hơn Cl₂</td></tr>
+                    <tr><td><b>I₂</b></td><td>Rắn, tím đen (thăng hoa)</td><td>Yếu nhất</td><td>Hầu như không phản ứng (làm xanh hồ tinh bột)</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <ul class="list-disc pl-5 space-y-1.5 text-sm">
+                <li>Nhiệt độ nóng chảy, nhiệt độ sôi tăng dần từ F₂ → I₂ do <span class="cloze">tương tác van der Waals tăng</span> theo khối lượng phân tử.</li>
+                <li><b>Với kim loại Fe:</b> Fe + Cl₂ → <span class="cloze font-mono">FeCl₃</span> (+3), nhưng Fe + I₂ → <span class="cloze font-mono">FeI₂</span> (+2).</li>
+                <li><b>Với kiềm:</b> Cl₂ + 2NaOH (thường) → <span class="cloze font-mono">NaCl + NaClO + H₂O</span> (Nước Javel); 3Cl₂ + 6KOH (70°C) → <span class="cloze font-mono">5KCl + KClO₃ + 3H₂O</span>.</li>
+              </ul>`
+          },
+          {
+            jump: '3. HX & Ion Halide',
+            title: '3. Hydrogen halide (HX), Ion Halide (X⁻) & Nhận biết bằng AgNO₃',
+            content: `
+              <div class="callout-rule text-sm space-y-1.5 mb-3">
+                <div class="font-bold text-purple-700 dark:text-purple-300">⚡ Chiều biến đổi cực kỳ hay thi</div>
+                <p>• <b>Tính acid tăng dần:</b> <span class="cloze font-mono">HF (yếu) &lt; HCl &lt; HBr &lt; HI (mạnh nhất)</span>. Riêng HF ăn mòn thủy tinh: <b>SiO₂ + 4HF → SiF₄↑ + 2H₂O</b>.</p>
+                <p>• <b>Tính khử của ion X⁻ tăng dần:</b> <span class="cloze font-mono">F⁻ &lt; Cl⁻ &lt; Br⁻ &lt; I⁻</span>. Khi tác dụng H₂SO₄ đặc: NaCl chỉ trao đổi tạo khí HCl; NaBr tạo <b>Br₂ + SO₂</b>; NaI tạo <b>I₂ + H₂S</b>.</p>
+              </div>
+              <div class="overflow-x-auto">
+                <table class="chem-table">
+                  <thead><tr><th>Ion</th><th>F⁻</th><th>Cl⁻</th><th>Br⁻</th><th>I⁻</th></tr></thead>
+                  <tbody>
+                    <tr><td><b>+ dd AgNO₃</b></td><td><span class="cloze">Không kết tủa</span> (AgF tan)</td><td><span class="cloze">AgCl trắng</span></td><td><span class="cloze">AgBr vàng nhạt</span></td><td><span class="cloze">AgI vàng đậm</span></td></tr>
+                  </tbody>
+                </table>
+              </div>`
+          }
+        ],
+        traps: [
+          'Bẫy F₂ đẩy Cl₂: F₂ có tính oxi hóa mạnh nhất nhưng <b>không đẩy được Cl₂ ra khỏi dung dịch NaCl</b> vì F₂ phản ứng mãnh liệt với nước trước!',
+          'Bẫy điều chế Cl₂: Khí Cl₂ đi qua bình <b>NaCl bão hòa</b> (giữ HCl) trước, rồi mới qua <b>H₂SO₄ đặc</b> (hút ẩm). Không đảo ngược thứ tự!',
+          'Bẫy tính tẩy màu: Cl₂ ẩm tẩy màu nhờ <b>HClO</b> có tính oxi hóa mạnh, còn Cl₂ khô không tẩy màu giấy màu khô.'
+        ]
+      },
+      {
+        id: 4, grade: 'Hóa 11', short: 'Bài 4: Cân bằng & pH',
+        title: 'Bài 4: Cân bằng hóa học, Sự điện li, pH & Chuẩn độ Acid – Base',
+        summary: 'Hằng số cân bằng Kc, nguyên lý Le Chatelier (Haber-Bosch), thuyết Brønsted–Lowry, thủy phân muối, tính pH và kỹ thuật chuẩn độ Acid–Base chuẩn GDPT 2018.',
+        sections: [
+          {
+            jump: '1. Cân bằng & Le Chatelier',
+            title: '1. Trạng thái cân bằng, Hằng số Kc & Nguyên lý Le Chatelier',
+            content: `
+              <div class="formula-box">
+                aA + bB ⇌ cC + dD &nbsp;⇒&nbsp; <span class="cloze">Kc = ([C]ᶜ · [D]ᵈ) / ([A]ᵃ · [B]ᵇ)</span> &nbsp;(KHÔNG đưa chất rắn vào Kc)
+              </div>
+              <p class="text-sm mb-2.5">Cân bằng hóa học là <b>cân bằng động</b> (<span class="cloze">v thuận = v nghịch ≠ 0</span>). Hằng số Kc chỉ phụ thuộc vào <b>nhiệt độ</b>.</p>
+              <div class="overflow-x-auto">
+                <table class="chem-table">
+                  <thead><tr><th>Yếu tố tác động</th><th>Chiều chuyển dịch cân bằng (Le Chatelier)</th></tr></thead>
+                  <tbody>
+                    <tr><td><b>Tăng nồng độ chất đầu</b></td><td>Chuyển dịch theo <span class="cloze">chiều thuận</span> (giảm nồng độ chất vừa thêm).</td></tr>
+                    <tr><td><b>Tăng nhiệt độ (T)</b></td><td>Chuyển dịch theo <span class="cloze">chiều thu nhiệt (ΔᵣH &gt; 0)</span>; Giảm T → chiều tỏa nhiệt.</td></tr>
+                    <tr><td><b>Tăng áp suất (P)</b></td><td>Chuyển dịch theo <span class="cloze">chiều giảm số mol khí</span> (Σn khí 2 vế bằng nhau → không đổi).</td></tr>
+                    <tr><td><b>Thêm chất xúc tác</b></td><td><span class="cloze">Không làm chuyển dịch cân bằng</span> (chỉ giúp đạt cân bằng nhanh hơn).</td></tr>
+                  </tbody>
+                </table>
+              </div>`
+          },
+          {
+            jump: '2. Brønsted–Lowry & pH',
+            title: '2. Thuyết Brønsted–Lowry, pH & Thủy phân muối',
+            content: `
+              <ul class="list-disc pl-5 space-y-1.5 text-sm">
+                <li><b>Thuyết Brønsted–Lowry:</b> Acid là chất <span class="cloze">cho proton (H⁺)</span>; Base là chất <span class="cloze">nhận proton (H⁺)</span>. Chất lưỡng tính vừa cho vừa nhận H⁺: <span class="cloze font-mono">HCO₃⁻, H₂O, Al(OH)₃, Zn(OH)₂</span>.</li>
+                <li><b>Tích số ion của nước (25°C):</b> K_w = [H⁺]·[OH⁻] = 10⁻¹⁴ → <span class="cloze font-mono">pH = -lg[H⁺]</span>; <span class="cloze font-mono">pH + pOH = 14</span>.</li>
+                <li><b>Thủy phân muối (môi trường dung dịch):</b>
+                  <br>• Muối gốc acid yếu + base mạnh (<b>Na₂CO₃, CH₃COONa</b>): CO₃²⁻ + H₂O ⇌ HCO₃⁻ + OH⁻ → <span class="cloze">pH &gt; 7 (quỳ xanh)</span>.
+                  <br>• Muối gốc acid mạnh + base yếu (<b>NH₄Cl, FeCl₃, AlCl₃</b>): NH₄⁺ + H₂O ⇌ NH₃ + H₃O⁺ → <span class="cloze">pH &lt; 7 (quỳ đỏ)</span>.
+                  <br>• Muối gốc mạnh – mạnh (<b>NaCl, KNO₃, Na₂SO₄</b>): không thủy phân → <span class="cloze">pH = 7</span>.
+                </li>
+              </ul>`
+          },
+          {
+            jump: '3. Chuẩn độ Acid – Base',
+            title: '3. Kỹ thuật Chuẩn độ Acid – Base (Trọng tâm thực hành GDPT 2018)',
+            content: `
+              <div class="callout-example text-sm space-y-1.5">
+                <div class="font-bold text-emerald-700 dark:text-emerald-300">🧪 Quy trình chuẩn độ NaOH chưa biết nồng độ bằng HCl chuẩn</div>
+                <p>• Cho dung dịch NaOH (thể tích V₁ chính xác bằng pipette) + vài giọt <b>phenolphthalein</b> (màu hồng) vào bình tam giác. Cho dung dịch HCl chuẩn (nồng độ C₂) lên burette.</p>
+                <p>• Nhỏ từ từ HCl xuống, lắc đều cho đến khi dung dịch vừa <span class="cloze">mất màu hồng</span> (hoặc nếu chuẩn HCl bằng NaOH thì vừa xuất hiện <span class="cloze">màu hồng nhạt bền trong 30 giây</span>) → dừng lại, đọc thể tích V₂ (lặp lại 3 lần lấy trung bình).</p>
+                <div class="formula-box">C₁ · V₁ = C₂ · V₂ &nbsp;(với đơn acid HCl &amp; đơn base NaOH)</div>
+              </div>`
+          }
+        ],
+        traps: [
+          'Bẫy chất rắn trong Kc: Với CaCO₃(s) ⇌ CaO(s) + CO₂(g), biểu thức đúng chỉ là <b>Kc = [CO₂]</b>.',
+          'Bẫy hệ số 2 khi tính pH: H₂SO₄ 0,005M có [H⁺] = 0,01M → pH = 2; Ba(OH)₂ 0,005M có [OH⁻] = 0,01M → pOH = 2 → pH = 12.',
+          'Bẫy chuẩn độ: Luôn tráng burette bằng chính dung dịch chuẩn trước khi rót để tránh pha loãng gây sai số.'
+        ]
+      },
+      {
+        id: 5, grade: 'Hóa 11', short: 'Bài 5: Nitrogen & Sulfur',
+        title: 'Bài 5: Nitrogen – Sulfur & Các hợp chất vô cơ trọng tâm',
+        summary: 'Tính trơ của N₂, tính base/khử/tạo phức của NH₃, HNO₃, mưa acid & phú dưỡng, SO₂ lưỡng tính oxi hóa-khử và so sánh H₂SO₄ loãng vs đặc.',
+        sections: [
+          {
+            jump: '1. N₂, NH₃ & Muối NH₄⁺',
+            title: '1. Đơn chất N₂, Ammonia (NH₃) & Muối Ammonium (NH₄⁺)',
+            content: `
+              <ul class="list-disc pl-5 space-y-2 text-sm">
+                <li><b>N₂:</b> Liên kết ba <span class="cloze font-mono">N≡N (Eb = 945 kJ/mol)</span> nên rất trơ ở nhiệt độ thường. Ở 3000°C/tia lửa điện: N₂ + O₂ ⇌ 2NO (thu nhiệt).</li>
+                <li><b>NH₃:</b> Cấu tạo chóp tam giác, tạo liên kết H với nước → tan cực mạnh (thí nghiệm vòi phun hóa hồng).
+                  <br>• <b>Tính base yếu:</b> NH₃ + H₂O ⇌ NH₄⁺ + OH⁻; tạo khói trắng NH₄Cl với HCl; kết tủa Fe(OH)₃, Al(OH)₃; <span class="cloze">hòa tan Cu(OH)₂ tạo phức xanh thẫm [Cu(NH₃)₄](OH)₂</span>.
+                  <br>• <b>Tính khử mạnh:</b> 4NH₃ + 3O₂ → 2N₂ + 6H₂O; có xúc tác Pt (850°C): <span class="cloze font-mono">4NH₃ + 5O₂ → 4NO + 6H₂O</span>.
+                </li>
+                <li><b>Muối NH₄⁺:</b> Dễ tan, tác dụng kiềm đun nhẹ giải phóng <span class="cloze">khí NH₃ mùi khai</span> làm xanh quỳ ẩm (dùng nhận biết NH₄⁺). Dễ bị nhiệt phân (NH₄HCO₃ làm bột nở bánh).</li>
+              </ul>`
+          },
+          {
+            jump: '2. HNO₃ & Môi trường',
+            title: '2. Nitric acid (HNO₃), Mưa acid & Hiện tượng Phú dưỡng',
+            content: `
+              <div class="callout-nature text-sm space-y-1.5">
+                <div class="font-bold text-blue-700 dark:text-blue-300">🌍 Tính chất HNO₃ &amp; Hóa học Môi trường</div>
+                <p>• <b>HNO₃:</b> Acid mạnh, tính oxi hóa cực mạnh (tác dụng hầu hết kim loại trừ Au, Pt; <span class="cloze">Al, Fe, Cr bị thụ động trong HNO₃ đặc nguội</span>). Sản phẩm khử: NO₂ (nâu đỏ), NO (không màu hóa nâu ngoài không khí), N₂O, N₂, NH₄NO₃.</p>
+                <p>• <b>Mưa acid (pH &lt; 5,6):</b> Chủ yếu do khí <span class="cloze">SO₂ và NOₓ</span> bị oxi hóa trong khí quyển tạo H₂SO₄ và HNO₃.</p>
+                <p>• <b>Hiện tượng Phú dưỡng:</b> Do dư thừa dinh dưỡng <span class="cloze">Nitrogen (NO₃⁻) và Phosphorus (PO₄³⁻)</span> trong ao hồ làm tảo phát triển bùng nổ, gây thiếu oxygen cho sinh vật thủy sinh.</p>
+              </div>`
+          },
+          {
+            jump: '3. S, SO₂ & H₂SO₄',
+            title: '3. Sulfur (S), SO₂ & So sánh H₂SO₄ loãng vs H₂SO₄ đặc',
+            content: `
+              <ul class="list-disc pl-5 space-y-1.5 text-sm mb-3">
+                <li><b>Sulfur (S):</b> Tác dụng với thủy ngân ngay nhiệt độ thường (<span class="cloze font-mono">S + Hg → HgS</span>) dùng để thu gom thủy ngân khi nhiệt kế vỡ.</li>
+                <li><b>SO₂ (+4):</b> Vừa có tính khử (làm <span class="cloze">mất màu nước Br₂ và KMnO₄</span>), vừa có tính oxi hóa (<span class="cloze font-mono">SO₂ + 2H₂S → 3S↓ vàng + 2H₂O</span>).</li>
+              </ul>
+              <div class="overflow-x-auto">
+                <table class="chem-table">
+                  <thead><tr><th>Tiêu chí</th><th>H₂SO₄ loãng</th><th>H₂SO₄ đặc</th></tr></thead>
+                  <tbody>
+                    <tr><td><b>Tính chất đặc trưng</b></td><td>Tính acid mạnh</td><td><span class="cloze">Tính oxi hóa mạnh &amp; tính háo nước</span></td></tr>
+                    <tr><td><b>Tác dụng kim loại</b></td><td>Chỉ KL trước H → muối + H₂ (Fe → Fe²⁺)</td><td>Hầu hết KL (trừ Au, Pt) → muối + SO₂ (Fe → <span class="cloze">Fe³⁺</span>). Thụ động Al, Fe, Cr khi đặc nguội.</td></tr>
+                    <tr><td><b>Tác dụng đường</b></td><td>Không than hóa</td><td>Hút nước tạo <span class="cloze">cột than C màu đen xốp</span> + khí SO₂, CO₂.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="text-xs font-bold text-indigo-700 dark:text-indigo-300 mt-2">• Nhận biết ion SO₄²⁻: Dùng dd BaCl₂ → kết tủa trắng <span class="cloze font-mono">BaSO₄</span> không tan trong acid mạnh.</p>`
+          }
+        ],
+        traps: [
+          'Bẫy an toàn pha loãng H₂SO₄ đặc: Rót từ từ <b>acid vào nước</b> và khuấy đều, tuyệt đối không rót nước vào acid.',
+          'Bẫy sản phẩm khử NH₄NO₃: Khi kim loại mạnh (Mg, Al, Zn) tác dụng với HNO₃ loãng rất hay sinh ra muối <b>NH₄NO₃</b> (cẩn thận khi dùng bảo toàn e!).',
+          'Bẫy nhận biết: Không dùng HNO₃ để nhận biết ion SO₄²⁻ nếu chưa có ion Ba²⁺.'
+        ]
+      },
+      {
+        id: 6, grade: 'Hóa 11', short: 'Bài 6: Đại cương Hữu cơ',
+        title: 'Bài 6: Đại cương Hóa hữu cơ, Phương pháp Tách chất & Phổ IR / MS',
+        summary: 'Bảng nhóm chức, đồng phân hình học cis-trans, 4 phương pháp tách chất, công thức độ bất bão hòa k và kỹ năng đọc nhanh Phổ IR + MS chuẩn GDPT 2018.',
+        sections: [
+          {
+            jump: '1. 4 PP Tách chất',
+            title: '1. Bảng so sánh 4 Phương pháp Tách biệt & Tinh chế Hợp chất hữu cơ',
+            content: `
+              <div class="overflow-x-auto">
+                <table class="chem-table">
+                  <thead><tr><th>Phương pháp</th><th>Cơ sở (Bản chất)</th><th>Ứng dụng thực tế hay thi</th></tr></thead>
+                  <tbody>
+                    <tr><td><b>Chưng cất</b></td><td>Khác nhau về <span class="cloze">nhiệt độ sôi</span></td><td>Nấu rượu thủ công, tách ethanol – nước, chưng cất tinh dầu.</td></tr>
+                    <tr><td><b>Chiết</b></td><td>Khác nhau về <span class="cloze">độ tan</span> trong 2 dung môi không trộn lẫn</td><td>Phễu chiết tách dầu ăn – nước; ngâm rượu thuốc, pha trà (lỏng–rắn).</td></tr>
+                    <tr><td><b>Kết tinh</b></td><td>Thay đổi <span class="cloze">độ tan theo nhiệt độ</span></td><td>Làm đường phèn từ nước đường, tinh chế chất rắn kết tinh.</td></tr>
+                    <tr><td><b>Sắc ký cột</b></td><td>Khác nhau về <span class="cloze">khả năng hấp phụ</span> trên pha tĩnh &amp; hòa tan pha động</td><td>Tách các sắc tố thực vật (carotenoid, chlorophyll).</td></tr>
+                  </tbody>
+                </table>
+              </div>`
+          },
+          {
+            jump: '2. Đồng phân & k',
+            title: '2. Nhóm chức, Đồng đẳng, Đồng phân & Độ bất bão hòa (k)',
+            content: `
+              <div class="formula-box">
+                Độ bất bão hòa: <span class="cloze">k = (2C + 2 + N − H − X) / 2 = số liên kết π + số vòng</span>
+              </div>
+              <ul class="list-disc pl-5 space-y-1.5 text-sm">
+                <li><b>Đồng đẳng:</b> Các chất có cấu tạo hóa học tương tự nhau (cùng nhóm chức) và hơn kém nhau 1 hay nhiều nhóm -CH₂-.</li>
+                <li><b>Điều kiện có đồng phân hình học (cis–trans):</b> Alkene dạng abC=Ccd phải thỏa mãn <span class="cloze font-mono">a ≠ b và c ≠ d</span>.</li>
+              </ul>`
+          },
+          {
+            jump: '3. Phổ IR & Phổ MS',
+            title: '3. Đọc Phổ Khối lượng (MS) & Phổ Hồng ngoại (IR) (Trọng tâm VSAT)',
+            content: `
+              <p class="text-sm mb-2"><b>Phổ MS:</b> Đỉnh ion phân tử <b>[M⁺]</b> (thường có giá trị <span class="cloze font-mono">m/z lớn nhất</span>) chính là <b>phân tử khối (M)</b> của chất.</p>
+              <div class="overflow-x-auto mb-3">
+                <table class="chem-table">
+                  <thead><tr><th>Nhóm chức / Liên kết</th><th>Số sóng hấp thụ IR (cm⁻¹)</th><th>Đặc điểm đỉnh phổ (Peak)</th></tr></thead>
+                  <tbody>
+                    <tr><td><b>–OH (Alcohol / Phenol)</b></td><td><span class="cloze font-mono">3600 – 3200</span></td><td>Peak tù, rộng, cường độ mạnh</td></tr>
+                    <tr><td><b>–OH (Carboxylic acid)</b></td><td><span class="cloze font-mono">3300 – 2500</span></td><td>Peak rất rộng, trùm lên vùng C–H</td></tr>
+                    <tr><td><b>C=O (Aldehyde, Ketone, Acid, Ester)</b></td><td><span class="cloze font-mono">1750 – 1670</span></td><td>Peak nhọn, rất mạnh</td></tr>
+                    <tr><td><b>C–H (Aldehyde –CHO)</b></td><td><span class="cloze font-mono">2900 – 2700</span></td><td>2 peak nhỏ đặc trưng</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="callout-example detail-only text-sm">
+                <div class="font-bold text-emerald-700 dark:text-emerald-300">✅ Ví dụ kết hợp MS + IR</div>
+                <p>Chất X (C, H, O) có đỉnh [M⁺] = 60 trên phổ MS. Trên phổ IR có peak rộng ở 3000 cm⁻¹ và peak nhọn mạnh ở 1715 cm⁻¹. → X chứa nhóm <b>–COOH</b> (M = 45) → phần còn lại = 15 (–CH₃) → X là <b>CH₃COOH</b>.</p>
+              </div>`
+          }
+        ],
+        traps: [
+          'Bẫy ống sinh hàn khi chưng cất: Nước làm lạnh phải đi <b>vào ở đầu dưới, ra ở đầu trên</b> (ngược chiều hơi).',
+          'Bẫy phổ IR: Cả Aldehyde, Ketone, Acid và Ester đều có peak C=O (~1700 cm⁻¹), cần nhìn thêm vùng O–H (3300 cm⁻¹) hoặc C–H aldehyde (2700–2850 cm⁻¹) để phân biệt.'
+        ]
+      },
+      {
+        id: 7, grade: 'Hóa 11', short: 'Bài 7: Hydrocarbon',
+        title: 'Bài 7: Hydrocarbon (Alkane, Alkene, Alkyne, Arene)',
+        summary: 'Danh pháp IUPAC tiếng Anh, thế alkane, quy tắc cộng Markovnikov, phản ứng AgNO₃/NH₃ của alk-1-yne và quy tắc thế vòng thơm Benzene/Toluene/Styrene.',
+        sections: [
+          {
+            jump: '1. Alkane',
+            title: '1. Alkane (CₙH₂ₙ₊₂, k = 0) & Danh pháp IUPAC',
+            content: `
+              <ul class="list-disc pl-5 space-y-1.5 text-sm">
+                <li><b>10 mạch chính IUPAC:</b> meth (1), eth (2), prop (3), but (4), pent (5), hex (6), hept (7), oct (8), non (9), dec (10). Gọi tên nhánh theo thứ tự chữ cái alphabet.</li>
+                <li><b>Phản ứng thế halogen (as/t°):</b> Ưu tiên thế H ở carbon <span class="cloze">bậc cao hơn</span> tạo sản phẩm chính.</li>
+                <li><b>Đốt cháy alkane:</b> Luôn có <span class="cloze font-mono">nH₂O &gt; nCO₂</span> và <span class="cloze font-mono">n_alkane = nH₂O − nCO₂</span>.</li>
+              </ul>`
+          },
+          {
+            jump: '2. Alkene & Alkyne',
+            title: '2. Alkene (CₙH₂ₙ) & Alkyne (CₙH₂ₙ₋₂) — Quy tắc Markovnikov',
+            content: `
+              <div class="callout-rule text-sm mb-3 space-y-1.5">
+                <div class="font-bold text-purple-700 dark:text-purple-300">⚡ Quy tắc cộng Markovnikov (Cộng HX, H₂O)</div>
+                <p>Nguyên tử H cộng vào C nối đôi có <span class="cloze">nhiều H hơn</span>; nhóm X/OH cộng vào C nối đôi có <span class="cloze">ít H hơn</span> (tạo sản phẩm chính). VD: CH₂=CH–CH₃ + HBr → <b>CH₃–CHBr–CH₃</b> (2-bromopropane, sp chính).</p>
+              </div>
+              <ul class="list-disc pl-5 space-y-1.5 text-sm">
+                <li><b>Cộng H₂ vào Alkyne:</b> Dùng xúc tác <span class="cloze">Ni, t°</span> tạo alkane; dùng xúc tác <span class="cloze">Lindlar (Pd/PbCO₃, t°)</span> dừng lại ở alkene.</li>
+                <li><b>Làm mất màu nước Br₂ &amp; dd KMnO₄:</b> 3C₂H₄ + 2KMnO₄ + 4H₂O → 3C₂H₄(OH)₂ + <b>2MnO₂↓ (nâu đen)</b> + 2KOH.</li>
+                <li><b>Phản ứng riêng của Alk-1-yne (R–C≡CH):</b> Tác dụng với AgNO₃/NH₃ tạo <span class="cloze">kết tủa màu vàng nhạt</span> (HC≡CH + 2AgNO₃ + 2NH₃ → AgC≡CAg↓ + 2NH₄NO₃).</li>
+              </ul>`
+          },
+          {
+            jump: '3. Arene (Vòng thơm)',
+            title: '3. Arene (Benzene, Toluene, Styrene) & Quy tắc định hướng thế',
+            content: `
+              <div class="overflow-x-auto">
+                <table class="chem-table">
+                  <thead><tr><th>Chất</th><th>Nước Br₂ (thường)</th><th>dd KMnO₄</th><th>Phản ứng đặc trưng</th></tr></thead>
+                  <tbody>
+                    <tr><td><b>Benzene (C₆H₆)</b></td><td><span class="cloze">Không phản ứng</span></td><td><span class="cloze">Không phản ứng</span></td><td>Thế Br₂ khan (xt FeBr₃), HNO₃/H₂SO₄ đặc</td></tr>
+                    <tr><td><b>Toluene (C₆H₅CH₃)</b></td><td>Không phản ứng</td><td><span class="cloze">Mất màu khi đun nóng</span> (tạo C₆H₅COOK)</td><td>Nhóm –CH₃ định hướng thế vào vị trí <span class="cloze">ortho và para</span></td></tr>
+                    <tr><td><b>Styrene (C₆H₅CH=CH₂)</b></td><td><span class="cloze">Mất màu ngay</span></td><td><span class="cloze">Mất màu ở t° thường</span></td><td>Trùng hợp tạo nhựa PS</td></tr>
+                  </tbody>
+                </table>
+              </div>`
+          }
+        ],
+        traps: [
+          'Bẫy Alk-2-yne: <b>But-2-yne (CH₃–C≡C–CH₃)</b> KHÔNG tác dụng với AgNO₃/NH₃ vì không có H gắn trực tiếp với C≡C.',
+          'Bẫy Benzene + Br₂: Benzene không làm mất màu nước Br₂; chỉ phản ứng với <b>Br₂ khan có xúc tác FeBr₃</b> (t°).'
+        ]
+      },
+      {
+        id: 8, grade: 'Hóa 11', short: 'Bài 8: Dẫn xuất HC',
+        title: 'Bài 8: Dẫn xuất Hydrocarbon (Halogen, Alcohol, Phenol, Carbonyl, Acid)',
+        summary: 'Quy tắc tách Zaitsev, bảng so sánh Ethanol vs Phenol, phản ứng Cu(OH)₂, Tollens (bẫy HCHO), Iodoform và phản ứng Ester hóa.',
+        sections: [
+          {
+            jump: '1. Halogen & Alcohol',
+            title: '1. Dẫn xuất Halogen & Alcohol — Quy tắc tách Zaitsev',
+            content: `
+              <ul class="list-disc pl-5 space-y-1.5 text-sm">
+                <li><b>Quy tắc tách Zaitsev</b> (tách HX bằng KOH/ethanol, t° hoặc tách H₂O của alcohol ở H₂SO₄ đặc 170°C): H ưu tiên tách ở C bên cạnh có <span class="cloze">bậc cao hơn (ít H hơn)</span>.</li>
+                <li><b>Alcohol + Na:</b> R(OH)ₙ + nNa → R(ONa)ₙ + (n/2)H₂↑ ⇒ <span class="cloze font-mono">nH₂ = ½ n_OH</span>.</li>
+                <li><b>Tách nước Alcohol (H₂SO₄ đặc):</b> ở <span class="cloze">170°C tạo alkene</span>; ở <span class="cloze">140°C tạo ether</span>.</li>
+                <li><b>Oxi hóa bằng CuO (t°):</b> Alcohol bậc I → <span class="cloze">Aldehyde</span>; Bậc II → <span class="cloze">Ketone</span>; Bậc III không phản ứng.</li>
+                <li><b>Polyalcohol (có ít nhất 2 nhóm –OH kề nhau: ethylene glycol, glycerol):</b> Hòa tan <span class="cloze">Cu(OH)₂ tạo dung dịch màu xanh lam đậm</span>.</li>
+              </ul>`
+          },
+          {
+            jump: '2. Phenol vs Ethanol',
+            title: '2. Phenol (C₆H₅OH) & Bảng so sánh chi tiết với Ethanol',
+            content: `
+              <div class="overflow-x-auto">
+                <table class="chem-table">
+                  <thead><tr><th>Thuốc thử</th><th>Ethanol (C₂H₅OH)</th><th>Phenol (C₆H₅OH)</th></tr></thead>
+                  <tbody>
+                    <tr><td><b>Quỳ tím</b></td><td>Không đổi màu</td><td><span class="cloze">Không đổi màu</span> (acid rất yếu)</td></tr>
+                    <tr><td><b>Kim loại Na</b></td><td>Sủi bọt khí H₂</td><td>Sủi bọt khí H₂</td></tr>
+                    <tr><td><b>Dung dịch NaOH</b></td><td>Không phản ứng</td><td><span class="cloze">Tan tạo C₆H₅ONa</span></td></tr>
+                    <tr><td><b>Nước Br₂</b></td><td>Không phản ứng</td><td><span class="cloze">Kết tủa trắng 2,4,6-tribromophenol</span></td></tr>
+                    <tr><td><b>HNO₃ đặc / H₂SO₄ đặc</b></td><td>Không tạo kết tủa vàng</td><td>Tạo <span class="cloze">acid picric (kết tủa vàng)</span></td></tr>
+                  </tbody>
+                </table>
+              </div>`
+          },
+          {
+            jump: '3. Carbonyl & Acid',
+            title: '3. Aldehyde, Ketone & Carboxylic Acid',
+            content: `
+              <ul class="list-disc pl-5 space-y-2 text-sm">
+                <li><b>Tráng bạc (Thuốc thử Tollens [Ag(NH₃)₂]OH, t°):</b> Chỉ <span class="cloze">Aldehyde</span> phản ứng (RCHO → 2Ag↓; riêng <span class="cloze font-mono">HCHO → 4Ag↓</span>). Ketone không phản ứng.</li>
+                <li><b>Cu(OH)₂/OH⁻ đun nóng:</b> Aldehyde tạo <span class="cloze">kết tủa đỏ gạch Cu₂O</span>.</li>
+                <li><b>Phản ứng Iodoform (I₂/NaOH):</b> Tạo <span class="cloze">kết tủa vàng nhạt CHI₃</span> với chất có nhóm <b>CH₃–CO–</b> (CH₃CHO, acetone) hoặc <b>CH₃–CH(OH)–</b> (ethanol, propan-2-ol).</li>
+                <li><b>Carboxylic Acid (RCOOH):</b> Liên kết H dạng dimer nên t°s cao nhất. Đầy đủ tính acid yếu (quỳ đỏ, tác dụng NaHCO₃ sủi bọt CO₂). <b>Ester hóa:</b> RCOOH + R'OH ⇌ <span class="cloze font-mono">RCOOR' + H₂O</span> (H₂SO₄ đặc, t°).</li>
+              </ul>`
+          }
+        ],
+        traps: [
+          'Bẫy Formic acid (HCOOH): Vừa có tính acid (quỳ đỏ, tác dụng NaHCO₃) vừa có nhóm –CHO nên <b>tham gia tráng bạc tạo 2Ag</b>!',
+          'Bẫy Phenol + NaHCO₃: Phenol có tính acid yếu hơn H₂CO₃ nên <b>KHÔNG tác dụng với NaHCO₃</b> (khác với RCOOH).',
+          'Bẫy HCHO tráng bạc: 1 mol HCHO tạo <b>4 mol Ag</b>, không phải 2 mol Ag!'
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 3. 9 SVG DIAGRAMS (INCLUDING INTERACTIVE IR/MS SIMULATOR #7)
+    // =========================================================================
+    const IR_MS_DATA = {
+      ethanol: {
+        name: 'Ethanol (C₂H₅OH, M = 46)',
+        msPeak: 46,
+        peaks: [
+          { x: 90, h: 75, w: 38, label: 'O–H (3350)', color: '#2563eb' },
+          { x: 155, h: 48, w: 14, label: 'C–H (2970)', color: '#64748b' },
+          { x: 350, h: 65, w: 12, label: 'C–O (1050)', color: '#059669' }
+        ],
+        note: 'Có peak tù rộng O–H ở 3350 cm⁻¹, KHÔNG có peak C=O ở 1700 cm⁻¹. Đỉnh [M⁺] = 46.'
+      },
+      ethanal: {
+        name: 'Ethanal (CH₃CHO, M = 44)',
+        msPeak: 44,
+        peaks: [
+          { x: 170, h: 45, w: 10, label: 'C–H ald (2820)', color: '#7c3aed' },
+          { x: 185, h: 42, w: 10, label: '(2720)', color: '#7c3aed' },
+          { x: 265, h: 85, w: 10, label: 'C=O (1725)', color: '#dc2626' }
+        ],
+        note: 'Có peak đôi C–H aldehyde ở 2820–2720 cm⁻¹ và peak nhọn mạnh C=O ở 1725 cm⁻¹. Đỉnh [M⁺] = 44.'
+      },
+      acetic: {
+        name: 'Acetic acid (CH₃COOH, M = 60)',
+        msPeak: 60,
+        peaks: [
+          { x: 135, h: 78, w: 72, label: 'O–H acid (3300–2500)', color: '#2563eb' },
+          { x: 270, h: 88, w: 10, label: 'C=O (1715)', color: '#dc2626' }
+        ],
+        note: 'Peak O–H cực rộng (3300–2500 cm⁻¹) kết hợp peak C=O nhọn ở 1715 cm⁻¹. Đỉnh [M⁺] = 60.'
+      },
+      ester: {
+        name: 'Ethyl acetate (CH₃COOC₂H₅, M = 88)',
+        msPeak: 88,
+        peaks: [
+          { x: 155, h: 42, w: 14, label: 'C–H (2980)', color: '#64748b' },
+          { x: 260, h: 90, w: 10, label: 'C=O ester (1740)', color: '#dc2626' },
+          { x: 330, h: 75, w: 12, label: 'C–O (1240)', color: '#059669' }
+        ],
+        note: 'KHÔNG có peak O–H (>3200 cm⁻¹); có peak C=O mạnh ở 1740 cm⁻¹ và C–O ở 1240 cm⁻¹. Đỉnh [M⁺] = 88.'
+      }
+    };
+
+    const SVG_DIAGRAMS = [
+      {
+        id: 'svg1', lessonId: 1, title: 'SVG 1: Orbital s, p & Xen phủ tạo liên kết σ, π',
+        caption: 'Xen phủ trục (s-s, s-p, p-p) tạo liên kết σ bền; xen phủ bên (p-p) tạo liên kết π kém bền hơn.',
+        explanation: 'Liên kết đơn gồm 1σ; liên kết đôi gồm 1σ + 1π; liên kết ba gồm 1σ + 2π. Phản ứng cộng của alkene/alkyne phá vỡ liên kết π trước.',
+        svg: `<svg viewBox="0 0 500 200" class="w-full h-auto rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+          <g transform="translate(85,95)"><circle r="30" fill="#818cf8" fill-opacity="0.65" stroke="#4f46e5" stroke-width="2"/><text y="55" text-anchor="middle" font-size="11" font-weight="700" fill="#4f46e5">AO s (Cầu)</text></g>
+          <g transform="translate(225,95)"><ellipse cx="-22" rx="22" ry="13" fill="#06b6d4" fill-opacity="0.7" stroke="#0891b2" stroke-width="2"/><ellipse cx="22" rx="22" ry="13" fill="#3b82f6" fill-opacity="0.7" stroke="#1d4ed8" stroke-width="2"/><text y="55" text-anchor="middle" font-size="11" font-weight="700" fill="#0891b2">Liên kết σ (Xen phủ trục)</text></g>
+          <g transform="translate(390,95)"><ellipse cx="-18" cy="-20" rx="11" ry="18" fill="#f43f5e" fill-opacity="0.6" stroke="#e11d48"/><ellipse cx="-18" cy="20" rx="11" ry="18" fill="#fb7185" fill-opacity="0.6" stroke="#e11d48"/><ellipse cx="18" cy="-20" rx="11" ry="18" fill="#f43f5e" fill-opacity="0.6" stroke="#e11d48"/><ellipse cx="18" cy="20" rx="11" ry="18" fill="#fb7185" fill-opacity="0.6" stroke="#e11d48"/><line x1="-18" y1="-20" x2="18" y2="-20" stroke="#e11d48" stroke-dasharray="3,2"/><line x1="-18" y1="20" x2="18" y2="20" stroke="#e11d48" stroke-dasharray="3,2"/><text y="58" text-anchor="middle" font-size="11" font-weight="700" fill="#e11d48">Liên kết π (Xen phủ bên)</text></g>
+        </svg>`
+      },
+      {
+        id: 'svg2', lessonId: 2, title: 'SVG 2: Đồ thị Enthalpy ΔᵣH & Xúc tác giảm Ea',
+        caption: 'Chất xúc tác tạo con đường mới có năng lượng hoạt hóa Ea thấp hơn nhưng KHÔNG làm thay đổi ΔᵣH.',
+        explanation: 'Phản ứng tỏa nhiệt (ΔᵣH < 0) có mức năng lượng chất đầu cao hơn sản phẩm. Xúc tác làm giảm đỉnh Ea giúp phản ứng xảy ra nhanh hơn.',
+        svg: `<svg viewBox="0 0 500 200" class="w-full h-auto rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+          <line x1="40" y1="170" x2="40" y2="20" stroke="#64748b" stroke-width="2"/><line x1="40" y1="170" x2="460" y2="170" stroke="#64748b" stroke-width="2"/>
+          <line x1="60" y1="90" x2="130" y2="90" stroke="#dc2626" stroke-width="4"/><text x="95" y="82" text-anchor="middle" font-size="11" font-weight="700" fill="#dc2626">Chất đầu</text>
+          <path d="M130,90 Q220,-10 310,140" fill="none" stroke="#ef4444" stroke-width="2.5"/><text x="225" y="34" text-anchor="middle" font-size="10" font-weight="700" fill="#ef4444">Không xúc tác (Ea lớn)</text>
+          <path d="M130,90 Q220,38 310,140" fill="none" stroke="#10b981" stroke-width="2.5" stroke-dasharray="5,3"/><text x="235" y="75" text-anchor="middle" font-size="10" font-weight="700" fill="#059669">Có xúc tác (Ea nhỏ)</text>
+          <line x1="310" y1="140" x2="420" y2="140" stroke="#2563eb" stroke-width="4"/><text x="365" y="158" text-anchor="middle" font-size="11" font-weight="700" fill="#2563eb">Sản phẩm (ΔᵣH &lt; 0)</text>
+        </svg>`
+      },
+      {
+        id: 'svg3', lessonId: 3, title: 'SVG 3: Điều chế & Thử tính tẩy màu khí Cl₂',
+        caption: 'MnO₂ + 4HCl(đặc) → MnCl₂ + Cl₂↑ + 2H₂O. Qua bình NaCl bão hòa (giữ HCl) rồi H₂SO₄ đặc (hút ẩm).',
+        explanation: 'Bông tẩm NaOH trên miệng bình thu giúp hấp thụ Cl₂ dư tránh độc. Giấy màu ẩm bị mất màu do Cl₂ + H₂O ⇌ HCl + HClO.',
+        svg: `<svg viewBox="0 0 500 200" class="w-full h-auto rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+          <path d="M50,65 L50,100 L25,155 L95,155 L70,100 L70,65 Z" fill="#fef9c3" stroke="#475569" stroke-width="2"/>
+          <text x="60" y="175" text-anchor="middle" font-size="10" font-weight="700" fill="#334155">MnO₂ + HCl đặc</text>
+          <path d="M62,65 L62,40 L170,40 L170,135" fill="none" stroke="#64748b" stroke-width="2.5"/>
+          <rect x="150" y="75" width="55" height="80" rx="6" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+          <text x="177" y="175" text-anchor="middle" font-size="10" font-weight="700" fill="#0369a1">NaCl bão hòa</text>
+          <path d="M188,100 L188,40 L290,40 L290,135" fill="none" stroke="#64748b" stroke-width="2.5"/>
+          <rect x="270" y="75" width="55" height="80" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+          <text x="297" y="175" text-anchor="middle" font-size="10" font-weight="700" fill="#b45309">H₂SO₄ đặc</text>
+          <path d="M308,100 L308,40 L420,40 L420,140" fill="none" stroke="#64748b" stroke-width="2.5"/>
+          <rect x="392" y="70" width="58" height="85" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+          <ellipse cx="421" cy="70" rx="20" ry="7" fill="#f43f5e"/>
+          <text x="421" y="57" text-anchor="middle" font-size="9" font-weight="700" fill="#e11d48">Bông NaOH</text>
+          <text x="421" y="120" text-anchor="middle" font-size="12" font-weight="800" fill="#15803d">Cl₂ khô</text>
+        </svg>`
+      },
+      {
+        id: 'svg4', lessonId: 4, title: 'SVG 4: Hệ thống Chuẩn độ Acid – Base',
+        caption: 'Burette chứa dung dịch chuẩn nhỏ từ từ xuống bình tam giác chứa chất cần định lượng + phenolphthalein.',
+        explanation: 'Điểm tương đương: dung dịch chuyển màu hồng nhạt bền trong 30 giây. Công thức: C₁V₁ = C₂V₂.',
+        svg: `<svg viewBox="0 0 500 200" class="w-full h-auto rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+          <rect x="70" y="180" width="130" height="8" rx="3" fill="#475569"/><rect x="92" y="15" width="7" height="165" fill="#64748b"/><rect x="92" y="50" width="78" height="5" fill="#475569"/>
+          <rect x="165" y="18" width="14" height="82" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+          <rect x="167" y="45" width="10" height="53" fill="#38bdf8" fill-opacity="0.7"/>
+          <path d="M162,130 L162,142 L140,178 L204,178 L182,142 L182,130 Z" fill="#fce7f3" stroke="#db2777" stroke-width="2"/>
+          <text x="215" y="45" font-size="11" font-weight="700" fill="#0284c7">← Burette (dd chuẩn đã biết Cₘ)</text>
+          <text x="215" y="155" font-size="11" font-weight="700" fill="#db2777">← Bình tam giác + Phenolphthalein</text>
+          <text x="215" y="172" font-size="10" fill="#475569">Đổi màu hồng nhạt bền 30s → C₁V₁ = C₂V₂</text>
+        </svg>`
+      },
+      {
+        id: 'svg5', lessonId: 5, title: 'SVG 5: Thí nghiệm Vòi phun khí NH₃',
+        caption: 'Chứng minh khí NH₃ tan cực mạnh trong nước (giảm áp suất bình cầu) và dung dịch có tính base (hóa hồng).',
+        explanation: 'NH₃ + H₂O ⇌ NH₄⁺ + OH⁻ tạo môi trường base làm phenolphthalein hóa màu hồng rực rỡ.',
+        svg: `<svg viewBox="0 0 500 200" class="w-full h-auto rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+          <circle cx="140" cy="60" r="42" fill="#fdf2f8" stroke="#475569" stroke-width="2"/>
+          <path d="M140,72 Q115,40 110,68 M140,72 Q165,40 170,68 M140,72 L140,42" fill="none" stroke="#ec4899" stroke-width="3" stroke-linecap="round"/>
+          <line x1="140" y1="72" x2="140" y2="175" stroke="#ec4899" stroke-width="3.5"/>
+          <path d="M85,152 L85,185 L195,185 L195,152" fill="none" stroke="#475569" stroke-width="2"/><rect x="87" y="164" width="106" height="19" fill="#bae6fd" fill-opacity="0.7"/>
+          <text x="215" y="55" font-size="12" font-weight="800" fill="#db2777">Bình cầu chứa NH₃ khô</text>
+          <text x="215" y="75" font-size="11" fill="#475569">Tia nước phun mạnh, hóa màu HỒNG</text>
+          <text x="215" y="168" font-size="11" font-weight="700" fill="#0369a1">Chậu nước + Phenolphthalein</text>
+        </svg>`
+      },
+      {
+        id: 'svg6', lessonId: 6, title: 'SVG 6: Chưng cất thường & Phễu chiết lỏng–lỏng',
+        caption: 'Chưng cất tách theo nhiệt độ sôi (nước làm lạnh vào dưới – ra trên); Chiết tách 2 chất lỏng không trộn lẫn.',
+        explanation: 'Lớp chất lỏng có khối lượng riêng lớn hơn (VD: nước) nằm ở dưới, xả qua khóa phễu chiết trước.',
+        svg: `<svg viewBox="0 0 500 200" class="w-full h-auto rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+          <text x="125" y="20" text-anchor="middle" font-size="11" font-weight="800" fill="#4f46e5">1. CHƯNG CẤT THƯỜNG</text>
+          <circle cx="65" cy="135" r="25" fill="#e0e7ff" stroke="#475569" stroke-width="2"/>
+          <line x1="70" y1="85" x2="205" y2="138" stroke="#475569" stroke-width="4"/>
+          <polygon points="100,88 188,123 182,136 94,101" fill="#bae6fd" fill-opacity="0.6" stroke="#0284c7"/>
+          <text x="105" y="80" font-size="9" font-weight="700" fill="#0284c7">Nước ra (trên)</text>
+          <text x="148" y="152" font-size="9" font-weight="700" fill="#0284c7">Nước vào (dưới)</text>
+          <line x1="275" y1="15" x2="275" y2="185" stroke="#cbd5e1" stroke-dasharray="4,4"/>
+          <text x="385" y="20" text-anchor="middle" font-size="11" font-weight="800" fill="#0891b2">2. PHỄU CHIẾT</text>
+          <path d="M345,50 L425,50 L392,130 L392,155 L378,155 L378,130 Z" fill="#fff" stroke="#475569" stroke-width="2"/>
+          <path d="M352,65 L418,65 L408,92 L362,92 Z" fill="#fde047" fill-opacity="0.8"/>
+          <path d="M362,92 L408,92 L392,130 L378,130 Z" fill="#38bdf8" fill-opacity="0.7"/>
+          <text x="425" y="82" font-size="9" font-weight="700" fill="#ca8a04">Lớp trên</text>
+          <text x="412" y="115" font-size="9" font-weight="700" fill="#0284c7">Lớp dưới</text>
+        </svg>`
+      },
+      {
+        id: 'svg7', lessonId: 6, title: 'SVG 7: Mô phỏng Phổ IR & MS Tương tác (GDPT 2018)',
+        caption: 'Chọn chất hữu cơ bên dưới để xem đỉnh hấp thụ đặc trưng trên Phổ Hồng ngoại (IR) và đỉnh [M⁺] trên Phổ MS.',
+        interactiveIR: true,
+        explanation: 'Dựa vào vùng số sóng 3600–3200 (O–H alcohol), 3300–2500 (O–H acid), 1750–1700 (C=O) kết hợp giá trị m/z lớn nhất trên MS để xác định nhanh CTCT.'
+      },
+      {
+        id: 'svg8', lessonId: 7, title: 'SVG 8: Thử nghiệm Ethylene / Acetylene (+ Br₂ & AgNO₃/NH₃)',
+        caption: 'Cả C₂H₄ và C₂H₂ đều làm mất màu nước Br₂; riêng C₂H₂ tạo kết tủa vàng nhạt Ag₂C₂ với AgNO₃/NH₃.',
+        explanation: 'Phân biệt C₂H₄ và C₂H₂ bằng dung dịch AgNO₃/NH₃: chỉ alk-1-yne (C₂H₂) tạo kết tủa vàng nhạt AgC≡CAg↓.',
+        svg: `<svg viewBox="0 0 500 200" class="w-full h-auto rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+          <rect x="45" y="55" width="44" height="105" rx="20" fill="#f1f5f9" stroke="#475569" stroke-width="2"/>
+          <text x="67" y="180" text-anchor="middle" font-size="10" font-weight="700" fill="#334155">Khí C₂H₄ / C₂H₂</text>
+          <path d="M67,55 L67,30 L210,30 L210,135" fill="none" stroke="#64748b" stroke-width="2.5"/>
+          <rect x="188" y="60" width="44" height="100" rx="20" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+          <text x="210" y="180" text-anchor="middle" font-size="10" font-weight="700" fill="#b45309">dd Br₂ (Mất màu)</text>
+          <rect x="330" y="60" width="44" height="100" rx="20" fill="#fef9c3" stroke="#ca8a04" stroke-width="2"/>
+          <circle cx="352" cy="140" r="10" fill="#eab308"/>
+          <text x="352" y="180" text-anchor="middle" font-size="10" font-weight="700" fill="#a16207">AgNO₃/NH₃ (Ag₂C₂↓ vàng)</text>
+        </svg>`
+      },
+      {
+        id: 'svg9', lessonId: 8, title: 'SVG 9: Sơ đồ Nhận biết Bộ tứ Hữu cơ (Hóa 11)',
+        caption: '4 thuốc thử vàng: Cu(OH)₂ (Glycerol), Nước Br₂ (Phenol), Tollens (Aldehyde), Quỳ tím / NaHCO₃ (Carboxylic Acid).',
+        explanation: 'Glycerol → phức xanh lam; Phenol → kết tủa trắng 2,4,6-tribromophenol; Aldehyde → tráng bạc Ag↓; Carboxylic acid → quỳ đỏ / sủi bọt CO₂.',
+        svg: `<svg viewBox="0 0 500 200" class="w-full h-auto rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+          <g transform="translate(20,25)"><rect width="105" height="145" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/><text x="52" y="30" text-anchor="middle" font-size="11" font-weight="800" fill="#1d4ed8">Glycerol</text><text x="52" y="60" text-anchor="middle" font-size="10" fill="#334155">+ Cu(OH)₂</text><circle cx="52" cy="100" r="18" fill="#2563eb"/><text x="52" y="135" text-anchor="middle" font-size="10" font-weight="700" fill="#1d4ed8">dd Xanh lam</text></g>
+          <g transform="translate(138,25)"><rect width="105" height="145" rx="12" fill="#fdf2f8" stroke="#db2777" stroke-width="2"/><text x="52" y="30" text-anchor="middle" font-size="11" font-weight="800" fill="#be185d">Phenol</text><text x="52" y="60" text-anchor="middle" font-size="10" fill="#334155">+ Nước Br₂</text><circle cx="52" cy="100" r="18" fill="#fff" stroke="#cbd5e1" stroke-width="2"/><text x="52" y="135" text-anchor="middle" font-size="10" font-weight="700" fill="#be185d">Kết tủa trắng</text></g>
+          <g transform="translate(256,25)"><rect width="105" height="145" rx="12" fill="#f8fafc" stroke="#475569" stroke-width="2"/><text x="52" y="30" text-anchor="middle" font-size="11" font-weight="800" fill="#334155">Aldehyde</text><text x="52" y="60" text-anchor="middle" font-size="10" fill="#334155">+ Tollens (t°)</text><circle cx="52" cy="100" r="18" fill="#cbd5e1" stroke="#64748b" stroke-width="2"/><text x="52" y="135" text-anchor="middle" font-size="10" font-weight="700" fill="#334155">Tráng bạc Ag↓</text></g>
+          <g transform="translate(374,25)"><rect width="105" height="145" rx="12" fill="#fff1f2" stroke="#e11d48" stroke-width="2"/><text x="52" y="30" text-anchor="middle" font-size="11" font-weight="800" fill="#be123c">Acid RCOOH</text><text x="52" y="60" text-anchor="middle" font-size="10" fill="#334155">+ NaHCO₃</text><circle cx="52" cy="100" r="18" fill="#fda4af"/><text x="52" y="135" text-anchor="middle" font-size="10" font-weight="700" fill="#be123c">Sủi bọt CO₂↑</text></g>
+        </svg>`
+      }
+    ];
+
+    // =========================================================================
+    // 4. 4 INTERACTIVE REACTION CHAINS
+    // =========================================================================
+    const CHAINS = {
+      nitrogen: {
+        title: 'Chuỗi Vô cơ 1: Chu trình Nitrogen (Haber-Bosch → HNO₃)',
+        nodes: ['N₂', 'NH₃', 'NO', 'NO₂', 'HNO₃', 'Cu(NO₃)₂'],
+        steps: [
+          { eq: 'N₂ + 3H₂ ⇌ 2NH₃', cond: '450°C, 200 bar, xt Fe', type: 'Oxi hóa – khử (thuận nghịch, ΔH < 0)', trap: 'Tăng áp suất đẩy cân bằng sang phải; tăng nhiệt độ đẩy sang trái.' },
+          { eq: '4NH₃ + 5O₂ → 4NO + 6H₂O', cond: 'xt Pt, 850°C', type: 'Oxi hóa – khử', trap: 'Không có xúc tác Pt sẽ cháy tạo N₂ thay vì NO.' },
+          { eq: '2NO + O₂ → 2NO₂', cond: 'Nhiệt độ thường', type: 'Oxi hóa – khử', trap: 'Khí NO không màu hóa nâu đỏ ngay khi gặp không khí.' },
+          { eq: '4NO₂ + O₂ + 2H₂O → 4HNO₃', cond: 'Nhiệt độ thường', type: 'Oxi hóa – khử', trap: 'Cơ chế hình thành mưa acid từ khí thải NOₓ.' },
+          { eq: 'Cu + 4HNO₃(đặc) → Cu(NO₃)₂ + 2NO₂↑ + 2H₂O', cond: 'Nhiệt độ thường', type: 'Oxi hóa – khử', trap: 'Dung dịch hóa xanh lam, thoát khí nâu đỏ. Với HNO₃ loãng tạo khí NO.' }
+        ]
+      },
+      sulfur: {
+        title: 'Chuỗi Vô cơ 2: Chu trình Sulfur (Sản xuất H₂SO₄)',
+        nodes: ['FeS₂', 'SO₂', 'SO₃', 'H₂SO₄', 'BaSO₄'],
+        steps: [
+          { eq: '4FeS₂ + 11O₂ → 2Fe₂O₃ + 8SO₂', cond: 't° cao', type: 'Oxi hóa – khử', trap: 'Đốt quặng pyrite sắt trong công nghiệp sản xuất H₂SO₄.' },
+          { eq: '2SO₂ + O₂ ⇌ 2SO₃', cond: 'xt V₂O₅, 450°C', type: 'Oxi hóa – khử thuận nghịch', trap: 'Phản ứng tỏa nhiệt (ΔH < 0).' },
+          { eq: 'SO₃ + H₂O → H₂SO₄', cond: 'Hấp thụ bằng H₂SO₄ đặc tạo Oleum rồi pha loãng', type: 'Hóa hợp', trap: 'Không hấp thụ trực tiếp bằng nước vì tạo sương mù acid.' },
+          { eq: 'H₂SO₄ + BaCl₂ → BaSO₄↓ + 2HCl', cond: 'Nhiệt độ thường', type: 'Trao đổi ion', trap: 'Kết tủa trắng BaSO₄ không tan trong acid mạnh.' }
+        ]
+      },
+      openOrg: {
+        title: 'Chuỗi Hữu cơ 3: Mạch hở (CH₄ → Ethyl Acetate)',
+        nodes: ['CH₄', 'C₂H₂', 'C₂H₄', 'C₂H₅OH', 'CH₃CHO', 'CH₃COOH', 'CH₃COOC₂H₅'],
+        steps: [
+          { eq: '2CH₄ → C₂H₂ + 3H₂', cond: '1500°C, làm lạnh nhanh', type: 'Tách H₂', trap: 'Điều chế acetylene trong công nghiệp từ khí thiên nhiên.' },
+          { eq: 'C₂H₂ + H₂ → C₂H₄', cond: 'xt Lindlar (Pd/PbCO₃), t°', type: 'Phản ứng cộng', trap: 'Nếu dùng xt Ni sẽ cộng tiếp thành ethane (C₂H₆).' },
+          { eq: 'C₂H₄ + H₂O → C₂H₅OH', cond: 'xt H₃PO₄ / H₂SO₄ loãng, t°', type: 'Hydrate hóa', trap: 'Điều chế ethanol công nghiệp.' },
+          { eq: 'C₂H₅OH + CuO → CH₃CHO + Cu + H₂O', cond: 't°', type: 'Oxi hóa không hoàn toàn', trap: 'Alcohol bậc I → Aldehyde; chất rắn đen chuyển đỏ.' },
+          { eq: '2CH₃CHO + O₂ → 2CH₃COOH', cond: 'xt Mn²⁺, t°', type: 'Oxi hóa', trap: 'Hoặc dùng Br₂/H₂O để oxi hóa aldehyde thành acid.' },
+          { eq: 'CH₃COOH + C₂H₅OH ⇌ CH₃COOC₂H₅ + H₂O', cond: 'xt H₂SO₄ đặc, t°', type: 'Ester hóa (thuận nghịch)', trap: 'H₂SO₄ đặc vừa xúc tác vừa hút nước đẩy cân bằng sang phải.' }
+        ]
+      },
+      areneOrg: {
+        title: 'Chuỗi Hữu cơ 4: Vòng thơm (Benzene → Phenol & Acid Picric)',
+        nodes: ['C₂H₂', 'C₆H₆', 'C₆H₅Cl', 'C₆H₅ONa', 'C₆H₅OH', 'Acid Picric'],
+        steps: [
+          { eq: '3C₂H₂ → C₆H₆', cond: '600°C, xt C (than hoạt tính)', type: 'Trime hóa', trap: 'Cầu nối quan trọng giữa hydrocarbon mạch hở và vòng thơm.' },
+          { eq: 'C₆H₆ + Cl₂ → C₆H₅Cl + HCl', cond: 'xt FeCl₃, t°', type: 'Thế vòng thơm', trap: 'Nếu dùng ánh sáng (không FeCl₃) sẽ cộng tạo C₆H₆Cl₆ (thuốc trừ sâu 666).' },
+          { eq: 'C₆H₅Cl + 2NaOH(đặc) → C₆H₅ONa + NaCl + H₂O', cond: '300°C, áp suất cao', type: 'Thủy phân dẫn xuất halogen thơm', trap: 'Liên kết C–Cl gắn trực tiếp vòng benzene rất bền, cần t° và p cao.' },
+          { eq: 'C₆H₅ONa + CO₂ + H₂O → C₆H₅OH + NaHCO₃', cond: 'Nhiệt độ thường', type: 'Trao đổi acid–base', trap: 'Chứng minh tính acid của Phenol yếu hơn cả H₂CO₃.' },
+          { eq: 'C₆H₅OH + 3HNO₃(đặc) → C₆H₂(NO₂)₃OH↓ + 3H₂O', cond: 'xt H₂SO₄ đặc', type: 'Nitro hóa vòng thơm', trap: 'Tạo kết tủa vàng 2,4,6-trinitrophenol (acid picric).' }
+        ]
+      }
+    };
+
+    // =========================================================================
+    // 5. 20 VSAT & THPT QG QUESTIONS
+    // =========================================================================
+    const QUIZ_DATA = [
+      // PART I: 10 MCQ
+      { id:'q1', part:1, lesson:1, q:'Cấu hình electron của ion Fe³⁺ (Z = 26) là:', options:['[Ar]3d⁶4s²','[Ar]3d⁵','[Ar]3d⁶','[Ar]3d³4s²'], answer:1, explain:'Fe: [Ar]3d⁶4s² → mất 2e ở 4s và 1e ở 3d → Fe³⁺: [Ar]3d⁵.' },
+      { id:'q2', part:1, lesson:1, q:'Nhiệt độ sôi của H₂O (100°C) cao hơn hẳn H₂S (-60°C) là do:', options:['Phân tử khối H₂O lớn hơn H₂S','Giữa các phân tử H₂O có liên kết hydrogen','H₂O có liên kết ion','Tương tác van der Waals của H₂O mạnh hơn'], answer:1, explain:'O có độ âm điện lớn và kích thước nhỏ nên H₂O tạo được liên kết hydrogen liên phân tử bền vững.' },
+      { id:'q3', part:1, lesson:2, q:'Số oxi hóa của Oxygen trong hợp chất OF₂ và H₂O₂ lần lượt là:', options:['-2 và -2','+2 và -1','-1 và +2','+2 và -2'], answer:1, explain:'Trong OF₂, F luôn là -1 → O là +2. Trong H₂O₂, H là +1 → O là -1.' },
+      { id:'q4', part:1, lesson:3, q:'Dãy các hydrohalic acid sắp xếp theo chiều tính acid tăng dần là:', options:['HI < HBr < HCl < HF','HF < HCl < HBr < HI','HCl < HBr < HI < HF','HF < HBr < HCl < HI'], answer:1, explain:'Độ dài liên kết H–X tăng dần từ HF đến HI nên khả năng phân li H⁺ tăng dần: HF < HCl < HBr < HI.' },
+      { id:'q5', part:1, lesson:4, q:'Dung dịch muối nào sau đây có pH > 7 (làm quỳ tím hóa xanh)?', options:['NH₄Cl','NaCl','Na₂CO₃','FeCl₃'], answer:2, explain:'Ion CO₃²⁻ thủy phân tạo OH⁻: CO₃²⁻ + H₂O ⇌ HCO₃⁻ + OH⁻ → môi trường base (pH > 7).' },
+      { id:'q6', part:1, lesson:5, q:'Hiện tượng phú dưỡng ở ao hồ chủ yếu do sự dư thừa của các nguyên tố dinh dưỡng nào?', options:['Carbon và Hydrogen','Nitrogen và Phosphorus','Sulfur và Chlorine','Sodium và Potassium'], answer:1, explain:'Dư thừa ion NO₃⁻ (N) và PO₄³⁻ (P) làm tảo phát triển bùng nổ gây phú dưỡng.' },
+      { id:'q7', part:1, lesson:6, q:'Trên phổ IR của một chất hữu cơ thấy peak tù rộng ở 3350 cm⁻¹ và không có peak ở vùng 1700 cm⁻¹. Chất đó thuộc loại:', options:['Aldehyde','Carboxylic acid','Alcohol','Ester'], answer:2, explain:'3350 cm⁻¹ là nhóm –OH alcohol; không có peak ~1700 cm⁻¹ chứng tỏ không có nhóm C=O.' },
+      { id:'q8', part:1, lesson:7, q:'Sản phẩm chính khi cộng HBr vào propene (CH₂=CH–CH₃) theo quy tắc Markovnikov là:', options:['1-bromopropane','2-bromopropane','1,2-dibromopropane','Propan-2-ol'], answer:1, explain:'H cộng vào C có nhiều H hơn (CH₂), Br cộng vào C ít H hơn (CH) → CH₃–CHBr–CH₃ (2-bromopropane).' },
+      { id:'q9', part:1, lesson:8, q:'Chất nào sau đây vừa làm quỳ tím hóa đỏ, vừa tham gia phản ứng tráng bạc với thuốc thử Tollens?', options:['CH₃COOH','CH₃CHO','HCOOH','C₆H₅OH'], answer:2, explain:'Formic acid (HCOOH) có cả nhóm –COOH (tính acid) và nhóm –CHO (tráng bạc tạo 2Ag).' },
+      { id:'q10', part:1, lesson:8, q:'Thuốc thử duy nhất để phân biệt Glycerol, Phenol và Ethanol là:', options:['Quỳ tím','Kim loại Na','Nước Br₂ và Cu(OH)₂','Dung dịch NaOH'], answer:2, explain:'Cu(OH)₂ nhận biết Glycerol (xanh lam); nước Br₂ nhận biết Phenol (kết tủa trắng); còn lại Ethanol.' },
+
+      // PART II: 4 TRUE/FALSE
+      {
+        id:'q11', part:2, lesson:2, q:'Xét các phát biểu về Năng lượng hóa học (Enthalpy):',
+        statements: [
+          { text:'a) Phản ứng tỏa nhiệt có ΔᵣH°₂₉₈ < 0.', ans:true },
+          { text:'b) Đơn chất bền ở điều kiện chuẩn (như O₂(g), N₂(g)) có ΔfH°₂₉₈ = 0.', ans:true },
+          { text:'c) Tính ΔᵣH° theo năng lượng liên kết E_b lấy Tổng E_b(Sản phẩm) − Tổng E_b(Chất đầu).', ans:false },
+          { text:'d) Chất xúc tác làm giảm năng lượng hoạt hóa Ea nhưng không làm đổi ΔᵣH°.', ans:true }
+        ],
+        explain:'c) Sai: Theo E_b phải lấy Chất đầu trừ Sản phẩm.'
+      },
+      {
+        id:'q12', part:2, lesson:4, q:'Xét cân bằng: N₂(g) + 3H₂(g) ⇌ 2NH₃(g) (ΔᵣH°₂₉₈ = -91,8 kJ):',
+        statements: [
+          { text:'a) Tăng áp suất chung của hệ làm cân bằng chuyển dịch theo chiều thuận.', ans:true },
+          { text:'b) Tăng nhiệt độ làm cân bằng chuyển dịch theo chiều thuận.', ans:false },
+          { text:'c) Thêm chất xúc tác Fe làm tăng hiệu suất tổng hợp NH₃ ở trạng thái cân bằng.', ans:false },
+          { text:'d) Hằng số cân bằng Kc chỉ phụ thuộc vào nhiệt độ.', ans:true }
+        ],
+        explain:'b) Sai (tỏa nhiệt nên tăng T dịch nghịch). c) Sai (xúc tác không làm chuyển dịch cân bằng).'
+      },
+      {
+        id:'q13', part:2, lesson:5, q:'Xét tính chất của H₂SO₄ đặc và khí SO₂:',
+        statements: [
+          { text:'a) Khi pha loãng H₂SO₄ đặc, rót từ từ acid vào nước và khuấy nhẹ.', ans:true },
+          { text:'b) Al, Fe, Cr bị thụ động hóa trong dung dịch H₂SO₄ đặc nguội.', ans:true },
+          { text:'c) Khí SO₂ làm mất màu nước Br₂ chứng tỏ SO₂ có tính oxi hóa.', ans:false },
+          { text:'d) H₂SO₄ đặc làm than hóa đường saccharose do tính háo nước.', ans:true }
+        ],
+        explain:'c) Sai: SO₂ (+4) lên H₂SO₄ (+6) khi gặp Br₂ → SO₂ thể hiện tính khử.'
+      },
+      {
+        id:'q14', part:2, lesson:8, q:'Xét tính chất của các dẫn xuất Hydrocarbon:',
+        statements: [
+          { text:'a) Đun nóng 1 mol HCHO với lượng dư thuốc thử Tollens thu được tối đa 4 mol Ag.', ans:true },
+          { text:'b) Phenol tác dụng được với dung dịch NaHCO₃ giải phóng khí CO₂.', ans:false },
+          { text:'c) Acetone (CH₃COCH₃) tạo kết tủa vàng iodoform (CHI₃) với I₂/NaOH.', ans:true },
+          { text:'d) Tách nước butan-2-ol (H₂SO₄ đặc, 170°C) cho sản phẩm chính là but-2-ene.', ans:true }
+        ],
+        explain:'b) Sai: Phenol yếu hơn H₂CO₃ nên không tác dụng với NaHCO₃. d) Đúng theo quy tắc Zaitsev.'
+      },
+
+      // PART III: 4 SHORT ANSWER + 2 MATCHING
+      { id:'q15', part:3, type:'short', lesson:1, q:'Chlorine có 2 đồng vị ³⁵Cl (75%) và ³⁷Cl (25%). Tính nguyên tử khối trung bình Ā của Chlorine (dùng dấu chấm):', answer:'35.5', explain:'Ā = (35×75 + 37×25)/100 = 35.5.' },
+      { id:'q16', part:3, type:'short', lesson:3, q:'Một phản ứng có hệ số nhiệt độ Van\'t Hoff γ = 3. Khi tăng nhiệt độ từ 20°C lên 40°C thì tốc độ phản ứng tăng bao nhiêu lần?', answer:'9', explain:'v₂/v₁ = 3^((40-20)/10) = 3² = 9 lần.' },
+      { id:'q17', part:3, type:'short', lesson:4, q:'Tính pH của dung dịch Ba(OH)₂ có nồng độ 0,005 M (ở 25°C):', answer:'12', explain:'[OH⁻] = 2 × 0,005 = 0,01 M → pOH = 2 → pH = 14 − 2 = 12.' },
+      { id:'q18', part:3, type:'short', lesson:7, q:'Tính độ bất bão hòa k của phân tử Styrene (C₈H₈):', answer:'5', explain:'k = (2×8 + 2 − 8)/2 = 5 (gồm 1 vòng benzene có k=4 và 1 nối đôi C=C ở nhánh).' },
+      {
+        id:'q19', part:3, type:'match', lesson:6, q:'Ghép nối VSAT: Ghép vùng số sóng IR (Cột A) với nhóm chức tương ứng (Cột B):',
+        pairs: [
+          { left:'1. Peak tù rộng 3600–3200 cm⁻¹', right:'Nhóm –OH (Alcohol)', options:['Nhóm C=O (Carbonyl/Acid)','Nhóm –OH (Alcohol)','Nhóm –OH (Carboxylic acid)'] },
+          { left:'2. Peak nhọn mạnh 1750–1700 cm⁻¹', right:'Nhóm C=O (Carbonyl/Acid)', options:['Nhóm C=O (Carbonyl/Acid)','Nhóm –OH (Alcohol)','Nhóm –OH (Carboxylic acid)'] },
+          { left:'3. Peak rất rộng 3300–2500 cm⁻¹', right:'Nhóm –OH (Carboxylic acid)', options:['Nhóm C=O (Carbonyl/Acid)','Nhóm –OH (Alcohol)','Nhóm –OH (Carboxylic acid)'] }
+        ],
+        explain:'Nhớ 3 vùng vàng phổ IR: 3600–3200 (OH alcohol), 3300–2500 (OH acid), 1750–1700 (C=O).'
+      },
+      {
+        id:'q20', part:3, type:'match', lesson:3, q:'Ghép nối VSAT: Ghép ion halide (Cột A) với màu kết tủa khi nhỏ dd AgNO₃ (Cột B):',
+        pairs: [
+          { left:'1. Ion Cl⁻', right:'Kết tủa trắng (AgCl)', options:['Kết tủa vàng đậm (AgI)','Kết tủa trắng (AgCl)','Không có kết tủa (AgF tan)'] },
+          { left:'2. Ion I⁻', right:'Kết tủa vàng đậm (AgI)', options:['Kết tủa vàng đậm (AgI)','Kết tủa trắng (AgCl)','Không có kết tủa (AgF tan)'] },
+          { left:'3. Ion F⁻', right:'Không có kết tủa (AgF tan)', options:['Kết tủa vàng đậm (AgI)','Kết tủa trắng (AgCl)','Không có kết tủa (AgF tan)'] }
+        ],
+        explain:'AgF tan; AgCl trắng; AgBr vàng nhạt; AgI vàng đậm.'
+      }
+    ];
+
+    // =========================================================================
+    // 6. FLEXIO FX-799VN GUIDES
+    // =========================================================================
+    const FLEXIO_GUIDES = [
+      {
+        title: '1. Giải hệ 2–3–4 ẩn (Bảo toàn e & Bảo toàn khối lượng)',
+        desc: 'Dùng cho hỗn hợp kim loại + HCl/H₂SO₄/HNO₃ hoặc hỗn hợp hydrocarbon.',
+        keys: '<span class="keycap key-dark">MENU</span> → <span class="keycap key-light">9</span> → <span class="keycap key-light">1</span> → Chọn số ẩn <span class="keycap key-blue">2/3/4</span> → Nhập hệ số → <span class="keycap key-blue">=</span>',
+        example: '<b>VD:</b> Hỗn hợp Fe (x) và Cu (y) nặng 12g tạo 0,25 mol SO₂ (H₂SO₄ đặc nóng): 56x + 64y = 12 và 3x + 2y = 0,5 → x = 0,1; y = 0,1.'
+      },
+      {
+        title: '2. SHIFT + SOLVE cho bài toán Cân bằng Kc & pH',
+        desc: 'Tìm nghiệm X trực tiếp không cần khai triển phương trình bậc 2/bậc 3.',
+        keys: 'Nhập PT chứa <span class="keycap key-alpha">ALPHA</span><span class="keycap key-light">X</span> và dấu <span class="keycap key-alpha">ALPHA</span><span class="keycap key-light">CALC</span> → <span class="keycap key-shift">SHIFT</span><span class="keycap key-light">SOLVE</span> → <span class="keycap key-blue">=</span>',
+        example: '<b>VD:</b> Nhập <code>(2X)² / ((1-X)(1-X)) = 4</code> → SHIFT SOLVE → X = 0,5.'
+      },
+      {
+        title: '3. Tính nhanh pH và nồng độ [H⁺], [OH⁻]',
+        desc: 'Bấm trực tiếp bằng phím log cơ số 10 và 10ˣ.',
+        keys: 'pH: <span class="keycap key-light">-</span> <span class="keycap key-dark">log</span>([H⁺]) <span class="keycap key-blue">=</span> &nbsp;|&nbsp; [H⁺]: <span class="keycap key-shift">SHIFT</span> <span class="keycap key-dark">log</span>(-pH) <span class="keycap key-blue">=</span>',
+        example: '<b>VD:</b> Ba(OH)₂ 0,005M → bấm <code>14 + log(2 × 0.005) = 12</code>.'
+      },
+      {
+        title: '4. Dùng TABLE biện luận Công thức phân tử (Hữu cơ)',
+        desc: 'Quét nhanh số nguyên tử C (X) khi biết phân tử khối M từ phổ MS.',
+        keys: '<span class="keycap key-dark">MENU</span> → <span class="keycap key-light">8</span> (TABLE) → Nhập f(X) → Start: 1, End: 10, Step: 1',
+        example: '<b>VD:</b> Tìm alcohol no đơn chức M = 74 → f(X) = 14X + 18 → X = 4 cho 74 → C₄H₉OH.'
+      }
+    ];
+
+    // =========================================================================
+    // 7. RENDER LESSONS & SMART UX
+    // =========================================================================
+    function getTotalSubtopicsCount() {
+      return LESSONS.reduce((sum, l) => sum + l.sections.length, 0);
+    }
+
+    function renderLessonPills() {
+      const box = document.getElementById('lessonPills');
+      box.innerHTML = LESSONS.map(l => {
+        const isActive = l.id === appState.activeLessonId;
+        const doneCount = l.sections.filter((_, i) => appState.completedSubtopics.includes(`${l.id}-${i}`)).length;
+        const allDone = doneCount === l.sections.length;
+        return `
+          <button onclick="selectLesson(${l.id})" class="p-2.5 rounded-xl border text-left transition-all ${
+            isActive
+              ? 'bg-indigo-600 text-white border-indigo-600 shadow-md'
+              : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 hover:border-indigo-400 text-slate-700 dark:text-slate-300'
+          }">
+            <div class="flex items-center justify-between text-[10px] font-bold opacity-85">
+              <span>${l.grade}</span>
+              <span>${allDone ? '✅' : `${doneCount}/${l.sections.length}`}</span>
+            </div>
+            <div class="text-xs font-extrabold mt-0.5 truncate">Bài ${l.id}</div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectLesson(id) {
+      appState.activeLessonId = id;
+      saveState();
+      renderLessonPills();
+      renderActiveLesson();
+      syncDrawerNote();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function setLearningMode(mode) {
+      appState.learningMode = mode;
+      saveState();
+      updateModeButtonsUI();
+      const lc = document.getElementById('lessonContainer');
+      lc.classList.remove('mode-full', 'mode-core', 'mode-recall');
+      lc.classList.add(`mode-${mode}`);
+      const ra = document.getElementById('recallActions');
+      if (mode === 'recall') {
+        ra.classList.remove('hidden'); ra.classList.add('flex');
+        showToast('Active Recall BẬT: Bấm vào từng ô màu tím để lật đáp án!');
+      } else {
+        ra.classList.add('hidden'); ra.classList.remove('flex');
+      }
+    }
+
+    function updateModeButtonsUI() {
+      ['full', 'core', 'recall'].forEach(m => {
+        const b = document.getElementById(`mode-${m}`);
+        if (!b) return;
+        b.className = appState.learningMode === m
+          ? 'mode-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white shadow-sm transition'
+          : 'mode-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-white dark:hover:bg-slate-700 transition';
+      });
+    }
+
+    function revealAllCloze(show) {
+      document.querySelectorAll('#lessonContainer .cloze').forEach(el => {
+        el.classList.toggle('revealed', show);
+      });
+    }
+
+    function toggleAllAccordions(open) {
+      document.querySelectorAll('#lessonContainer .accordion-item').forEach(item => {
+        item.classList.toggle('accordion-open', open);
+        item.querySelector('.accordion-body').classList.toggle('hidden', !open);
+      });
+    }
+
+    function toggleSubtopicDone(key) {
+      const idx = appState.completedSubtopics.indexOf(key);
+      if (idx === -1) appState.completedSubtopics.push(key);
+      else appState.completedSubtopics.splice(idx, 1);
+      saveState();
+      renderLessonPills();
+      renderLessonStats();
+    }
+
+    function renderActiveLesson() {
+      const lesson = LESSONS.find(l => l.id === appState.activeLessonId) || LESSONS[0];
+      const savedHl = appState.highlights[lesson.id] || {};
+      const lessonSvgs = SVG_DIAGRAMS.filter(s => s.lessonId === lesson.id);
+
+      // Render Sticky Section Jump Pills
+      const jumpBox = document.getElementById('sectionJumpPills');
+      jumpBox.innerHTML = lesson.sections.map((s, idx) => `
+        <a href="#sec-${lesson.id}-${idx}" class="shrink-0 px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-100 dark:bg-slate-800 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 text-slate-700 dark:text-slate-300 transition">${s.jump}</a>
+      `).join('') + `<a href="#sec-traps-${lesson.id}" class="shrink-0 px-2.5 py-1 rounded-full text-[11px] font-bold bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300 transition">⚠️ Bẫy đề</a>`;
+
+      const container = document.getElementById('lessonContainer');
+      container.className = `space-y-4 mode-${appState.learningMode}`;
+
+      container.innerHTML = `
+        <!-- Hero -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 sm:p-6 shadow-sm">
+          <div class="flex flex-wrap items-center gap-2 mb-2">
+            <span class="px-2.5 py-0.5 rounded-lg text-xs font-bold bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300">${lesson.grade} • GDPT 2018</span>
+            <span class="px-2.5 py-0.5 rounded-lg text-xs font-bold bg-teal-100 dark:bg-teal-950 text-teal-700 dark:text-teal-300">${lesson.sections.length} Tiểu mục chuyên sâu</span>
+          </div>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">${lesson.title}</h2>
+          <p class="text-sm text-slate-500 dark:text-slate-400 mt-1.5">${lesson.summary}</p>
+        </div>
+
+        <!-- Collapsible Sub-topics -->
+        <div class="space-y-4">
+          ${lesson.sections.map((sec, idx) => {
+            const subKey = `${lesson.id}-${idx}`;
+            const isChecked = appState.completedSubtopics.includes(subKey);
+            const htmlContent = savedHl[idx] || sec.content;
+            return `
+              <div id="sec-${lesson.id}-${idx}" class="scroll-mt-40 accordion-item accordion-open bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden shadow-sm">
+                <div class="px-5 py-3.5 flex items-center justify-between gap-3 bg-slate-50/70 dark:bg-slate-800/40">
+                  <button onclick="toggleAccordion(this)" class="flex-1 flex items-center gap-2 text-left">
+                    <svg class="accordion-chevron w-5 h-5 text-indigo-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                    <span class="font-extrabold text-sm sm:text-base text-slate-900 dark:text-white">${sec.title}</span>
+                  </button>
+                  <label class="flex items-center gap-1.5 text-xs font-bold cursor-pointer shrink-0 px-2.5 py-1 rounded-lg ${isChecked ? 'bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300' : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300'}">
+                    <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleSubtopicDone('${subKey}')" class="accent-emerald-600 w-3.5 h-3.5"/>
+                    <span class="hidden sm:inline">Đã nắm vững</span>
+                  </label>
+                </div>
+                <div class="accordion-body px-5 py-4 border-t border-slate-100 dark:border-slate-800 highlightable-area" data-lesson="${lesson.id}" data-seckey="${idx}">
+                  ${htmlContent}
+                </div>
+              </div>
+            `;
+          }).join('')}
+
+          <!-- Exam Traps Box -->
+          <div id="sec-traps-${lesson.id}" class="scroll-mt-40 callout-trap space-y-2">
+            <div class="font-extrabold text-base text-rose-700 dark:text-rose-400">⚠️ Bẫy đề thi VSAT &amp; THPT QG — Bài ${lesson.id}</div>
+            <ul class="list-disc pl-5 space-y-1.5 text-sm text-rose-950 dark:text-rose-200">
+              ${lesson.traps.map(t => `<li>${t}</li>`).join('')}
+            </ul>
+          </div>
+
+          <!-- Embedded SVG Diagrams -->
+          ${lessonSvgs.length > 0 ? `
+            <div class="pt-2 space-y-3">
+              <h3 class="font-extrabold text-base text-slate-800 dark:text-slate-200">🧪 Sơ đồ trực quan của Bài ${lesson.id}</h3>
+              <div class="grid grid-cols-1 ${lessonSvgs.length > 1 ? 'lg:grid-cols-2' : ''} gap-4">
+                ${lessonSvgs.map(s => createSvgCardHTML(s)).join('')}
+              </div>
+            </div>
+          ` : ''}
+        </div>
+
+        <!-- Prev / Next -->
+        <div class="flex items-center justify-between pt-4">
+          <button onclick="selectLesson(${Math.max(1, lesson.id - 1)})" ${lesson.id === 1 ? 'disabled' : ''} class="px-4 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-sm font-bold disabled:opacity-40 hover:border-indigo-500 transition">← Bài trước</button>
+          <button onclick="selectLesson(${Math.min(8, lesson.id + 1)})" ${lesson.id === 8 ? 'disabled' : ''} class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-sm font-bold disabled:opacity-40 hover:bg-indigo-700 transition">Bài tiếp theo →</button>
+        </div>
+      `;
+
+      // Attach click-to-reveal for Cloze spans
+      container.querySelectorAll('.cloze').forEach(el => {
+        el.addEventListener('click', () => {
+          if (appState.learningMode === 'recall') el.classList.toggle('revealed');
+        });
+      });
+
+      // Init interactive IR/MS if present in lesson 6
+      if (lesson.id === 6) updateInteractiveIR('ethanol');
+      updateModeButtonsUI();
+    }
+
+    // =========================================================================
+    // 8. SVG LIBRARY & INTERACTIVE IR/MS SIMULATOR
+    // =========================================================================
+    function createSvgCardHTML(s) {
+      if (s.interactiveIR) {
+        return `
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm flex flex-col justify-between space-y-3">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <h4 class="font-bold text-sm text-slate-900 dark:text-white">${s.title}</h4>
+                <span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-teal-100 dark:bg-teal-950 text-teal-700 dark:text-teal-300">Tương tác</span>
+              </div>
+              <div class="flex flex-wrap gap-1.5 mb-2.5">
+                <button onclick="updateInteractiveIR('ethanol')" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-200">Ethanol</button>
+                <button onclick="updateInteractiveIR('ethanal')" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-200">Ethanal</button>
+                <button onclick="updateInteractiveIR('acetic')" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-200">Acetic acid</button>
+                <button onclick="updateInteractiveIR('ester')" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-200">Ethyl acetate</button>
+              </div>
+              <div class="ir-svg-mount"></div>
+              <p class="ir-note-mount text-xs font-medium text-indigo-700 dark:text-indigo-300 mt-2"></p>
+            </div>
+          </div>
+        `;
+      }
+      return `
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm flex flex-col justify-between space-y-3">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <h4 class="font-bold text-sm text-slate-900 dark:text-white">${s.title}</h4>
+              <span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400">Bài ${s.lessonId}</span>
+            </div>
+            ${s.svg}
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-2">${s.caption}</p>
+          </div>
+          <div>
+            <button onclick="this.nextElementSibling.classList.toggle('hidden')" class="w-full py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-indigo-50 dark:hover:bg-indigo-950/50 text-indigo-600 dark:text-indigo-400 text-xs font-bold transition">💡 Xem giải thích hiện tượng &amp; PTHH</button>
+            <div class="hidden mt-2 p-3 rounded-xl bg-indigo-50/70 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800/60 text-xs leading-relaxed">${s.explanation}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function updateInteractiveIR(key) {
+      const d = IR_MS_DATA[key];
+      const svgHTML = `
+        <svg viewBox="0 0 460 175" class="w-full h-auto rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+          <text x="15" y="20" font-size="11" font-weight="800" fill="#4f46e5">${d.name} | Đỉnh MS [M⁺] = ${d.msPeak}</text>
+          <line x1="30" y1="35" x2="430" y2="35" stroke="#94a3b8" stroke-width="1.5"/>
+          <line x1="30" y1="35" x2="30" y2="150" stroke="#94a3b8" stroke-width="1.5"/>
+          <line x1="30" y1="150" x2="430" y2="150" stroke="#94a3b8" stroke-width="1.5"/>
+          ${d.peaks.map(p => `
+            <path d="M${p.x - p.w/2},35 Q${p.x},${35 + p.h * 1.4} ${p.x + p.w/2},35" fill="none" stroke="${p.color}" stroke-width="2.5"/>
+            <text x="${p.x}" y="${Math.min(144, 48 + p.h)}" text-anchor="middle" font-size="9" font-weight="700" fill="${p.color}">${p.label}</text>
+          `).join('')}
+          <text x="45" y="166" font-size="9" fill="#64748b">3600</text>
+          <text x="155" y="166" font-size="9" fill="#64748b">2900</text>
+          <text x="265" y="166" font-size="9" fill="#64748b">1700</text>
+          <text x="355" y="166" font-size="9" fill="#64748b">1000 cm⁻¹</text>
+        </svg>
+      `;
+      document.querySelectorAll('.ir-svg-mount').forEach(el => el.innerHTML = svgHTML);
+      document.querySelectorAll('.ir-note-mount').forEach(el => el.textContent = d.note);
+    }
+
+    function renderSvgLibrary(filterVal = 'all') {
+      const grid = document.getElementById('svgLibraryGrid');
+      const items = filterVal === 'all' ? SVG_DIAGRAMS : SVG_DIAGRAMS.filter(s => String(s.lessonId) === String(filterVal));
+      grid.innerHTML = items.map(s => createSvgCardHTML(s)).join('');
+      if (items.some(i => i.interactiveIR)) updateInteractiveIR('ethanol');
+    }
+
+    // =========================================================================
+    // 9. 4 INTERACTIVE REACTION CHAINS
+    // =========================================================================
+    function renderChain(key) {
+      document.querySelectorAll('.chain-tab-btn').forEach(b => {
+        b.className = 'chain-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 transition';
+      });
+      const active = document.getElementById(`btnChain-${key}`);
+      if (active) active.className = 'chain-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 text-white shadow-sm transition';
+
+      const ch = CHAINS[key];
+      document.getElementById('chainDiagramBox').innerHTML = `
+        <h3 class="font-extrabold text-sm text-indigo-600 dark:text-indigo-400 mb-3">${ch.title}</h3>
+        <div class="flex flex-wrap items-center gap-2">
+          ${ch.nodes.map((node, i) => {
+            let h = `<span class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 font-mono font-bold text-sm">${node}</span>`;
+            if (i < ch.steps.length) {
+              h += `<button onclick="showChainStep('${key}', ${i})" class="px-2.5 py-1 rounded-full bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm transition">(${i + 1}) →</button>`;
+            }
+            return h;
+          }).join('')}
+        </div>
+      `;
+      showChainStep(key, 0);
+    }
+
+    function showChainStep(key, idx) {
+      const st = CHAINS[key].steps[idx];
+      document.getElementById('chainDetailPanel').innerHTML = `
+        <div class="space-y-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-lg bg-indigo-600 text-white text-xs font-bold">Phản ứng (${idx + 1})</span>
+            <span class="font-mono font-extrabold text-base text-slate-900 dark:text-white">${st.eq}</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+            <div class="p-3 rounded-xl bg-white/80 dark:bg-slate-900/80 border border-indigo-100 dark:border-indigo-900"><b class="text-indigo-600 dark:text-indigo-400 block mb-1">⚙️ Điều kiện</b>${st.cond}</div>
+            <div class="p-3 rounded-xl bg-white/80 dark:bg-slate-900/80 border border-indigo-100 dark:border-indigo-900"><b class="text-teal-600 dark:text-teal-400 block mb-1">🏷️ Loại phản ứng</b>${st.type}</div>
+            <div class="p-3 rounded-xl bg-white/80 dark:bg-slate-900/80 border border-rose-200 dark:border-rose-900"><b class="text-rose-600 dark:text-rose-400 block mb-1">⚠️ Bẫy cần nhớ</b>${st.trap}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 10. QUIZ RENDER & GRADE
+    // =========================================================================
+    function renderQuiz() {
+      const f = document.getElementById('quizLessonFilter').value;
+      const items = f === 'all' ? QUIZ_DATA : QUIZ_DATA.filter(q => String(q.lesson) === f);
+      document.getElementById('quizScoreBanner').classList.add('hidden');
+      document.getElementById('quizContainer').innerHTML = items.map((item, idx) => {
+        const badge = item.part === 1 ? 'Phần I • Trắc nghiệm' : item.part === 2 ? 'Phần II • Đúng/Sai' : (item.type === 'short' ? 'Phần III • Trả lời ngắn' : 'Phần III • Ghép nối VSAT');
+        let body = '';
+        if (item.part === 1) {
+          body = `<div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-3">${item.options.map((o, oi) => `
+            <label class="flex items-center gap-2 p-3 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800/60 cursor-pointer text-sm">
+              <input type="radio" name="${item.id}" value="${oi}" class="accent-indigo-600"/><span><b>${String.fromCharCode(65+oi)}.</b> ${o}</span>
+            </label>`).join('')}</div>`;
+        } else if (item.part === 2) {
+          body = `<div class="space-y-2 mt-3">${item.statements.map((st, si) => `
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 text-sm">
+              <span>${st.text}</span>
+              <div class="flex gap-3 text-xs font-bold shrink-0">
+                <label class="text-emerald-600 cursor-pointer"><input type="radio" name="${item.id}_${si}" value="true" class="accent-emerald-600"/> Đúng</label>
+                <label class="text-rose-600 cursor-pointer"><input type="radio" name="${item.id}_${si}" value="false" class="accent-rose-600"/> Sai</label>
+              </div>
+            </div>`).join('')}</div>`;
+        } else if (item.type === 'short') {
+          body = `<div class="mt-3"><input id="in_${item.id}" type="text" placeholder="Nhập đáp án số..." class="w-full sm:w-64 px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-sm font-mono font-bold outline-none focus:border-indigo-500"/></div>`;
+        } else {
+          body = `<div class="space-y-2 mt-3">${item.pairs.map((p, pi) => `
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 text-sm">
+              <span class="font-bold">${p.left}</span>
+              <select id="m_${item.id}_${pi}" class="px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 text-xs font-semibold">
+                <option value="">-- Chọn ghép nối --</option>
+                ${p.options.map(op => `<option value="${op}">${op}</option>`).join('')}
+              </select>
+            </div>`).join('')}</div>`;
+        }
+        return `
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold px-2.5 py-0.5 rounded-lg bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400">${badge} • Bài ${item.lesson}</span>
+              <span id="st_${item.id}" class="text-xs font-extrabold"></span>
+            </div>
+            <p class="font-bold text-sm sm:text-base">Câu ${idx+1}: ${item.q}</p>
+            ${body}
+            <div id="ex_${item.id}" class="hidden mt-3 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-xs"><b>💡 Giải thích:</b> ${item.explain}</div>
+          </div>`;
+      }).join('');
+    }
+
+    function gradeQuiz() {
+      const f = document.getElementById('quizLessonFilter').value;
+      const items = f === 'all' ? QUIZ_DATA : QUIZ_DATA.filter(q => String(q.lesson) === f);
+      let ok = 0;
+      items.forEach(item => {
+        let right = false;
+        if (item.part === 1) {
+          const c = document.querySelector(`input[name="${item.id}"]:checked`);
+          if (c && Number(c.value) === item.answer) right = true;
+        } else if (item.part === 2) {
+          right = item.statements.every((st, si) => {
+            const c = document.querySelector(`input[name="${item.id}_${si}"]:checked`);
+            return c && String(c.value) === String(st.ans);
+          });
+        } else if (item.type === 'short') {
+          const v = (document.getElementById(`in_${item.id}`).value || '').trim().replace(',', '.');
+          if (v === item.answer) right = true;
+        } else {
+          right = item.pairs.every((p, pi) => document.getElementById(`m_${item.id}_${pi}`).value === p.right);
+        }
+        if (right) ok++;
+        const stEl = document.getElementById(`st_${item.id}`);
+        stEl.textContent = right ? '✅ Đúng' : '❌ Chưa đúng';
+        stEl.className = right ? 'text-xs font-extrabold text-emerald-600' : 'text-xs font-extrabold text-rose-600';
+        document.getElementById(`ex_${item.id}`).classList.remove('hidden');
+      });
+      const b = document.getElementById('quizScoreBanner');
+      b.classList.remove('hidden');
+      document.getElementById('quizScoreNumber').textContent = `${ok} / ${items.length}`;
+      document.getElementById('quizScoreDetail').textContent = `Bạn trả lời đúng ${Math.round(ok/items.length*100)}% số câu hỏi. Xem giải thích chi tiết bên dưới!`;
+      b.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function resetQuiz() { renderQuiz(); showToast('Đã làm mới bài kiểm tra'); }
+
+    // =========================================================================
+    // 11. LAB CALCULATORS & FLEXIO
+    // =========================================================================
+    function renderFlexioGuides() {
+      document.getElementById('flexioGuidesContainer').innerHTML = FLEXIO_GUIDES.map(g => `
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm space-y-2.5">
+          <h3 class="font-extrabold text-sm sm:text-base">${g.title}</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400">${g.desc}</p>
+          <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-xs leading-loose">${g.keys}</div>
+          <div class="text-xs leading-relaxed">${g.example}</div>
+        </div>
+      `).join('');
+    }
+
+    function runCalcIso() {
+      const a1 = parseFloat(document.getElementById('isoA1').value);
+      const p1 = parseFloat(document.getElementById('isoP1').value);
+      const a2 = parseFloat(document.getElementById('isoA2').value);
+      let p2 = parseFloat(document.getElementById('isoP2').value);
+      const out = document.getElementById('resIso');
+      if (isNaN(a1) || isNaN(p1) || isNaN(a2)) { out.textContent = 'Nhập đủ A₁, %₁, A₂'; return; }
+      if (isNaN(p2)) p2 = 100 - p1;
+      const avg = (a1 * p1 + a2 * p2) / (p1 + p2);
+      out.textContent = `Ā = ${avg.toFixed(3)} (p₂ = ${p2.toFixed(2)}%)`;
+    }
+
+    function runCalcPH() {
+      const t = document.getElementById('calcPhType').value;
+      const v = parseFloat(document.getElementById('calcPhVal').value);
+      const out = document.getElementById('resPH');
+      if (isNaN(v) || v <= 0) { out.textContent = 'Nhập nồng độ > 0'; return; }
+      const ph = t === 'H' ? -Math.log10(v) : 14 + Math.log10(v);
+      out.textContent = `pH = ${ph.toFixed(2)} | pOH = ${(14 - ph).toFixed(2)}`;
+    }
+
+    function runCalcK() {
+      const C = parseInt(document.getElementById('calcKC').value) || 0;
+      const H = parseInt(document.getElementById('calcKH').value) || 0;
+      const N = parseInt(document.getElementById('calcKN').value) || 0;
+      const X = parseInt(document.getElementById('calcKX').value) || 0;
+      const out = document.getElementById('resK');
+      if (C <= 0) { out.textContent = 'Nhập số C > 0'; return; }
+      const k = (2 * C + 2 + N - H - X) / 2;
+      out.textContent = `k = ${k} (${k === 0 ? 'No, mạch hở' : k + ' liên kết π + vòng'})`;
+    }
+
+    function runCalcGas() {
+      const v = parseFloat(document.getElementById('calcGasV').value);
+      const m = parseFloat(document.getElementById('calcGasMode').value);
+      const out = document.getElementById('resGas');
+      if (isNaN(v) || v < 0) { out.textContent = 'Nhập V ≥ 0'; return; }
+      out.textContent = `n = ${(v / m).toFixed(4)} mol`;
+    }
+
+    // =========================================================================
+    // 12. HIGHLIGHT 5 COLORS, NOTES, DRAWER & BACKUP
+    // =========================================================================
+    function applyHighlight(cls) {
+      const sel = window.getSelection();
+      if (!sel || sel.isCollapsed) { showToast('Hãy bôi đen một đoạn chữ trong bài học trước!'); return; }
+      const range = sel.getRangeAt(0);
+      const area = range.commonAncestorContainer.nodeType === 1
+        ? range.commonAncestorContainer.closest('.highlightable-area')
+        : range.commonAncestorContainer.parentElement?.closest('.highlightable-area');
+      if (!area) { showToast('Chỉ Highlight trong nội dung lý thuyết bài học!'); return; }
+      try {
+        const mark = document.createElement('mark');
+        mark.className = cls;
+        range.surroundContents(mark);
+        sel.removeAllRanges();
+        const lid = area.dataset.lesson, sk = area.dataset.seckey;
+        if (!appState.highlights[lid]) appState.highlights[lid] = {};
+        appState.highlights[lid][sk] = area.innerHTML;
+        saveState();
+        renderSavedHighlights();
+        showToast('Đã lưu Highlight!');
+      } catch (e) { showToast('Hãy bôi đen trong cùng một đoạn văn!'); }
+    }
+
+    function clearLessonHighlights() {
+      delete appState.highlights[appState.activeLessonId];
+      saveState();
+      renderActiveLesson();
+      renderSavedHighlights();
+      showToast(`Đã xóa Highlight của Bài ${appState.activeLessonId}`);
+    }
+
+    function toggleNoteDrawer(open) {
+      const d = document.getElementById('noteDrawer');
+      const b = document.getElementById('noteDrawerBackdrop');
+      if (open) { syncDrawerNote(); d.classList.remove('translate-x-full'); b.classList.remove('hidden'); }
+      else { d.classList.add('translate-x-full'); b.classList.add('hidden'); }
+    }
+
+    function syncDrawerNote() {
+      const id = appState.activeLessonId;
+      document.getElementById('drawerLessonLabel').textContent = `Đang ghi cho Bài ${id}`;
+      document.getElementById('drawerNoteArea').value = appState.notes[id] || '';
+    }
+
+    function saveDrawerNote() {
+      const id = appState.activeLessonId;
+      appState.notes[id] = document.getElementById('drawerNoteArea').value;
+      saveState();
+      if (String(document.getElementById('noteLessonSelect').value) === String(id)) loadSelectedNote();
+    }
+
+    function initNotesTab() {
+      const sel = document.getElementById('noteLessonSelect');
+      sel.innerHTML = LESSONS.map(l => `<option value="${l.id}">${l.short}</option>`).join('');
+      loadSelectedNote();
+      renderSavedHighlights();
+      renderLessonStats();
+    }
+
+    function loadSelectedNote() {
+      const id = document.getElementById('noteLessonSelect').value;
+      const txt = appState.notes[id] || '';
+      document.getElementById('noteTextarea').value = txt;
+      document.getElementById('noteCharCount').textContent = `${txt.length} ký tự`;
+    }
+
+    function saveCurrentNote() {
+      const id = document.getElementById('noteLessonSelect').value;
+      const txt = document.getElementById('noteTextarea').value;
+      appState.notes[id] = txt;
+      document.getElementById('noteCharCount').textContent = `${txt.length} ký tự`;
+      saveState();
+      if (String(appState.activeLessonId) === String(id)) syncDrawerNote();
+    }
+
+    function renderSavedHighlights() {
+      const box = document.getElementById('savedHighlightsList');
+      const list = [];
+      Object.entries(appState.highlights).forEach(([lid, secs]) => {
+        Object.values(secs).forEach(html => {
+          const tmp = document.createElement('div');
+          tmp.innerHTML = html;
+          tmp.querySelectorAll('mark').forEach(m => list.push({ lid, cls: m.className, text: m.textContent }));
+        });
+      });
+      if (!list.length) { box.innerHTML = '<p class="text-slate-400 italic">Chưa có đoạn Highlight nào.</p>'; return; }
+      box.innerHTML = list.map(h => `
+        <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+          <span class="font-bold text-indigo-600 dark:text-indigo-400">Bài ${h.lid}:</span> <mark class="${h.cls}">${h.text}</mark>
+        </div>
+      `).join('');
+    }
+
+    function renderLessonStats() {
+      const grid = document.getElementById('lessonStatsGrid');
+      if (!grid) return;
+      grid.innerHTML = LESSONS.map(l => {
+        const done = l.sections.filter((_, i) => appState.completedSubtopics.includes(`${l.id}-${i}`)).length;
+        const pct = Math.round((done / l.sections.length) * 100);
+        return `
+          <div class="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <div class="flex justify-between text-xs font-bold mb-1"><span>Bài ${l.id}</span><span class="text-indigo-600">${pct}%</span></div>
+            <div class="w-full h-1.5 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden"><div class="h-full bg-indigo-500" style="width:${pct}%"></div></div>
+          </div>`;
+      }).join('');
+    }
+
+    function exportDataJSON() {
+      const blob = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' });
+      const u = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = u; a.download = `ChemHubPro_Deep_${new Date().toISOString().slice(0,10)}.json`; a.click();
+      URL.revokeObjectURL(u);
+      showToast('Đã xuất file JSON!');
+    }
+
+    function importDataJSON(e) {
+      const f = e.target.files[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = ev => {
+        try {
+          const p = JSON.parse(ev.target.result);
+          if (p && Array.isArray(p.completedSubtopics)) {
+            appState = { ...appState, ...p };
+            saveState(); renderLessonPills(); renderActiveLesson(); initNotesTab();
+            showToast('Nhập dữ liệu thành công!');
+          } else showToast('File JSON không hợp lệ!');
+        } catch { showToast('Lỗi đọc file JSON!'); }
+      };
+      r.readAsText(f);
+    }
+
+    function openResetModal() { const m = document.getElementById('resetModal'); m.classList.remove('hidden'); m.classList.add('flex'); }
+    function closeResetModal() { const m = document.getElementById('resetModal'); m.classList.add('hidden'); m.classList.remove('flex'); }
+    function confirmResetAll() {
+      appState.completedSubtopics = []; appState.notes = {}; appState.highlights = {};
+      saveState(); renderLessonPills(); renderActiveLesson(); initNotesTab(); closeResetModal();
+      showToast('Đã đặt lại toàn bộ dữ liệu!');
+    }
+
+    // =========================================================================
+    // 13. NAVIGATION, SEARCH, READING PROGRESS & THEME
+    // =========================================================================
+    function switchTab(id) {
+      document.querySelectorAll('.tab-section').forEach(s => s.classList.add('hidden'));
+      document.getElementById(`tab-${id}`).classList.remove('hidden');
+      document.querySelectorAll('.nav-btn').forEach(b => b.className = 'nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all');
+      const act = document.getElementById(`nav-${id}`);
+      if (act) act.className = 'nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-bold bg-indigo-50 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300 shadow-sm transition-all';
+      toggleSidebar(false);
+    }
+
+    function toggleSidebar(open) {
+      document.getElementById('sidebar').classList.toggle('-translate-x-full', !open);
+      document.getElementById('sidebarBackdrop').classList.toggle('hidden', !open);
+    }
+
+    function toggleAccordion(btn) {
+      const item = btn.closest('.accordion-item');
+      item.classList.toggle('accordion-open');
+      item.querySelector('.accordion-body').classList.toggle('hidden');
+    }
+
+    function updateProgressUI() {
+      const total = getTotalSubtopicsCount();
+      const done = appState.completedSubtopics.length;
+      const pct = total ? Math.round((done / total) * 100) : 0;
+      document.getElementById('progressText').textContent = `${pct}% (${done}/${total})`;
+      document.getElementById('progressBar').style.width = `${pct}%`;
+    }
+
+    function applyTheme(isDark) {
+      document.documentElement.classList.toggle('dark', isDark);
+      document.getElementById('themeIcon').textContent = isDark ? '☀️' : '🌙';
+    }
+    function toggleTheme() { appState.darkMode = !appState.darkMode; applyTheme(appState.darkMode); saveState(); }
+
+    function handleSearch(q) {
+      const box = document.getElementById('searchResults');
+      const k = q.trim().toLowerCase();
+      if (!k) { box.classList.add('hidden'); return; }
+      const res = [];
+      LESSONS.forEach(l => {
+        const hay = (l.title + ' ' + l.summary + ' ' + l.sections.map(s => s.title + ' ' + s.content).join(' ')).toLowerCase();
+        if (hay.includes(k)) res.push({ type: 'Bài học', title: l.title, fn: () => { switchTab('lessons'); selectLesson(l.id); } });
+      });
+      SVG_DIAGRAMS.forEach(s => {
+        if ((s.title + ' ' + s.caption).toLowerCase().includes(k)) res.push({ type: 'SVG', title: s.title, fn: () => { switchTab('svgs'); renderSvgLibrary(s.lessonId); } });
+      });
+      if (!res.length) box.innerHTML = '<div class="p-3 text-xs text-slate-400">Không tìm thấy kết quả.</div>';
+      else {
+        box.innerHTML = res.slice(0, 8).map((r, i) => `
+          <button onclick="window._sr[${i}](); document.getElementById('searchResults').classList.add('hidden');" class="w-full text-left px-4 py-2.5 hover:bg-slate-50 dark:hover:bg-slate-800 flex items-center justify-between gap-2">
+            <span class="text-xs font-semibold truncate">${r.title}</span>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-indigo-100 dark:bg-indigo-950 text-indigo-600 shrink-0">${r.type}</span>
+          </button>`).join('');
+        window._sr = res.slice(0, 8).map(r => r.fn);
+      }
+      box.classList.remove('hidden');
+    }
+
+    // Reading progress bar listener
+    window.addEventListener('scroll', () => {
+      const h = document.documentElement;
+      const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight || 1)) * 100;
+      document.getElementById('readingProgressBar').style.width = `${Math.min(100, Math.max(0, pct))}%`;
+    });
+
+    document.addEventListener('click', e => {
+      if (!e.target.closest('#globalSearch') && !e.target.closest('#searchResults')) {
+        document.getElementById('searchResults').classList.add('hidden');
+      }
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      updateProgressUI();
+      renderLessonPills();
+      renderActiveLesson();
+      renderSvgLibrary('all');
+      renderChain('nitrogen');
+      renderQuiz();
+      renderFlexioGuides();
+      initNotesTab();
+      switchTab('lessons');
+    });
+  </script>
+</body>
+</html>
