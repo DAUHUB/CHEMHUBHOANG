@@ -258,6 +258,57 @@
       border-color: #334155;
     }
 
+    /* Điểm chạm tương tác trên sơ đồ SVG cấu tạo phân tử */
+    .svg-hotspot-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.45rem;
+      margin-top: 0.65rem;
+      width: 100%;
+    }
+    .svg-hotspot-btn {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.3rem 0.65rem;
+      border-radius: 0.6rem;
+      border: 1px solid #c7d2fe;
+      background: #eef2ff;
+      color: #3730a3;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .svg-hotspot-btn:hover {
+      background: #4f46e5;
+      color: #ffffff;
+      border-color: #4f46e5;
+    }
+    .dark .svg-hotspot-btn {
+      background: rgba(99, 102, 241, 0.16);
+      border-color: rgba(129, 140, 248, 0.45);
+      color: #c7d2fe;
+    }
+    .dark .svg-hotspot-btn:hover {
+      background: #6366f1;
+      color: #ffffff;
+    }
+    .svg-tip-box {
+      width: 100%;
+      margin-top: 0.55rem;
+      padding: 0.65rem 0.85rem;
+      border-radius: 0.75rem;
+      background: #ffffff;
+      border: 1px dashed #818cf8;
+      font-size: 0.78rem;
+      line-height: 1.55;
+      color: #334155;
+    }
+    .dark .svg-tip-box {
+      background: #0f172a;
+      border-color: #6366f1;
+      color: #e2e8f0;
+    }
+
     .formula-strip {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -391,8 +442,8 @@
         </div>
         <div id="sidebar-sub" class="text-[11px] text-slate-600 dark:text-slate-400 mt-1.5">0/7 chương &bull; 0 mục nhỏ xong</div>
         <div class="mt-2 pt-2 border-t border-brand-200/60 dark:border-brand-800/60 flex items-center justify-between text-[10px] font-bold">
-          <span class="text-emerald-700 dark:text-emerald-300">✅ NV 2/3: Hữu cơ 12 Siêu sâu</span>
-          <span class="text-slate-400">⏳ NV 3/3: Vô cơ</span>
+          <span class="text-emerald-700 dark:text-emerald-300">✅ Ch2: Chuẩn PDF + SVG</span>
+          <span class="text-slate-400">⏳ Đợi PDF chương mới</span>
         </div>
       </div>
 
@@ -618,308 +669,212 @@
        ========================================================================= */
     const CHAPTERS = [
       /* -----------------------------------------------------------------------
-         CHƯƠNG 1: ESTER – LIPID – XÀ PHÒNG & CHẤT GIẶT RỬA
+         CHƯƠNG 1: ESTER - LIPID - XÀ PHÒNG & CHẤT GIẶT RỬA
          ----------------------------------------------------------------------- */
       {
         id: 'c1',
         num: 'Chương 1',
-        shortTitle: 'Ester – Lipid & Xà phòng',
-        title: 'Ester – Lipid – Xà phòng & Chất giặt rửa',
-        tag: 'Hữu cơ • Trực chiến 1.5–2.0đ + Bẫy Ester Phenol',
-        bridge: '<strong>Cầu nối từ Hóa 11:</strong> Nhớ phản ứng ester hóa thuận nghịch giữa carboxylic acid (RCOOH) và alcohol (R\'OH), bản chất liên kết hydrogen quyết định nhiệt độ sôi/độ tan và phản ứng cộng H₂/Br₂ vào nối đôi C=C.',
+        shortTitle: 'Ester – Lipid – Xà phòng',
+        title: 'Ester – Lipid – Xà phòng & Chất giặt rửa (Chuẩn GDPT 2018)',
+        tag: 'Hữu cơ • Trực chiến 9.0+ & 3 SVG',
+        bridge: '<strong>Cầu nối từ Hóa 11:</strong> Ôn lại công thức alcohol no đơn chức <code>C<sub>n</sub>H<sub>2n+1</sub>OH</code>, carboxylic acid <code>R-COOH</code>, liên kết hydrogen liên phân tử và quy tắc tính độ bất bão hòa <code>k</code>.',
         sections: [
           {
             id: 'c1_s1',
-            title: '1. Ester: Khái niệm, Đồng phân, Danh pháp chuẩn GDPT 2018 & Tính chất Vật lý',
+            title: '1. Cấu tạo, Danh pháp, Đồng phân & Tính chất Vật lý của Ester',
             html: `
               <ul class="list-disc pl-5 space-y-1.5">
-                <li><strong>Khái niệm &amp; Công thức chung:</strong> Khi thay nhóm <code>-OH</code> trong nhóm carboxyl của carboxylic acid bằng nhóm <code>-OR'</code> thu được <span class="hl-blue">ester</span>. Ester đơn chức có dạng <code>R-COO-R'</code> (R là H hoặc gốc hydrocarbon; <span class="hl-red">R' bắt buộc là gốc hydrocarbon, không được là H!</span>).</li>
-                <li><strong>Công thức phân tử Ester no, đơn chức, mạch hở:</strong> <span class="hl-blue">C<sub>n</sub>H<sub>2n</sub>O<sub>2</sub> (n &ge; 2)</span> (k = 1).</li>
-                <li><strong>Dãy vàng số đồng phân cấu tạo Ester no, đơn chức, mạch hở (Thuộc lòng để khoanh 2 giây):</strong>
-                  <div class="formula-strip">
-                    <div class="formula-chip text-xs"><strong>C<sub>2</sub>H<sub>4</sub>O<sub>2</sub> (M=60):</strong> <span class="hl-yellow">1 ester</span> (HCOOCH<sub>3</sub>)</div>
-                    <div class="formula-chip text-xs"><strong>C<sub>3</sub>H<sub>6</sub>O<sub>2</sub> (M=74):</strong> <span class="hl-yellow">2 ester</span> (HCOOC<sub>2</sub>H<sub>5</sub>, CH<sub>3</sub>COOCH<sub>3</sub>)</div>
-                    <div class="formula-chip text-xs"><strong>C<sub>4</sub>H<sub>8</sub>O<sub>2</sub> (M=88):</strong> <span class="hl-yellow">4 ester</span> (công thức 2<sup>n&minus;2</sup> cho n &le; 4)</div>
-                    <div class="formula-chip text-xs"><strong>C<sub>5</sub>H<sub>10</sub>O<sub>2</sub> (M=102):</strong> <span class="hl-red">9 ester</span> (Bẫy: không phải 8!)</div>
-                  </div>
+                <li><strong>Định nghĩa &amp; Công thức tổng quát:</strong> Thay nhóm <code>-OH</code> ở nhóm carboxyl (<code>-COOH</code>) bằng nhóm <code>-OR'</code> thu được ester <code>R-COO-R'</code> (với <code>R' &ne; H</code>). Ester no, đơn chức, mạch hở có CTPT <span class="hl-blue">C<sub>n</sub>H<sub>2n</sub>O<sub>2</sub> (n &ge; 2)</span>.</li>
+                <li><strong>Quy tắc gọi tên chuẩn GDPT 2018:</strong> <span class="hl-yellow">Tên gốc hydrocarbon R' + Tên gốc acid (đổi đuôi <em>-ic</em> &rarr; <em>-ate</em>)</span>.
+                  <br>&bull; VD: <code>HCOOCH<sub>3</sub></code>: <em>methyl formate</em> (hay <em>methyl methanoate</em>) &bull; <code>CH<sub>3</sub>COOC<sub>2</sub>H<sub>5</sub></code>: <em>ethyl acetate</em> &bull; <code>CH<sub>2</sub>=CH-COOCH<sub>3</sub></code>: <em>methyl acrylate</em> &bull; <code>CH<sub>3</sub>COOCH=CH<sub>2</sub></code>: <em>vinyl acetate</em>.
                 </li>
-                <li><strong>Danh pháp chuẩn tiếng Anh GDPT 2018:</strong> <span class="hl-blue">Tên gốc R' + Tên gốc acid RCOO<sup>&minus;</sup> (đổi đuôi <em>-ic</em> &rarr; <em>-ate</em>)</span>.
-                  <br>&bull; Gốc R' hay gặp: <code>CH<sub>3</sub>-</code> (methyl), <code>C<sub>2</sub>H<sub>5</sub>-</code> (ethyl), <code>CH<sub>2</sub>=CH-</code> (vinyl), <code>CH<sub>2</sub>=CH-CH<sub>2</sub>-</code> (allyl), <code>C<sub>6</sub>H<sub>5</sub>-</code> (phenyl), <code>C<sub>6</sub>H<sub>5</sub>CH<sub>2</sub>-</code> (benzyl).
-                  <br>&bull; Gốc acid hay gặp: <code>HCOO-</code> (formate / methanoate), <code>CH<sub>3</sub>COO-</code> (acetate / ethanoate), <code>C<sub>2</sub>H<sub>5</sub>COO-</code> (propionate), <code>CH<sub>2</sub>=CH-COO-</code> (acrylate), <code>CH<sub>2</sub>=C(CH<sub>3</sub>)-COO-</code> (methacrylate), <code>C<sub>6</sub>H<sub>5</sub>COO-</code> (benzoate).
-                </li>
-                <li><strong>Tính chất vật lý &amp; 4 Mùi hương đặc trưng:</strong>
-                  <br>&bull; Ester thường là chất lỏng hoặc rắn, <strong>nhẹ hơn nước và rất ít tan trong nước</strong>.
-                  <br>&bull; <span class="hl-yellow">So sánh nhiệt độ sôi (cùng M xấp xỉ):</span> <strong>Carboxylic acid &gt; Alcohol &gt; Ester</strong> (VD: <code>CH<sub>3</sub>COOH (118&deg;C) &gt; C<sub>2</sub>H<sub>5</sub>OH (78&deg;C) &gt; HCOOCH<sub>3</sub> (32&deg;C)</code>).
-                  <br>&bull; <strong>Mùi hương hay hỏi:</strong> <span class="hl-green">Isoamyl acetate</span> (mùi chuối chín) &bull; <span class="hl-green">Ethyl butyrate / Ethyl propionate</span> (mùi dứa chín) &bull; <span class="hl-green">Benzyl acetate</span> (mùi hoa nhài) &bull; <span class="hl-green">Geranyl acetate</span> (mùi hoa hồng).
+                <li><strong>Dãy số đồng phân Ester no, đơn chức, mạch hở (<code>2<sup>n&minus;2</sup></code> cho C<sub>2</sub>&ndash;C<sub>4</sub>):</strong> <span class="hl-yellow">C<sub>2</sub>H<sub>4</sub>O<sub>2</sub>: 1 &bull; C<sub>3</sub>H<sub>6</sub>O<sub>2</sub>: 2 &bull; C<sub>4</sub>H<sub>8</sub>O<sub>2</sub>: 4 &bull; C<sub>5</sub>H<sub>10</sub>O<sub>2</sub>: 9</span> (<span class="hl-red">Chú ý C<sub>5</sub> là 9, không phải 8!</span>).</li>
+                <li><strong>Tính chất vật lý &amp; Giải thích bản chất:</strong>
+                  <br>&bull; Ester thường là chất lỏng hoặc rắn (KLPT lớn), <strong>nhẹ hơn nước, rất ít tan trong nước</strong> (tạo lớp nổi lên trên).
+                  <br>&bull; <span class="hl-purple">Tại sao t&deg;<sub>sôi</sub>: Ester &lt; Alcohol &lt; Carboxylic acid (cùng M)?</span> Vì giữa các phân tử ester <strong>KHÔNG tạo được liên kết hydrogen</strong> với nhau!
+                  <br>&bull; <strong>Mùi thơm đặc trưng:</strong> <em>Isoamyl acetate</em> (chuối chín), <em>Ethyl butyrate</em> (dứa chín), <em>Benzyl acetate</em> (hoa nhài), <em>Geranyl acetate</em> (hoa hồng).
                 </li>
               </ul>
-              <div class="why-box text-xs sm:text-sm">
-                <strong>💡 Giải thích bản chất — Tại sao Ester có nhiệt độ sôi thấp hơn nhiều so với Alcohol và Carboxylic acid cùng M?</strong><br>
-                Vì giữa các phân tử ester <strong>KHÔNG có liên kết hydrogen liên phân tử</strong> (không còn nguyên tử H linh động gắn trực tiếp với O), trong khi alcohol và carboxylic acid tạo liên kết hydrogen bền vững (đặc biệt acid tạo dimer bền qua 2 cầu H).
-              </div>
             `
           },
           {
             id: 'c1_s2',
-            title: '2. Tính chất Hóa học, 5 Bẫy Thủy phân đặc biệt & Thí nghiệm Điều chế Ethyl acetate',
+            title: '2. Tính chất Hóa học & Thí nghiệm Điều chế Ethyl Acetate (SVG)',
             html: `
               <ul class="list-disc pl-5 space-y-1.5">
-                <li><strong>Phản ứng Thủy phân trong môi trường Acid (Thuận nghịch &harr;):</strong>
-                  <div class="eq-box">R-COO-R' + H<sub>2</sub>O &nbsp;&harr;(H<sub>2</sub>SO<sub>4</sub> loãng, t&deg;)&nbsp; R-COOH + R'-OH</div>
+                <li><strong>Phản ứng Thủy phân (2 môi trường hoàn toàn khác nhau):</strong>
+                  <div class="eq-box">
+                    1. <strong>Môi trường Acid (H<sub>2</sub>SO<sub>4</sub> loãng, t&deg; — THUẬN NGHỊCH &harr;):</strong><br>
+                    &nbsp;&nbsp;&nbsp;R-COO-R' + H<sub>2</sub>O &harr;(H<sup>+</sup>, t&deg;) R-COOH + R'-OH<br>
+                    2. <strong>Môi trường Kiềm (NaOH/KOH, t&deg; — Xà phòng hóa, MỘT CHIỀU &rarr;):</strong><br>
+                    &nbsp;&nbsp;&nbsp;R-COO-R' + NaOH &rarr;(t&deg;) R-COONa + R'-OH
+                  </div>
                 </li>
-                <li><strong>Phản ứng Xà phòng hóa trong môi trường Kiềm (Một chiều &rarr;, hoàn toàn):</strong>
-                  <div class="eq-box">R-COO-R' + NaOH &nbsp;&rarr;(t&deg;)&nbsp; R-COONa + R'-OH &nbsp;&nbsp;<em>(Bảo toàn khối lượng: m<sub>ester</sub> + m<sub>NaOH</sub> = m<sub>muối</sub> + m<sub>alcohol</sub>)</em></div>
+                <li><span class="hl-red">3 BẪY THỦY PHÂN ĐẶC BIỆT (Cực hay hỏi Đúng/Sai):</span>
+                  <br>&bull; <strong>Ester của vinyl (<code>R-COO-CH=CH-R'</code>):</strong> Thủy phân tạo <strong>aldehyde</strong> (không bền chuyển vị) &rarr; VD: <code>CH<sub>3</sub>COOCH=CH<sub>2</sub> + NaOH &rarr; CH<sub>3</sub>COONa + CH<sub>3</sub>CHO</code>.
+                  <br>&bull; <strong>Ester của isopropenyl (<code>R-COO-C(CH<sub>3</sub>)=CH<sub>2</sub></code>):</strong> Thủy phân tạo <strong>ketone</strong> (acetone).
+                  <br>&bull; <strong>Ester của phenol (<code>R-COO-C<sub>6</sub>H<sub>5</sub></code>):</strong> Phản ứng <strong>tỉ lệ 1 : 2 NaOH</strong> tạo <strong>2 muối + H<sub>2</sub>O</strong> (KHÔNG tạo alcohol!): <code>CH<sub>3</sub>COOC<sub>6</sub>H<sub>5</sub> + 2NaOH &rarr; CH<sub>3</sub>COONa + C<sub>6</sub>H<sub>5</sub>ONa + H<sub>2</sub>O</code>.
                 </li>
-                <li><span class="hl-red">5 TRƯỜNG HỢP BẪY THỦY PHÂN ESTER ĐẶC BIỆT (CỰC HAY RA TRONG ĐỀ 8.5–9+):</span>
-                  <ol class="list-decimal pl-5 mt-1 space-y-1 text-xs sm:text-sm">
-                    <li><strong>Ester của Phenol (<code>R-COO-C<sub>6</sub>H<sub>4</sub>-R'</code>):</strong> Tác dụng NaOH theo tỉ lệ <span class="hl-red">1 : 2</span> tạo <strong>2 muối + H<sub>2</sub>O</strong> (KHÔNG tạo alcohol!):<br><code>CH<sub>3</sub>COOC<sub>6</sub>H<sub>5</sub> + 2NaOH &rarr;(t&deg;) CH<sub>3</sub>COONa + C<sub>6</sub>H<sub>5</sub>ONa + H<sub>2</sub>O</code>.</li>
-                    <li><strong>Ester có gốc Vinyl (<code>R-COO-CH=CH-R'</code>):</strong> Thủy phân tạo <strong>muối + ALDEHYDE</strong> (do alcohol có -OH gắn trực tiếp C=C không bền chuyển vị):<br><code>CH<sub>3</sub>COOCH=CH<sub>2</sub> + NaOH &rarr; CH<sub>3</sub>COONa + CH<sub>3</sub>CHO</code>.</li>
-                    <li><strong>Ester có nhánh ở C nối đôi (<code>R-COO-C(CH<sub>3</sub>)=CH<sub>2</sub></code>):</strong> Thủy phân tạo <strong>muối + KETONE</strong> (<code>CH<sub>3</sub>COCH<sub>3</sub></code> — acetone).</li>
-                    <li><strong>Ester của Formic acid (<code>HCOOR'</code>):</strong> Có nhóm <code>-CHO</code> ẩn nên vừa là ester vừa <strong>tráng bạc (2Ag)</strong> và làm mất màu nước Br<sub>2</sub>!</li>
-                    <li><strong>Phản ứng đốt cháy Ester no, đơn chức, mạch hở (<code>C<sub>n</sub>H<sub>2n</sub>O<sub>2</sub></code>):</strong> Luôn có <span class="hl-green">n<sub>CO₂</sub> = n<sub>H₂O</sub></span>!</li>
-                  </ol>
-                </li>
+                <li><strong>Phản ứng ở gốc hydrocarbon:</strong> Ester chứa gốc formate (<code>HCOOR'</code>) có nhóm <code>-CHO</code> ẩn &rarr; <strong>tráng bạc (2Ag)</strong> và làm mất màu Br<sub>2</sub>; ester có nối đôi <code>C=C</code> cộng H<sub>2</sub>/Br<sub>2</sub> và trùng hợp (methyl methacrylate &rarr; thủy tinh hữu cơ PMMA).</li>
               </ul>
 
               <div class="svg-card">
-                <div class="text-xs font-bold text-slate-600 dark:text-slate-300 mb-2 text-center">Hình 1.1: Sơ đồ bộ dụng cụ Điều chế Ethyl acetate trong phòng thí nghiệm — Câu "tủ" Đúng/Sai!</div>
-                <svg viewBox="0 0 680 195" class="w-full max-w-2xl" xmlns="http://www.w3.org/2000/svg">
-                  <rect x="6" y="6" width="668" height="183" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+                <div class="text-xs font-bold text-slate-600 dark:text-slate-300 mb-2 text-center">Hình 1.1: Thí nghiệm Điều chế Ethyl Acetate (CH₃COOH + C₂H₅OH ⇌ CH₃COOC₂H₅ + H₂O) &amp; 3 Bẫy Kinh điển</div>
+                <svg viewBox="0 0 680 185" class="w-full max-w-2xl" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="6" y="6" width="668" height="173" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
                   <!-- Reaction Flask -->
-                  <circle cx="102" cy="126" r="36" fill="#fef3c7" stroke="#475569" stroke-width="2"/>
-                  <rect x="92" y="66" width="20" height="26" fill="#f8fafc" stroke="#475569" stroke-width="2"/>
-                  <path d="M 70 136 Q 102 146 134 136 A 36 36 0 0 1 70 136 Z" fill="#fde047" opacity="0.85"/>
-                  <text x="102" y="128" text-anchor="middle" font-size="8.8" font-weight="800" fill="#78350f">CH₃COOH +</text>
-                  <text x="102" y="140" text-anchor="middle" font-size="8.8" font-weight="800" fill="#78350f">C₂H₅OH + H₂SO₄đ</text>
+                  <circle cx="96" cy="116" r="36" fill="#fef3c7" stroke="#475569" stroke-width="2"/>
+                  <rect x="86" y="54" width="20" height="30" fill="#f8fafc" stroke="#475569" stroke-width="2"/>
+                  <text x="96" y="112" text-anchor="middle" font-size="9.5" font-weight="800" fill="#92400e">CH₃COOH +</text>
+                  <text x="96" y="125" text-anchor="middle" font-size="9.5" font-weight="800" fill="#92400e">C₂H₅OH +</text>
+                  <text x="96" y="138" text-anchor="middle" font-size="9.5" font-weight="900" fill="#dc2626">H₂SO₄ đặc</text>
                   <!-- Flame -->
-                  <path d="M 102 167 Q 109 176 102 183 Q 95 176 102 167 Z" fill="#f97316"/>
-                  <text x="102" y="54" text-anchor="middle" font-size="9.5" font-weight="800" fill="#92400e">Bình cầu + Đá bọt</text>
+                  <path d="M 96 156 Q 103 165 96 172 Q 89 165 96 156 Z" fill="#f97316"/>
+                  <!-- Delivery Tube -->
+                  <polyline points="96,54 96,34 252,34 252,108" fill="none" stroke="#334155" stroke-width="2.2"/>
+                  <text x="174" y="26" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1d4ed8">Hơi Ethyl acetate (t°s = 77°C)</text>
 
-                  <!-- Delivery tube through ice bath -->
-                  <polyline points="102,66 102,34 316,34 316,132" fill="none" stroke="#334155" stroke-width="2.4"/>
-                  <rect x="166" y="24" width="96" height="20" rx="5" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.4"/>
-                  <text x="214" y="38" text-anchor="middle" font-size="9" font-weight="800" fill="#0369a1">Làm lạnh ngưng tụ</text>
+                  <!-- Collecting Tube in Ice Bath -->
+                  <rect x="206" y="96" width="92" height="72" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8"/>
+                  <text x="252" y="160" text-anchor="middle" font-size="9" font-weight="800" fill="#0369a1">Cốc nước đá lạnh</text>
+                  <rect x="234" y="72" width="36" height="74" rx="14" fill="#ffffff" stroke="#475569" stroke-width="1.8"/>
+                  <!-- 2 layers -->
+                  <rect x="236" y="98" width="32" height="18" fill="#fde047"/>
+                  <rect x="236" y="116" width="32" height="28" rx="8" fill="#bae6fd"/>
+                  <text x="312" y="108" font-size="9" font-weight="900" fill="#b45309">&larr; Ester nổi trên</text>
+                  <text x="312" y="130" font-size="9" font-weight="800" fill="#0369a1">&larr; dd NaCl bão hòa</text>
 
-                  <!-- Receiving Beaker (Ice bath) + Test tube -->
-                  <rect x="268" y="88" width="96" height="84" rx="6" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8"/>
-                  <text x="316" y="166" text-anchor="middle" font-size="8.8" font-weight="800" fill="#0369a1">Cốc nước đá lạnh</text>
-                  <rect x="296" y="72" width="40" height="80" rx="14" fill="#ffffff" stroke="#475569" stroke-width="2"/>
-                  <!-- 2 distinct layers in test tube -->
-                  <rect x="298" y="106" width="36" height="16" fill="#fef08a"/>
-                  <rect x="298" y="122" width="36" height="28" rx="10" fill="#bae6fd"/>
-                  <text x="242" y="114" text-anchor="end" font-size="9" font-weight="800" fill="#b45309">Ester nổi trên →</text>
-                  <text x="242" y="140" text-anchor="end" font-size="9" font-weight="800" fill="#1d4ed8">dd NaCl bão hòa →</text>
-
-                  <!-- Key Trap Box -->
-                  <rect x="384" y="20" width="276" height="154" rx="10" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5"/>
-                  <text x="398" y="40" font-size="11" font-weight="800" fill="#991b1b">⚠️ 4 Điểm hay hỏi Đúng/Sai nhất:</text>
-                  <text x="398" y="61" font-size="9.5" font-weight="700" fill="#1e293b">1. H₂SO₄ đặc: Vừa xúc tác, vừa hút H₂O</text>
-                  <text x="408" y="74" font-size="9.5" fill="#334155">→ đẩy cân bằng theo chiều thuận (tăng H%).</text>
-                  <text x="398" y="94" font-size="9.5" font-weight="700" fill="#1e293b">2. Đá bọt: Giúp hỗn hợp sôi đều, không trào.</text>
-                  <text x="398" y="114" font-size="9.5" font-weight="700" fill="#1e293b">3. NaCl bão hòa: Tăng D lớp nước &amp; giảm</text>
-                  <text x="408" y="127" font-size="9.5" fill="#334155">độ tan ester → tách lớp nổi rõ hơn!</text>
-                  <text x="398" y="149" font-size="9.5" font-weight="800" fill="#dc2626">4. CẤM thay NaCl bằng NaOH (sẽ thủy phân</text>
-                  <text x="408" y="162" font-size="9.5" font-weight="800" fill="#dc2626">mất sạch ethyl acetate vừa điều chế!)</text>
+                  <!-- Traps Box -->
+                  <rect x="410" y="18" width="252" height="150" rx="10" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5"/>
+                  <text x="424" y="38" font-size="11" font-weight="900" fill="#991b1b">⚠️ 3 Ý HAY HỎI ĐÚNG / SAI:</text>
+                  <text x="424" y="58" font-size="9.8" font-weight="800" fill="#1e293b">1. Vai trò H₂SO₄ đặc:</text>
+                  <text x="432" y="73" font-size="9.3" fill="#334155">Vừa làm XÚC TÁC, vừa HÚT NƯỚC đẩy</text>
+                  <text x="432" y="86" font-size="9.3" fill="#334155">cân bằng sang phải (tăng hiệu suất!).</text>
+                  <text x="424" y="106" font-size="9.8" font-weight="800" fill="#1e293b">2. Vai trò dd NaCl bão hòa:</text>
+                  <text x="432" y="121" font-size="9.3" fill="#334155">Tăng tỷ trọng nước, giảm độ tan ester</text>
+                  <text x="432" y="134" font-size="9.3" fill="#334155">&rarr; Tách lớp nổi rõ (KHÔNG dùng NaOH!).</text>
+                  <text x="424" y="155" font-size="9.5" font-weight="800" fill="#dc2626">3. Đá bọt: Giúp hỗn hợp sôi đều, êm!</text>
                 </svg>
               </div>
             `
           },
           {
             id: 'c1_s3',
-            title: '3. Lipid – Chất béo (Triglyceride), Omega-3/6, Xà phòng & Chất giặt rửa tổng hợp',
+            title: '3. Lipid – Chất béo (Triglyceride), Acid béo Omega-3/6 & Xà phòng – Chất giặt rửa',
             html: `
               <ul class="list-disc pl-5 space-y-1.5">
-                <li><strong>Lipid</strong> là hợp chất hữu cơ có trong tế bào sống, không tan trong nước nhưng tan trong dung môi hữu cơ không phân cực (gồm chất béo, sáp, steroid, phospholipid).</li>
-                <li><strong>Chất béo (Triglyceride):</strong> Là triester của <span class="hl-blue">glycerol C<sub>3</sub>H<sub>5</sub>(OH)<sub>3</sub></span> với các <strong>acid béo</strong> (acid đơn chức, mạch C dài không phân nhánh, thường có số C chẵn từ 12–24).</li>
-                <li><strong>Bảng 4 Acid béo &amp; 4 Triglyceride kinh điển (Bắt buộc thuộc M và số liên kết &pi; C=C!):</strong>
-                  <div class="overflow-x-auto mt-1.5">
-                    <table class="w-full text-xs sm:text-sm border-collapse">
-                      <thead>
-                        <tr class="bg-slate-100 dark:bg-slate-800 text-left">
-                          <th class="p-2 border border-slate-200 dark:border-slate-700">Acid béo (Công thức)</th>
-                          <th class="p-2 border border-slate-200 dark:border-slate-700">Loại / Trạng thái chất béo</th>
-                          <th class="p-2 border border-slate-200 dark:border-slate-700">Triglyceride tương ứng (M)</th>
-                          <th class="p-2 border border-slate-200 dark:border-slate-700">Số mol H<sub>2</sub>/Br<sub>2</sub> cộng</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        <tr><td class="p-2 border border-slate-200 dark:border-slate-700 font-bold">Palmitic acid (C<sub>15</sub>H<sub>31</sub>COOH)</td><td class="p-2 border border-slate-200 dark:border-slate-700">No &bull; Rắn (Mỡ động vật)</td><td class="p-2 border border-slate-200 dark:border-slate-700 font-mono">Tripalmitin (<strong>806</strong>)</td><td class="p-2 border border-slate-200 dark:border-slate-700 text-center">0</td></tr>
-                        <tr><td class="p-2 border border-slate-200 dark:border-slate-700 font-bold">Stearic acid (C<sub>17</sub>H<sub>35</sub>COOH)</td><td class="p-2 border border-slate-200 dark:border-slate-700">No &bull; Rắn (Mỡ động vật)</td><td class="p-2 border border-slate-200 dark:border-slate-700 font-mono">Tristearin (<strong>890</strong>)</td><td class="p-2 border border-slate-200 dark:border-slate-700 text-center">0</td></tr>
-                        <tr class="bg-amber-50/50 dark:bg-amber-950/20"><td class="p-2 border border-slate-200 dark:border-slate-700 font-bold text-amber-700 dark:text-amber-300">Oleic acid (C<sub>17</sub>H<sub>33</sub>COOH)</td><td class="p-2 border border-slate-200 dark:border-slate-700">Không no (1 C=C <em>cis</em>) &bull; Lỏng (Dầu)</td><td class="p-2 border border-slate-200 dark:border-slate-700 font-mono">Triolein (<strong>884</strong>)</td><td class="p-2 border border-slate-200 dark:border-slate-700 text-center font-bold text-amber-600">3 mol</td></tr>
-                        <tr class="bg-emerald-50/50 dark:bg-emerald-950/20"><td class="p-2 border border-slate-200 dark:border-slate-700 font-bold text-emerald-700 dark:text-emerald-300">Linoleic acid (C<sub>17</sub>H<sub>31</sub>COOH)</td><td class="p-2 border border-slate-200 dark:border-slate-700">Không no (2 C=C) &bull; <span class="hl-green">Omega-6</span></td><td class="p-2 border border-slate-200 dark:border-slate-700 font-mono">Trilinolein (<strong>878</strong>)</td><td class="p-2 border border-slate-200 dark:border-slate-700 text-center font-bold text-emerald-600">6 mol</td></tr>
-                      </tbody>
-                    </table>
+                <li><strong>Chất béo (Triglyceride):</strong> Là triester của <strong>glycerol</strong> <code>C<sub>3</sub>H<sub>5</sub>(OH)<sub>3</sub></code> với các <strong>acid béo</strong> (carboxylic acid đơn chức, mạch C dài không nhánh, số C chẵn 12–24 C):
+                  <div class="formula-strip">
+                    <div class="formula-chip text-xs"><strong>2 Acid béo NO (Chất béo RẮN — Mỡ ĐV):</strong><br>&bull; Palmitic acid: <code>C<sub>15</sub>H<sub>31</sub>COOH</code> &rarr; <strong>Tripalmitin (M=806)</strong><br>&bull; Stearic acid: <code>C<sub>17</sub>H<sub>35</sub>COOH</code> &rarr; <strong>Tristearin (M=890)</strong></div>
+                    <div class="formula-chip text-xs"><strong>3 Acid béo KHÔNG NO (LỎNG — Dầu TV):</strong><br>&bull; Oleic acid: <code>C<sub>17</sub>H<sub>33</sub>COOH</code> (1 C=C, <em>cis</em>) &rarr; <strong>Triolein (884)</strong><br>&bull; Linoleic acid: <code>C<sub>17</sub>H<sub>31</sub>COOH</code> (2 C=C, <span class="hl-blue">Omega-6</span>) &rarr; <strong>Trilinolein (878)</strong><br>&bull; &alpha;-Linolenic acid: <code>C<sub>17</sub>H<sub>29</sub>COOH</code> (3 C=C, <span class="hl-green">Omega-3</span>)</div>
                   </div>
                 </li>
-                <li><strong>Phản ứng Hydrogen hóa chất béo lỏng thành chất béo rắn (sản xuất bơ thực vật / margarine):</strong>
-                  <div class="eq-box">(C<sub>17</sub>H<sub>33</sub>COO)<sub>3</sub>C<sub>3</sub>H<sub>5</sub> (Triolein, lỏng) + 3H<sub>2</sub> &nbsp;&rarr;(Ni, 175–190&deg;C)&nbsp; (C<sub>17</sub>H<sub>35</sub>COO)<sub>3</sub>C<sub>3</sub>H<sub>5</sub> (Tristearin, rắn)</div>
-                </li>
-                <li><strong>Xà phòng vs Chất giặt rửa tổng hợp (Câu Đúng/Sai cực phổ biến):</strong>
-                  <br>&bull; <strong>Xà phòng:</strong> Là muối <strong>Na<sup>+</sup> hoặc K<sup>+</sup></strong> của acid béo (VD: <code>C<sub>17</sub>H<sub>35</sub>COONa</code> — sodium stearate). <span class="hl-red">Nhược điểm: Mất tác dụng trong nước cứng</span> vì tạo kết tủa <code>(C<sub>17</sub>H<sub>35</sub>COO)<sub>2</sub>Ca&darr;</code>, <code>Mg&darr;</code> bám lên vải!
-                  <br>&bull; <strong>Chất giặt rửa tổng hợp:</strong> Là muối sodium của alkylsulfate (<code>R-OSO<sub>3</sub>Na</code>) hoặc alkylbenzenesulfonate (<code>R-C<sub>6</sub>H<sub>4</sub>-SO<sub>3</sub>Na</code>). <span class="hl-green">Ưu điểm: Dùng TỐT trong nước cứng</span> vì muối với Ca<sup>2+</sup>, Mg<sup>2+</sup> vẫn tan! Nhược điểm: Các mạch nhánh khó bị vi sinh vật phân hủy gây ô nhiễm nguồn nước.
+                <li><strong>3 Phản ứng trọng tâm của Chất béo:</strong> (1) Thủy phân trong acid/kiềm (xà phòng hóa luôn tỉ lệ <strong>1 chất béo : 3 NaOH &rarr; 3 muối + 1 glycerol</strong>); (2) <strong>Hydrogen hóa</strong> chất béo lỏng thành rắn (bơ nhân tạo margarine): <code>Triolein + 3H<sub>2</sub> &rarr;(Ni, t&deg;) Tristearin</code>; (3) Oxi hóa nối đôi <code>C=C</code> bởi O<sub>2</sub> không khí gây <strong>ôi thiu dầu mỡ</strong>.</li>
+                <li><strong>Phân biệt Xà phòng vs Chất giặt rửa tổng hợp:</strong>
+                  <br>&bull; <strong>Cấu tạo chung:</strong> Đều gồm <strong>đầu ưa nước</strong> (phân cực: <code>-COO<sup>&minus;</sup>Na<sup>+</sup></code> hoặc <code>-OSO<sub>3</sub><sup>&minus;</sup>Na<sup>+</sup></code>) và <strong>đuôi kị nước</strong> (gốc hydrocarbon dài không phân cực bám vào dầu mỡ).
+                  <br>&bull; <span class="hl-red">Khác biệt khi gặp nước cứng (Ca<sup>2+</sup>, Mg<sup>2+</sup>):</span> <strong>Xà phòng</strong> tạo kết tủa <code>(RCOO)<sub>2</sub>Ca/Mg</code> làm giảm bọt, bám ố vải; còn <strong>Chất giặt rửa tổng hợp</strong> KHÔNG tạo kết tủa nên <span class="hl-green">dùng tốt trong nước cứng</span> (nhược điểm: gốc phân nhánh khó phân hủy sinh học gây ô nhiễm).
                 </li>
               </ul>
             `
           },
           {
             id: 'c1_s4',
-            title: '4. Chuyên sâu 9.0+: Đọc Công thức Khung & Omega-3/6 (SVG), Ester Đa chức / Nối tiếp, Cơ chế Micelle & Độ bất bão hòa k',
+            title: '4. Chuyên sâu 9.0+: Đọc Công thức Khung & Omega-3/6 (SVG), Ester đa chức/Lactone & Bảo toàn O',
             html: `
               <div class="svg-card">
-                <div class="text-xs font-bold text-slate-600 dark:text-slate-300 mb-2 text-center">Hình 1.2: Cách đọc Công thức Khung phân tử (Skeletal Formula) &amp; Quy tắc đếm Omega-3 / Omega-6 từ đuôi -CH₃!</div>
-                <svg viewBox="0 0 680 185" class="w-full max-w-2xl" xmlns="http://www.w3.org/2000/svg">
-                  <rect x="6" y="6" width="668" height="173" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+                <div class="text-xs font-bold text-slate-600 dark:text-slate-300 mb-2 text-center">Hình 1.2: Cách đọc nhanh Công thức Khung phân tử Ester &amp; Đếm vị trí nối đôi Omega-3 / Omega-6</div>
+                <svg viewBox="0 0 680 165" class="w-full max-w-2xl" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="6" y="6" width="668" height="153" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
                   <!-- Left: Ethyl acetate skeletal -->
-                  <text x="165" y="25" text-anchor="middle" font-size="11" font-weight="800" fill="#1d4ed8">1. Đọc Công thức Khung Ester (Mỗi đỉnh = 1 C)</text>
-                  <polyline points="42,102 88,76 134,102 180,76 226,102" fill="none" stroke="#1e293b" stroke-width="2.6" stroke-linejoin="round"/>
-                  <line x1="85" y1="76" x2="85" y2="44" stroke="#dc2626" stroke-width="2.2"/>
-                  <line x1="91" y1="76" x2="91" y2="44" stroke="#dc2626" stroke-width="2.2"/>
-                  <text x="88" y="40" text-anchor="middle" font-size="11" font-weight="900" fill="#dc2626">O</text>
-                  <circle cx="134" cy="102" r="11" fill="#ffffff"/>
-                  <text x="134" y="106" text-anchor="middle" font-size="11" font-weight="900" fill="#dc2626">O</text>
-                  <text x="42" y="120" text-anchor="middle" font-size="9" font-weight="800" fill="#2563eb">CH₃</text>
-                  <text x="180" y="68" text-anchor="middle" font-size="9" font-weight="800" fill="#15803d">CH₂</text>
-                  <text x="226" y="120" text-anchor="middle" font-size="9" font-weight="800" fill="#15803d">CH₃</text>
-                  <text x="165" y="146" text-anchor="middle" font-size="10" font-weight="800" fill="#0f172a">→ CH₃-COO-CH₂-CH₃ (Ethyl acetate, C₄H₈O₂)</text>
-                  <text x="165" y="164" text-anchor="middle" font-size="9" font-weight="700" fill="#64748b">Mẹo: Bổ sung đủ 4 hóa trị cho mỗi đỉnh C bằng H!</text>
+                  <text x="155" y="25" text-anchor="middle" font-size="11" font-weight="800" fill="#1d4ed8">1. Đọc Công thức khung Ester</text>
+                  <polyline points="42,96 86,68 130,96 174,68 218,96" fill="none" stroke="#0f172a" stroke-width="2.5"/>
+                  <line x1="83" y1="68" x2="83" y2="38" stroke="#dc2626" stroke-width="2"/>
+                  <line x1="89" y1="68" x2="89" y2="38" stroke="#dc2626" stroke-width="2"/>
+                  <text x="86" y="34" text-anchor="middle" font-size="11" font-weight="900" fill="#dc2626">O</text>
+                  <circle cx="130" cy="96" r="10" fill="#ffffff"/>
+                  <text x="130" y="100" text-anchor="middle" font-size="11.5" font-weight="900" fill="#2563eb">O</text>
+                  <text x="42" y="114" text-anchor="middle" font-size="9" font-weight="700" fill="#475569">CH₃</text>
+                  <text x="174" y="59" text-anchor="middle" font-size="9" font-weight="700" fill="#475569">CH₂</text>
+                  <text x="218" y="114" text-anchor="middle" font-size="9" font-weight="700" fill="#475569">CH₃</text>
+                  <text x="155" y="138" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1e40af">Mỗi gấp khúc = 1 C (đủ 4 hóa trị bằng H)</text>
+                  <text x="155" y="152" text-anchor="middle" font-size="9" font-weight="700" fill="#0f172a">&rArr; CH₃-COO-CH₂-CH₃ (Ethyl acetate)</text>
 
-                  <line x1="322" y1="18" x2="322" y2="168" stroke="#cbd5e1" stroke-dasharray="4,4"/>
+                  <line x1="315" y1="18" x2="315" y2="150" stroke="#cbd5e1" stroke-dasharray="4,4"/>
 
-                  <!-- Right: Omega-3 counting from tail -->
-                  <text x="502" y="25" text-anchor="middle" font-size="11" font-weight="800" fill="#15803d">2. Cách gọi Acid béo Omega-3 (Đếm từ đuôi -CH₃!)</text>
-                  <polyline points="350,96 392,96 426,74 466,96 506,74 546,96 586,74 626,96" fill="none" stroke="#16a34a" stroke-width="2.6"/>
-                  <!-- Double bond between C3 and C4 from tail -->
-                  <line x1="508" y1="81" x2="544" y2="101" stroke="#dc2626" stroke-width="2.6"/>
-                  <text x="372" y="88" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1e293b">HOOC···</text>
-                  <!-- Numbering from tail (right to left) -->
-                  <circle cx="626" cy="96" r="10" fill="#16a34a"/><text x="626" y="100" text-anchor="middle" font-size="9.5" font-weight="900" fill="#fff">1</text>
-                  <circle cx="586" cy="74" r="10" fill="#16a34a"/><text x="586" y="78" text-anchor="middle" font-size="9.5" font-weight="900" fill="#fff">2</text>
-                  <circle cx="546" cy="96" r="10" fill="#dc2626"/><text x="546" y="100" text-anchor="middle" font-size="9.5" font-weight="900" fill="#fff">3</text>
-                  <circle cx="506" cy="74" r="10" fill="#dc2626"/><text x="506" y="78" text-anchor="middle" font-size="9.5" font-weight="900" fill="#fff">4</text>
-                  <text x="626" y="122" text-anchor="middle" font-size="9" font-weight="800" fill="#166534">Đuôi ω (-CH₃)</text>
-                  <text x="502" y="146" text-anchor="middle" font-size="9.5" font-weight="800" fill="#991b1b">Nối đôi C=C đầu tiên tại vị trí C số 3 → OMEGA-3!</text>
-                  <text x="502" y="164" text-anchor="middle" font-size="9" font-weight="700" fill="#15803d">(ALA, EPA, DHA = Omega-3 • Linoleic acid = Omega-6)</text>
+                  <!-- Right: Omega counting from CH3 end -->
+                  <text x="498" y="25" text-anchor="middle" font-size="11" font-weight="800" fill="#15803d">2. Cách đếm Omega-n (Đếm từ đầu -CH₃!)</text>
+                  <text x="352" y="88" font-size="10.5" font-weight="800" fill="#dc2626">HOOC&minus;···</text>
+                  <polyline points="424,84 456,64 494,64 526,84 562,64 598,84" fill="none" stroke="#0f172a" stroke-width="2.4"/>
+                  <!-- Double bond C=C at C3 from methyl end -->
+                  <line x1="459" y1="70" x2="491" y2="70" stroke="#16a34a" stroke-width="2.4"/>
+                  <!-- Methyl end numbering -->
+                  <circle cx="598" cy="84" r="10" fill="#dcfce7" stroke="#16a34a"/><text x="598" y="88" text-anchor="middle" font-size="9.5" font-weight="900" fill="#166534">1</text>
+                  <circle cx="562" cy="64" r="10" fill="#dcfce7" stroke="#16a34a"/><text x="562" y="68" text-anchor="middle" font-size="9.5" font-weight="900" fill="#166534">2</text>
+                  <circle cx="526" cy="84" r="10" fill="#bbf7d0" stroke="#15803d" stroke-width="2"/><text x="526" y="88" text-anchor="middle" font-size="9.5" font-weight="900" fill="#14532d">3</text>
+                  <text x="628" y="88" font-size="9.5" font-weight="800" fill="#15803d">(-CH₃)</text>
+                  <text x="498" y="122" text-anchor="middle" font-size="9.8" font-weight="800" fill="#166534">Nối đôi đầu tiên xuất hiện ở C số 3 tính từ đầu -CH₃</text>
+                  <text x="498" y="140" text-anchor="middle" font-size="9.5" font-weight="800" fill="#dc2626">&rArr; Acid béo OMEGA-3! (Nếu ở C số 6 &rarr; Omega-6!)</text>
                 </svg>
               </div>
-
-              <ul class="list-disc pl-5 space-y-1.5">
-                <li><strong>Phân biệt 4 dạng Ester đa chức / Ester nối tiếp / Lactone (Mức 8.5–9+):</strong>
-                  <br>1. <em>Ester của acid đa chức + alcohol đơn chức:</em> <code>CH<sub>3</sub>OOC-COOC<sub>2</sub>H<sub>5</sub></code> &rarr; 1 muối 2 chức + 2 alcohol.
-                  <br>2. <em>Ester của acid đơn chức + alcohol đa chức:</em> <code>(HCOO)<sub>2</sub>C<sub>2</sub>H<sub>4</sub></code> &rarr; 2 muối đơn chức + 1 alcohol đa chức (ethylene glycol).
-                  <br>3. <em>Ester nối tiếp (tạp chức):</em> <code>HCOO-CH<sub>2</sub>-COOCH<sub>3</sub></code> + 2NaOH &rarr; <code>HCOONa + HO-CH<sub>2</sub>-COONa + CH<sub>3</sub>OH</code> (chỉ 1 alcohol!).
-                  <br>4. <em>Ester mạch vòng (Lactone):</em> Thủy phân trong NaOH chỉ thu <strong>1 sản phẩm duy nhất</strong> là muối của hydroxy acid (<code>HO-R-COONa</code>)!
+              <ul class="list-disc pl-5 space-y-1.5 text-xs sm:text-sm">
+                <li><strong>Bộ 3 công thức cốt lõi cho Toán Ester 9.0+:</strong>
+                  <br>&bull; Độ bất bão hòa <code>k = (2C + 2 &minus; H) / 2 = k<sub>COO</sub> + k<sub>C=C/vòng</sub></code> &rArr; <strong>n<sub>CO₂</sub> &minus; n<sub>H₂O</sub> = (k &minus; 1) &middot; n<sub>ester</sub></strong> (Ester no đơn chức: <code>k = 1 &rArr; n<sub>CO₂</sub> = n<sub>H₂O</sub></code>).
+                  <br>&bull; <strong>Bảo toàn Oxygen đốt cháy:</strong> <code>2n<sub>COO</sub> + 2n<sub>O₂</sub> = 2n<sub>CO₂</sub> + n<sub>H₂O</sub></code>.
+                  <br>&bull; <strong>Chỉ số Chất béo thực tiễn:</strong> <em>Chỉ số acid</em> (mg KOH trung hòa acid tự do trong 1g chất béo); <em>Chỉ số xà phòng hóa</em> (mg KOH trung hòa acid tự do + xà phòng hóa 1g chất béo); <em>Chỉ số iodine</em> (gam I<sub>2</sub> cộng vào 100g chất béo — càng lớn chất béo càng không no!).
                 </li>
-                <li><strong>Cơ chế giặt rửa Micelle của Xà phòng:</strong> Phân tử xà phòng có <strong>đầu phân cực ưa nước</strong> (<code>-COO<sup>&minus;</sup>Na<sup>+</sup></code>) và <strong>đuôi hydrocarbon không phân cực kị nước / ưa dầu mỡ</strong> (<code>C<sub>17</sub>H<sub>35</sub>-</code>). Khi giặt, đuôi kị nước cắm sâu vào vết dầu mỡ, đầu ưa nước quay ra ngoài nước tạo thành các hạt <em>micelle</em> kéo vết bẩn tách khỏi sợi vải và phân tán vào nước!</li>
-                <li><strong>Bộ 3 Công thức Giải nhanh Toán Đốt cháy Ester / Chất béo (9.0+):</strong>
-                  <div class="eq-box">
-                    1. <strong>Độ bất bão hòa k:</strong> <code>n<sub>CO₂</sub> &minus; n<sub>H₂O</sub> = (k &minus; 1) &middot; n<sub>hợp chất</sub></code> (với <code>k = &pi;<sub>COO</sub> + &pi;<sub>C=C</sub> + vòng</code>)<br>
-                    2. <strong>Bảo toàn nguyên tố Oxygen (O):</strong> <code>2 &middot; n<sub>COO</sub> + 2 &middot; n<sub>O₂</sub> = 2 &middot; n<sub>CO₂</sub> + n<sub>H₂O</sub></code><br>
-                    3. <strong>Bảo toàn khối lượng đốt cháy:</strong> <code>m<sub>X</sub> = 12 &middot; n<sub>CO₂</sub> + 2 &middot; n<sub>H₂O</sub> + 16 &middot; n<sub>O (trong X)</sub></code>
-                  </div>
-                </li>
+                <li><strong>Cơ chế tạo Micelle của Xà phòng:</strong> Các đuôi kị nước cắm sâu vào giọt dầu mỡ, đầu ưa nước hướng ra nước tạo hạt keo <em>micelle</em> kéo trôi vết bẩn.</li>
               </ul>
-              <div class="flexio-box text-xs sm:text-sm">
-                <strong>🏆 Ví dụ vận dụng 9.0+:</strong> Đốt cháy hoàn toàn <code>a mol</code> triglyceride X thu được <code>b mol CO<sub>2</sub></code> và <code>c mol H<sub>2</sub>O</code> biết <code>b &minus; c = 4a</code>. Hỏi <code>0,1 mol</code> X làm mất màu tối đa bao nhiêu mol Br<sub>2</sub>?<br>
-                &rarr; <em>Giải siêu tốc:</em> Từ <code>b &minus; c = (k &minus; 1)a = 4a &rArr; k = 5</code>. Vì triglyceride luôn có <code>3</code> liên kết &pi; trong 3 nhóm <code>-COO-</code> nên số liên kết &pi; ở gốc hydrocarbon là <code>5 &minus; 3 = 2</code> &rArr; <code>n<sub>Br₂</sub> = 2 &times; 0,1 = <strong>0,2 mol</strong></code>!
-              </div>
             `
           },
           {
             id: 'c1_s5',
-            title: '5. Siêu sâu Hữu cơ 12 (NV 2/3): Trọn bộ 6 Đồng phân Ester thơm C₈H₈O₂, Thí nghiệm Xà phòng hóa & Phổ IR Ester',
+            title: '5. Siêu sâu Hữu cơ 12 (NV 2/3): 6 Đồng phân Ester thơm C₈H₈O₂, Phổ IR (SVG) & Ví dụ Flexio 799',
             html: `
-              <p class="verbose-block">Đây là 3 mảng phân loại <strong>8.5–9.5+</strong> xuất hiện liên tục trong đề minh họa và đề thi thử các Sở theo chương trình GDPT 2018. Thuộc trọn bộ 6 đồng phân ester thơm <code>C<sub>8</sub>H<sub>8</sub>O<sub>2</sub></code> giúp Hoàng giải quyết gọn mọi câu đếm đồng phân và câu bài tập tính muối!</p>
-              <ul class="list-disc pl-5 space-y-2 mt-2">
-                <li><strong>Trọn bộ 6 Đồng phân Ester chứa vòng Benzene ứng với <code>C<sub>8</sub>H<sub>8</sub>O<sub>2</sub></code> (k = 5, M = 136):</strong>
-                  <div class="overflow-x-auto mt-1.5">
-                    <table class="w-full text-xs sm:text-sm border-collapse">
-                      <thead>
-                        <tr class="bg-slate-100 dark:bg-slate-800 text-left">
-                          <th class="p-2 border border-slate-200 dark:border-slate-700">Nhóm phân loại</th>
-                          <th class="p-2 border border-slate-200 dark:border-slate-700">Công thức cấu tạo &amp; Tên gọi</th>
-                          <th class="p-2 border border-slate-200 dark:border-slate-700">Tỉ lệ NaOH &amp; Sản phẩm đặc trưng</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        <tr class="bg-rose-50/50 dark:bg-rose-950/20">
-                          <td class="p-2 border border-slate-200 dark:border-slate-700 font-bold text-rose-600" rowspan="2">4 Ester của Phenol<br><span class="text-[11px] font-normal">(Nhóm -O- gắn trực tiếp vòng benzene)</span></td>
-                          <td class="p-2 border border-slate-200 dark:border-slate-700 font-mono">1. CH<sub>3</sub>COO-C<sub>6</sub>H<sub>5</sub> <span class="font-sans font-semibold text-blue-600">(Phenyl acetate)</span></td>
-                          <td class="p-2 border border-slate-200 dark:border-slate-700"><span class="hl-red">1 : 2 NaOH</span> &rarr; CH<sub>3</sub>COONa + C<sub>6</sub>H<sub>5</sub>ONa + H<sub>2</sub>O</td>
-                        </tr>
-                        <tr class="bg-rose-50/50 dark:bg-rose-950/20">
-                          <td class="p-2 border border-slate-200 dark:border-slate-700 font-mono">2–4. HCOO-C<sub>6</sub>H<sub>4</sub>-CH<sub>3</sub> <span class="font-sans font-semibold text-blue-600">(o, m, p-Cresyl formate — 3 đp!)</span></td>
-                          <td class="p-2 border border-slate-200 dark:border-slate-700"><span class="hl-red">1 : 2 NaOH</span> &rarr; HCOONa + CH<sub>3</sub>C<sub>6</sub>H<sub>4</sub>ONa + H<sub>2</sub>O <span class="hl-green">(Có tráng bạc!)</span></td>
-                        </tr>
-                        <tr class="bg-emerald-50/40 dark:bg-emerald-950/20">
-                          <td class="p-2 border border-slate-200 dark:border-slate-700 font-bold text-emerald-700 dark:text-emerald-400" rowspan="2">2 Ester của Alcohol<br><span class="text-[11px] font-normal">(Không gắn trực tiếp vòng)</span></td>
-                          <td class="p-2 border border-slate-200 dark:border-slate-700 font-mono">5. HCOO-CH<sub>2</sub>-C<sub>6</sub>H<sub>5</sub> <span class="font-sans font-semibold text-blue-600">(Benzyl formate)</span></td>
-                          <td class="p-2 border border-slate-200 dark:border-slate-700"><strong>1 : 1 NaOH</strong> &rarr; HCOONa + C<sub>6</sub>H<sub>5</sub>CH<sub>2</sub>OH <span class="hl-green">(Có tráng bạc!)</span></td>
-                        </tr>
-                        <tr class="bg-emerald-50/40 dark:bg-emerald-950/20">
-                          <td class="p-2 border border-slate-200 dark:border-slate-700 font-mono">6. C<sub>6</sub>H<sub>5</sub>-COOCH<sub>3</sub> <span class="font-sans font-semibold text-blue-600">(Methyl benzoate)</span></td>
-                          <td class="p-2 border border-slate-200 dark:border-slate-700"><strong>1 : 1 NaOH</strong> &rarr; C<sub>6</sub>H<sub>5</sub>COONa + CH<sub>3</sub>OH</td>
-                        </tr>
-                      </tbody>
-                    </table>
+              <ul class="list-disc pl-5 space-y-2">
+                <li><strong>Trọn bộ 6 Đồng phân Ester thơm <code>C<sub>8</sub>H<sub>8</sub>O<sub>2</sub></code> (M = 136 — Cực hay hỏi câu đếm!):</strong>
+                  <div class="formula-strip">
+                    <div class="formula-chip text-xs border-rose-300 dark:border-rose-800">
+                      <div class="font-extrabold text-rose-600 mb-1">4 Ester của Phenol (Ăn 2 NaOH &rarr; 2 muối + H<sub>2</sub>O)</div>
+                      <div>1. <code>CH<sub>3</sub>COO-C<sub>6</sub>H<sub>5</sub></code> (Phenyl acetate)</div>
+                      <div>2–4. <code>HCOO-C<sub>6</sub>H<sub>4</sub>-CH<sub>3</sub></code> (<em>o-, m-, p-</em>Cresyl formate — có 3 đp &amp; tráng bạc!)</div>
+                    </div>
+                    <div class="formula-chip text-xs border-blue-300 dark:border-blue-800">
+                      <div class="font-extrabold text-blue-600 mb-1">2 Ester của Alcohol (Ăn 1 NaOH &rarr; 1 muối + 1 alcohol)</div>
+                      <div>5. <code>HCOO-CH<sub>2</sub>-C<sub>6</sub>H<sub>5</sub></code> (Benzyl formate — tráng bạc!)</div>
+                      <div>6. <code>C<sub>6</sub>H<sub>5</sub>-COOCH<sub>3</sub></code> (Methyl benzoate)</div>
+                    </div>
                   </div>
                 </li>
-                <li><strong>Quy trình Thí nghiệm Xà phòng hóa Dầu thực vật trong phòng thí nghiệm (4 bước chuẩn SGK 2018):</strong>
-                  <ol class="list-decimal pl-5 mt-1 space-y-1 text-xs sm:text-sm">
-                    <li>Cho dầu thực vật (hoặc mỡ lợn) + dung dịch <strong>NaOH 40%</strong> vào bát sứ &rarr; đun sôi nhẹ và khuấy liên tục bằng đũa thủy tinh.</li>
-                    <li><span class="hl-yellow">Thỉnh thoảng nhỏ thêm vài giọt nước cất:</span> Để giữ thể tích hỗn hợp không đổi, <span class="hl-red">tránh hỗn hợp bị cạn khô làm cháy xà phòng</span> và phản ứng không bị ngừng!</li>
-                    <li>Sau 8–10 phút (hỗn hợp đồng nhất, đặc sệt), để nguội rồi rót thêm <span class="hl-green">dung dịch NaCl bão hòa</span>, khuấy nhẹ.</li>
-                    <li><strong>Hiện tượng &amp; Giải thích:</strong> Tách thành 2 lớp — <strong>lớp chất rắn màu trắng nổi lên trên là xà phòng</strong> (do muối sodium của acid béo giảm độ tan mạnh trong dung dịch NaCl bão hòa — hiện tượng <em>salting out</em> — và nhẹ hơn nước); lớp chất lỏng bên dưới chứa glycerol và NaCl/NaOH dư.</li>
-                  </ol>
-                </li>
               </ul>
-
               <div class="svg-card">
-                <div class="text-xs font-bold text-slate-600 dark:text-slate-300 mb-2 text-center">Hình 1.3: So sánh nhanh Phổ hồng ngoại (IR) của Ester vs Carboxylic acid (Nhìn peak O–H để phân biệt trong 3 giây!)</div>
-                <svg viewBox="0 0 680 185" class="w-full max-w-2xl" xmlns="http://www.w3.org/2000/svg">
-                  <rect x="6" y="6" width="668" height="173" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
-                  <!-- Left: Ester IR -->
-                  <text x="170" y="25" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1d4ed8">1. Phổ IR của ESTER (RCOOR')</text>
-                  <line x1="36" y1="145" x2="310" y2="145" stroke="#475569" stroke-width="1.6"/>
-                  <line x1="36" y1="36" x2="36" y2="145" stroke="#475569" stroke-width="1.6"/>
-                  <text x="58" y="158" font-size="9" fill="#64748b">3500</text>
-                  <text x="122" y="158" font-size="9" fill="#64748b">2900</text>
-                  <text x="194" y="158" font-size="9" font-weight="800" fill="#dc2626">1740</text>
-                  <text x="255" y="158" font-size="9" font-weight="800" fill="#1d4ed8">1200 cm⁻¹</text>
-                  <!-- Baseline & peaks -->
-                  <path d="M 38 48 L 118 48 L 128 84 L 138 48 L 194 48 L 202 134 L 210 48 L 252 48 L 260 120 L 268 48 L 306 48" fill="none" stroke="#1d4ed8" stroke-width="2.2"/>
-                  <!-- Callouts -->
-                  <rect x="44" y="54" width="70" height="32" rx="5" fill="#ecfdf5" stroke="#6ee7b7"/>
-                  <text x="79" y="68" text-anchor="middle" font-size="8.5" font-weight="800" fill="#065f46">KHÔNG CÓ</text>
-                  <text x="79" y="80" text-anchor="middle" font-size="8.5" font-weight="800" fill="#065f46">peak O–H!</text>
-                  <text x="202" y="142" text-anchor="middle" font-size="9" font-weight="800" fill="#dc2626">C=O nhọn</text>
-                  <text x="262" y="132" text-anchor="middle" font-size="8.5" font-weight="800" fill="#1d4ed8">C–O</text>
-                  <text x="170" y="172" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1e3a8a">Đặc trưng: C=O (1750–1735) + C–O (1300–1000)</text>
+                <div class="text-xs font-bold text-slate-600 dark:text-slate-300 mb-2 text-center">Hình 1.3: So sánh nhanh Phổ hồng ngoại (IR) của Ester vs Carboxylic Acid (Cùng công thức C<sub>n</sub>H<sub>2n</sub>O<sub>2</sub>)</div>
+                <svg viewBox="0 0 660 155" class="w-full max-w-xl" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="6" y="6" width="648" height="143" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+                  <!-- Ester IR -->
+                  <text x="165" y="24" text-anchor="middle" font-size="11" font-weight="800" fill="#1d4ed8">Phổ IR của ESTER (R-COO-R')</text>
+                  <line x1="26" y1="115" x2="306" y2="115" stroke="#475569" stroke-width="1.5"/>
+                  <path d="M 32 42 L 175 42 L 185 106 L 195 42 L 236 42 L 245 96 L 254 42 L 302 42" fill="none" stroke="#2563eb" stroke-width="2.4"/>
+                  <text x="100" y="66" text-anchor="middle" font-size="9.5" font-weight="800" fill="#16a34a">KHÔNG có bầu O-H!</text>
+                  <text x="185" y="130" text-anchor="middle" font-size="9" font-weight="800" fill="#dc2626">1750–1735 (C=O)</text>
+                  <text x="255" y="130" text-anchor="middle" font-size="8.5" font-weight="700" fill="#1e40af">C-O</text>
 
-                  <line x1="335" y1="18" x2="335" y2="168" stroke="#cbd5e1" stroke-dasharray="4,4"/>
+                  <line x1="330" y1="18" x2="330" y2="140" stroke="#cbd5e1" stroke-dasharray="4,4"/>
 
-                  <!-- Right: Carboxylic acid IR -->
-                  <text x="508" y="25" text-anchor="middle" font-size="11.5" font-weight="800" fill="#991b1b">2. Phổ IR của CARBOXYLIC ACID (RCOOH)</text>
-                  <line x1="364" y1="145" x2="646" y2="145" stroke="#475569" stroke-width="1.6"/>
-                  <line x1="364" y1="36" x2="364" y2="145" stroke="#475569" stroke-width="1.6"/>
-                  <text x="415" y="158" font-size="9" font-weight="800" fill="#dc2626">3300 – 2500</text>
-                  <text x="530" y="158" font-size="9" font-weight="800" fill="#991b1b">1715</text>
-                  <text x="615" y="158" font-size="9" fill="#64748b">cm⁻¹</text>
-                  <!-- Broad O-H dip + sharp C=O -->
-                  <path d="M 366 48 L 392 48 Q 445 128 498 48 L 530 48 L 538 134 L 546 48 L 640 48" fill="none" stroke="#dc2626" stroke-width="2.2"/>
-                  <text x="445" y="114" text-anchor="middle" font-size="9.5" font-weight="800" fill="#991b1b">Peak O–H TÙ RỘNG</text>
-                  <text x="445" y="126" text-anchor="middle" font-size="8.5" font-weight="700" fill="#7f1d1d">(do liên kết H mạnh!)</text>
-                  <text x="538" y="142" text-anchor="middle" font-size="9" font-weight="800" fill="#dc2626">C=O</text>
-                  <text x="508" y="172" text-anchor="middle" font-size="9.5" font-weight="700" fill="#991b1b">Nhìn thấy bầu tù rộng 3300–2500 cm⁻¹ → Chốt ngay ACID!</text>
+                  <!-- Acid IR -->
+                  <text x="495" y="24" text-anchor="middle" font-size="11" font-weight="800" fill="#dc2626">Phổ IR của CARBOXYLIC ACID (R-COOH)</text>
+                  <line x1="354" y1="115" x2="634" y2="115" stroke="#475569" stroke-width="1.5"/>
+                  <path d="M 360 42 L 390 42 Q 438 104 486 42 L 508 42 L 518 106 L 528 42 L 628 42" fill="none" stroke="#dc2626" stroke-width="2.4"/>
+                  <text x="438" y="130" text-anchor="middle" font-size="9" font-weight="900" fill="#dc2626">3300–2500 (Bầu tù rộng O-H!)</text>
+                  <text x="556" y="130" text-anchor="middle" font-size="9" font-weight="800" fill="#1e293b">~1715 (C=O)</text>
                 </svg>
               </div>
-
               <details class="mt-3 rounded-xl border border-amber-300 dark:border-amber-800 bg-amber-50/60 dark:bg-amber-950/30 p-3.5 text-xs sm:text-sm">
-                <summary class="font-extrabold text-amber-900 dark:text-amber-300 cursor-pointer">🎯 Ví dụ Thực chiến 9.0+ (Nhấn để xem lời giải &amp; mẹo Flexio 799): Bài toán Hỗn hợp Ester thường + Ester Phenol C₈H₈O₂</summary>
+                <summary class="font-extrabold text-amber-900 dark:text-amber-300 cursor-pointer">🎯 Ví dụ Thực chiến 9.0+ (Nhấn để xem lời giải &amp; bấm Flexio 799): Hỗn hợp Ester thường &amp; Ester Phenol</summary>
                 <div class="mt-2.5 pt-2.5 border-t border-amber-200 dark:border-amber-800/60 space-y-1.5">
-                  <p><strong>Đề bài:</strong> Cho <code>13,6 gam</code> hỗn hợp X gồm 2 ester đồng phân <code>C<sub>8</sub>H<sub>8</sub>O<sub>2</sub></code> tác dụng vừa đủ với <code>160 mL</code> dung dịch NaOH 1M, cô cạn dung dịch sau phản ứng thu được hỗn hợp hơi chỉ có <code>1 alcohol</code> (CH<sub>3</sub>OH) và m gam muối khan. Tìm số mol mỗi ester và giá trị m?</p>
-                  <p><strong>Bước 1 (Nhận diện bẫy tỉ lệ mol):</strong> <code>n<sub>X</sub> = 13,6 / 136 = 0,1 mol</code>; <code>n<sub>NaOH</sub> = 0,16 mol</code> &rArr; tỉ lệ <code>1 &lt; 0,16 / 0,1 = 1,6 &lt; 2</code> &rArr; chắc chắn gồm <strong>1 ester alcohol (x mol, ăn 1 NaOH)</strong> và <strong>1 ester phenol (y mol, ăn 2 NaOH)</strong>!</p>
-                  <p><strong>Bước 2 (Bấm hệ 2 ẩn Flexio 799 — MENU 9 1 2):</strong> <code>x + y = 0,1</code> và <code>x + 2y = 0,16</code> &rArr; <strong>x = 0,04 mol</strong> (<code>C<sub>6</sub>H<sub>5</sub>COOCH<sub>3</sub></code>, tạo 0,04 mol CH<sub>3</sub>OH) và <strong>y = 0,06 mol</strong> (ester phenol, tạo 0,06 mol H<sub>2</sub>O).</p>
-                  <p><strong>Bước 3 (BTKL 1 dòng trên Flexio):</strong> <code>m<sub>muối</sub> = 13,6 + 0,16 &times; 40 &minus; 0,04 &times; 32 &minus; 0,06 &times; 18 = <strong>17,64 gam</strong></code>!</p>
+                  <p><strong>Đề bài:</strong> Xà phòng hóa hoàn toàn <code>27,2 gam</code> hỗn hợp 2 ester đồng phân <code>C<sub>8</sub>H<sub>8</sub>O<sub>2</sub></code> cần vừa đủ <code>300 mL</code> dung dịch NaOH 1M, thu được <code>m gam</code> muối khan và 1 alcohol. Tính m?</p>
+                  <p><strong>Bước 1:</strong> <code>n<sub>hh</sub> = 27,2 / 136 = 0,2 mol</code>; <code>n<sub>NaOH</sub> = 0,3 mol</code> &rArr; Tỉ lệ <code>1 &lt; 0,3/0,2 = 1,5 &lt; 2</code> &rArr; gồm <strong>1 ester alcohol (x mol)</strong> và <strong>1 ester phenol (y mol)</strong>!</p>
+                  <p><strong>Bước 2 (Hệ 2 ẩn Flexio):</strong> <code>x + y = 0,2</code> và <code>x + 2y = 0,3</code> &rArr; <strong>x = 0,1 mol</strong>; <strong>y = 0,1 mol</strong> (&rArr; <code>n<sub>H₂O</sub> = y = 0,1 mol</code>).</p>
+                  <p><strong>Bước 3 (Bẫy chọn alcohol):</strong> Ester alcohol có thể là <code>C<sub>6</sub>H<sub>5</sub>COOCH<sub>3</sub></code> (tạo 0,1 mol CH<sub>3</sub>OH, M=32) hoặc <code>HCOOCH<sub>2</sub>C<sub>6</sub>H<sub>5</sub></code> (tạo 0,1 mol C<sub>6</sub>H<sub>5</sub>CH<sub>2</sub>OH, M=108). Áp BTKL: <code>m<sub>muối</sub> = 27,2 + 0,3&times;40 &minus; 0,1&times;18 &minus; m<sub>alcohol</sub></code> &rArr; tính ra ngay đáp số chuẩn!</p>
                 </div>
               </details>
             `
@@ -927,99 +882,796 @@
         ],
         chainId: 'ester_carb',
         miniMcq: {
-          q: 'Thủy phân hoàn toàn phenyl acetate (CH₃COOC₆H₅) trong dung dịch NaOH dư, đun nóng, sản phẩm hữu cơ thu được gồm:',
-          opts: ['CH₃COONa và C₆H₅OH', 'CH₃COONa và C₆H₅ONa', 'CH₃COOH và C₆H₅ONa', 'CH₃COONa, C₆H₅ONa và C₂H₅OH'],
+          q: 'Khi đun nóng phenyl acetate (CH₃COOC₆H₅) với lượng dư dung dịch NaOH, sản phẩm hữu cơ thu được là:',
+          opts: ['CH₃COONa và C₆H₅OH', 'CH₃COONa và C₆H₅ONa', 'CH₃COOH và C₆H₅ONa', 'CH₃COONa và CH₃OH'],
           ans: 1,
-          exp: 'Phenyl acetate là ester của phenol nên tác dụng với NaOH theo tỉ lệ 1:2 tạo 2 muối hữu cơ là CH₃COONa, C₆H₅ONa và H₂O.'
+          exp: 'Phenyl acetate là ester của phenol nên phản ứng tỉ lệ 1 : 2 NaOH, tạo 2 muối CH₃COONa + C₆H₅ONa và H₂O (không tạo phenol tự do vì phenol tác dụng tiếp với NaOH dư!).'
         },
         miniTf: {
-          stem: 'Xét thí nghiệm điều chế ethyl acetate từ acetic acid, ethanol và H₂SO₄ đặc (Hình 1.1):',
+          stem: 'Xét thí nghiệm điều chế ethyl acetate và tính chất chất béo – xà phòng:',
           items: [
-            { text: 'a) H₂SO₄ đặc vừa đóng vai trò chất xúc tác vừa hút nước để chuyển dịch cân bằng theo chiều thuận.', ans: true, exp: 'Đúng! Theo nguyên lý Le Chatelier, hút nước làm giảm nồng độ sản phẩm H₂O nên tăng hiệu suất tạo ester.' },
-            { text: 'b) Sau thí nghiệm, thêm dung dịch NaOH bão hòa vào ống nghiệm thu sản phẩm để tách lớp ester tốt hơn.', ans: false, exp: 'Sai! Phải dùng NaCl bão hòa. Dùng NaOH sẽ làm thủy phân (xà phòng hóa) mất ethyl acetate!' },
-            { text: 'c) Ethyl acetate có khối lượng riêng nhỏ hơn nước nên tách thành lớp nổi lên trên.', ans: true, exp: 'Đúng! Ester ít tan và nhẹ hơn nước (D ≈ 0,9 g/cm³).' },
-            { text: 'd) Nếu tăng hiệu suất lên 100%, phản ứng ester hóa sẽ xảy ra hoàn toàn theo một chiều.', ans: false, exp: 'Sai! Phản ứng ester hóa là phản ứng thuận nghịch, không thể đạt hiệu suất 100%.' }
+            { text: 'a) Trong phản ứng điều chế ethyl acetate, H₂SO₄ đặc vừa đóng vai trò xúc tác vừa hút nước giúp tăng hiệu suất phản ứng.', ans: true, exp: 'Đúng! Hút nước làm cân bằng thuận nghịch chuyển dịch sang chiều tạo ester.' },
+            { text: 'b) Để tách ethyl acetate ra khỏi hỗn hợp sau phản ứng, người ta thêm dung dịch NaOH bão hòa để trung hòa hết acid dư.', ans: false, exp: 'Sai! Phải dùng dung dịch NaCl bão hòa. Nếu dùng NaOH đặc/nóng sẽ gây xà phòng hóa phá hủy luôn ester!' },
+            { text: 'c) Ở điều kiện thường, triolein là chất lỏng và tác dụng với H₂ (Ni, t°) theo tỉ lệ mol 1 : 3 tạo tristearin.', ans: true, exp: 'Đúng! Triolein chứa 3 gốc oleic acid không no (mỗi gốc 1 nối đôi C=C).' },
+            { text: 'd) Xà phòng có thể giặt rửa tốt trong nước cứng mà không bị mất tác dụng hay đóng cặn.', ans: false, exp: 'Sai! Xà phòng tạo kết tủa muối calcium/magnesium với Ca²⁺, Mg²⁺ trong nước cứng; chỉ chất giặt rửa tổng hợp mới dùng tốt trong nước cứng.' }
           ]
         }
       },
 
       /* -----------------------------------------------------------------------
-         CHƯƠNG 2: CARBOHYDRATE
+         CHƯƠNG 2: CARBOHYDRATE (NÂNG CẤP CHUẨN 100% PDF + SVG TƯƠNG TÁC + 9.0+)
          ----------------------------------------------------------------------- */
       {
         id: 'c2',
         num: 'Chương 2',
         shortTitle: 'Carbohydrate',
-        title: 'Carbohydrate (Glucose, Fructose, Saccharose, Maltose, Starch, Cellulose)',
-        tag: 'Hữu cơ • Rất hay hỏi Cấu trúc vòng',
-        bridge: '<strong>Cầu nối từ Hóa 11:</strong> Nhớ tính chất của polyalcohol có các nhóm -OH liền kề (hòa tan Cu(OH)₂ tạo dung dịch xanh lam thẫm) và tính chất nhóm aldehyde -CHO (tráng bạc AgNO₃/NH₃, làm mất màu nước Br₂).',
+        title: 'Carbohydrate (Bài 3: Glucose–Fructose • Bài 4: Saccharose–Maltose • Bài 5: Tinh bột–Cellulose)',
+        tag: 'Hữu cơ • Chuẩn 100% PDF + 6 SVG Tương tác',
+        bridge: '<strong>Cầu nối từ Hóa 11:</strong> Nắm chắc tính chất của <em>polyalcohol</em> có các nhóm <code>-OH</code> liền kề (hòa tan <code>Cu(OH)<sub>2</sub></code> tạo dung dịch xanh lam đặc trưng), tính chất nhóm aldehyde <code>-CHO</code> (tráng bạc Tollens, khử <code>Cu(OH)<sub>2</sub>/OH<sup>&minus;</sup></code> đun nóng tạo <code>Cu<sub>2</sub>O</code> đỏ gạch, làm mất màu nước <code>Br<sub>2</sub></code>) và phản ứng thủy phân liên kết ether/glycoside trong môi trường acid hoặc enzyme.',
         sections: [
+          /* === BÀI 3: GLUCOSE VÀ FRUCTOSE === */
           {
             id: 'c2_s1',
-            title: '1. Phân loại, Cấu tạo Mạch vòng & Liên kết Glycoside (Trọng tâm GDPT 2018)',
+            title: 'Bài 3: Glucose & Fructose (C₆H₁₂O₆ — M = 180 • Đồng phân cấu tạo của nhau)',
             html: `
+              <div class="mb-3 px-3.5 py-2 rounded-xl bg-blue-50 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-800 text-xs sm:text-sm font-bold text-blue-900 dark:text-blue-200">
+                📌 Lưu ý cốt lõi: <span class="hl-blue">Glucose</span> và <span class="hl-blue">Fructose</span> đều thuộc loại <strong>monosaccharide</strong> (không bị thủy phân) và là <strong>đồng phân cấu tạo của nhau</strong> (cùng CTPT <code>C<sub>6</sub>H<sub>12</sub>O<sub>6</sub></code>, M = 180).
+              </div>
+
+              <!-- PHẦN A: GLUCOSE -->
+              <h4 class="font-black text-base text-brand-700 dark:text-brand-300 mt-3 mb-2">A. GLUCOSE (C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> — M = 180)</h4>
               <ul class="list-disc pl-5 space-y-1.5">
-                <li><strong>Công thức chung:</strong> C<sub>n</sub>(H<sub>2</sub>O)<sub>m</sub>. Chia 3 nhóm lớn:
-                  <br>&bull; <strong>Monosaccharide (C<sub>6</sub>H<sub>12</sub>O<sub>6</sub>, không thủy phân):</strong> <span class="hl-blue">Glucose</span> (polyhydroxy aldehyde) &amp; <span class="hl-blue">Fructose</span> (polyhydroxy ketone).
-                  <br>&bull; <strong>Disaccharide (C<sub>12</sub>H<sub>22</sub>O<sub>11</sub>):</strong> <span class="hl-blue">Saccharose</span> (&alpha;-glucose + &beta;-fructose) &amp; <span class="hl-blue">Maltose</span> (2 đơn vị glucose).
-                  <br>&bull; <strong>Polysaccharide ((C<sub>6</sub>H<sub>10</sub>O<sub>5</sub>)<sub>n</sub>):</strong> <span class="hl-blue">Starch</span> (tinh bột: amylose + amylopectin) &amp; <span class="hl-blue">Cellulose</span>.
+                <li><strong>I. Tính chất vật lý &amp; Trạng thái tự nhiên:</strong>
+                  <br>&bull; Là chất rắn, tinh thể không màu, <strong>dễ tan trong nước</strong>, có vị ngọt nhưng <span class="hl-yellow">không ngọt bằng đường mía (saccharose)</span>.
+                  <br>&bull; Hình thành trong thực vật nhờ quá trình <strong>quang hợp</strong>; có trong lá, hoa, rễ và nhiều nhất trong <strong>quả nho chín</strong> nên gọi là <span class="hl-blue">đường nho</span>. Trong <strong>mật ong</strong>, glucose chiếm khoảng <span class="hl-green">30% theo khối lượng</span>.
+                  <br>&bull; <strong>Trong máu người trưởng thành khỏe mạnh (trước khi ăn):</strong> Nồng độ glucose được duy trì trong khoảng hẹp <span class="hl-purple">80–130 mg/dL</span> (hay <span class="hl-purple">4,4–7,2 mmol/L</span>) — <em>số liệu cực hay hỏi trong câu Đúng/Sai thực tiễn!</em>
                 </li>
-                <li><span class="hl-purple">Cấu tạo mạch vòng &amp; Nhóm -OH hemiacetal / hemiketal (CỰC QUAN TRỌNG):</span>
-                  <br>&bull; Trong dung dịch, <strong>glucose</strong> tồn tại chủ yếu ở dạng mạch vòng 6 cạnh (<span class="hl-yellow">&alpha;-glucose</span> và <span class="hl-yellow">&beta;-glucose</span>) chuyển hóa qua lại với dạng mạch hở. Ở C số 1 có nhóm <span class="hl-blue">-OH hemiacetal</span> &rarr; dễ mở vòng tạo lại -CHO và phản ứng đặc trưng với CH<sub>3</sub>OH/HCl khan tạo <strong>methyl glucoside</strong>!
-                  <br>&bull; <strong>Saccharose</strong> hình thành từ 1 &alpha;-glucose và 1 &beta;-fructose qua <span class="hl-red">liên kết &alpha;-1,2-glycoside</span> &rarr; <strong>KHÔNG còn nhóm -OH hemiacetal tự do &rArr; KHÔNG thể mở vòng &rArr; KHÔNG tráng bạc, KHÔNG làm mất màu Br<sub>2</sub>!</strong>
-                  <br>&bull; <strong>Maltose</strong> liên kết qua <span class="hl-green">&alpha;-1,4-glycoside</span> &rarr; vẫn còn 1 nhóm -OH hemiacetal ở đơn vị glucose thứ 2 &rArr; <strong>MỞ VÒNG ĐƯỢC &rArr; CÓ tráng bạc (2Ag)!</strong>
-                </li>
-                <li><span class="hl-purple">Phân biệt 3 loại mạch Polysaccharide:</span>
-                  <br>&bull; <strong>Amylose (20–30% tinh bột):</strong> Các gốc &alpha;-glucose nối bằng liên kết <span class="hl-blue">&alpha;-1,4-glycoside</span>, mạch <strong>không phân nhánh</strong>, xoắn lò xo (giữ phân tử I<sub>2</sub> bên trong tạo màu <span class="hl-green">xanh tím</span>).
-                  <br>&bull; <strong>Amylopectin (70–80% tinh bột, có nhiều trong gạo nếp):</strong> Nối bằng cả <span class="hl-blue">&alpha;-1,4</span> và <span class="hl-purple">&alpha;-1,6-glycoside</span>, mạch <strong>phân nhánh</strong>.
-                  <br>&bull; <strong>Cellulose:</strong> Các gốc &beta;-glucose nối bằng <span class="hl-blue">&beta;-1,4-glycoside</span>, mạch <strong>không phân nhánh</strong>, kéo dài thành sợi rất bền nhờ nhiều liên kết H giữa các mạch.
+                <li><strong>II. Cấu tạo phân tử:</strong>
+                  <br>&bull; Là <strong>hợp chất hữu cơ tạp chức</strong>, tồn tại ở cả dạng <strong>mạch hở</strong> và <strong>mạch vòng</strong> chuyển hóa qua lại lẫn nhau.
+                  <br>&bull; <em>Dạng mạch hở:</em> <span class="hl-blue">CH<sub>2</sub>OH&minus;[CHOH]<sub>4</sub>&minus;CHO</span> (gồm 1 nhóm aldehyde <code>-CHO</code> và 5 nhóm alcohol <code>-OH</code>).
+                  <br>&bull; <em>Dạng mạch vòng (chiếm chủ yếu trong dung dịch):</em> Mạch vòng 6 cạnh gồm <span class="hl-yellow">&alpha;-glucose</span> và <span class="hl-yellow">&beta;-glucose</span>. Nhóm <code>-OH</code> gắn ở <strong>vị trí C số 1</strong> gọi là <span class="hl-red">nhóm -OH hemiacetal</span> — có khả năng mở vòng chuyển về dạng mạch hở!
                 </li>
               </ul>
+
+              <!-- SVG 2.1: α-Glucose ⇌ Mạch hở ⇌ β-Glucose (Chuẩn PDF đánh số C1-C6 + Tương tác) -->
               <div class="svg-card">
-                <div class="text-xs font-bold text-slate-600 dark:text-slate-300 mb-2 text-center">Hình 2.1: Phân biệt nhanh vòng 6 cạnh &alpha;-Glucose vs &beta;-Glucose (Nhìn đúng vị trí nhóm -OH ở C1!)</div>
-                <svg viewBox="0 0 650 185" class="w-full max-w-xl" xmlns="http://www.w3.org/2000/svg">
-                  <rect x="6" y="6" width="638" height="173" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
-                  <!-- Alpha-glucose -->
-                  <text x="155" y="28" text-anchor="middle" font-size="12" font-weight="800" fill="#1d4ed8">&alpha;-Glucose (-OH ở C1 quay XUỐNG)</text>
-                  <polygon points="85,95 115,62 195,62 225,95 195,128 115,128" fill="#eff6ff" stroke="#2563eb" stroke-width="2.2"/>
-                  <circle cx="195" cy="62" r="12" fill="#ffffff"/>
-                  <text x="195" y="67" text-anchor="middle" font-size="12" font-weight="800" fill="#dc2626">O</text>
-                  <text x="108" y="54" font-size="10" font-weight="800" fill="#0f172a">CH₂OH (C6)</text>
-                  <line x1="115" y1="62" x2="115" y2="42" stroke="#475569" stroke-width="1.8"/>
-                  <!-- C1 label & OH down -->
-                  <text x="234" y="99" font-size="10.5" font-weight="800" fill="#1e293b">C1</text>
-                  <line x1="225" y1="95" x2="225" y2="132" stroke="#dc2626" stroke-width="2.5"/>
-                  <rect x="206" y="133" width="38" height="20" rx="5" fill="#fee2e2" stroke="#ef4444"/>
-                  <text x="225" y="147" text-anchor="middle" font-size="11" font-weight="800" fill="#991b1b">OH</text>
-                  <text x="155" y="168" text-anchor="middle" font-size="10" font-weight="700" fill="#1d4ed8">Tạo nên Tinh bột (Starch)</text>
+                <div class="text-xs font-bold text-slate-600 dark:text-slate-300 mb-2 text-center">Hình 2.1: Cân bằng chuyển hóa dạng vòng 6 cạnh &alpha;-Glucose &harr; Glucose mạch hở &harr; &beta;-Glucose (Chuẩn đánh số C1&ndash;C6)</div>
+                <svg viewBox="0 0 700 225" class="w-full max-w-2xl" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="6" y="6" width="688" height="213" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
 
-                  <!-- Equilibrium arrow -->
-                  <text x="325" y="95" text-anchor="middle" font-size="22" font-weight="800" fill="#64748b">⇌</text>
-                  <text x="325" y="114" text-anchor="middle" font-size="9.5" font-weight="700" fill="#64748b">Qua dạng</text>
-                  <text x="325" y="126" text-anchor="middle" font-size="9.5" font-weight="700" fill="#64748b">mạch hở</text>
+                  <!-- 1. Alpha-glucose (Left) -->
+                  <polygon points="56,112 84,78 164,78 192,112 164,146 84,146" fill="#eff6ff" stroke="#1e293b" stroke-width="2"/>
+                  <polyline points="56,112 84,146 164,146 192,112" fill="none" stroke="#0f172a" stroke-width="3.2"/>
+                  <circle cx="164" cy="78" r="11" fill="#ffffff"/>
+                  <text x="164" y="83" text-anchor="middle" font-size="13" font-weight="900" fill="#0f172a">O</text>
+                  <!-- C numbering -->
+                  <text x="197" y="108" font-size="9.5" font-weight="800" fill="#1d4ed8">1</text>
+                  <text x="169" y="160" font-size="9.5" font-weight="800" fill="#1d4ed8">2</text>
+                  <text x="74" y="160" font-size="9.5" font-weight="800" fill="#1d4ed8">3</text>
+                  <text x="45" y="108" font-size="9.5" font-weight="800" fill="#1d4ed8">4</text>
+                  <text x="72" y="75" font-size="9.5" font-weight="800" fill="#1d4ed8">5</text>
+                  <!-- Substituents on alpha-glucose -->
+                  <line x1="84" y1="78" x2="84" y2="54" stroke="#1e293b" stroke-width="1.8"/>
+                  <text x="84" y="47" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0f172a">CH₂OH</text>
+                  <text x="64" y="42" font-size="9" font-weight="800" fill="#1d4ed8">6</text>
+                  <text x="84" y="96" text-anchor="middle" font-size="10" font-weight="700" fill="#334155">H</text>
+                  <!-- C4: H up, OH down -->
+                  <line x1="56" y1="112" x2="56" y2="92" stroke="#1e293b" stroke-width="1.5"/><text x="56" y="88" text-anchor="middle" font-size="10" fill="#334155">H</text>
+                  <line x1="56" y1="112" x2="56" y2="136" stroke="#1e293b" stroke-width="1.5"/><text x="43" y="146" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">OH</text>
+                  <!-- C3: OH up, H down -->
+                  <line x1="84" y1="146" x2="84" y2="124" stroke="#1e293b" stroke-width="1.5"/><text x="96" y="124" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">OH</text>
+                  <line x1="84" y1="146" x2="84" y2="168" stroke="#1e293b" stroke-width="1.5"/><text x="84" y="178" text-anchor="middle" font-size="10" fill="#334155">H</text>
+                  <!-- C2: H up, OH down -->
+                  <line x1="164" y1="146" x2="164" y2="124" stroke="#1e293b" stroke-width="1.5"/><text x="155" y="124" text-anchor="middle" font-size="10" fill="#334155">H</text>
+                  <line x1="164" y1="146" x2="164" y2="168" stroke="#1e293b" stroke-width="1.5"/><text x="164" y="178" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">OH</text>
+                  <!-- C1: H up, OH hemiacetal DOWN (Highlighted) -->
+                  <line x1="192" y1="112" x2="192" y2="90" stroke="#1e293b" stroke-width="1.5"/><text x="192" y="85" text-anchor="middle" font-size="10" fill="#334155">H</text>
+                  <line x1="192" y1="112" x2="192" y2="138" stroke="#dc2626" stroke-width="2.2"/>
+                  <rect x="176" y="139" width="32" height="19" rx="4" fill="#fee2e2" stroke="#dc2626" stroke-dasharray="3,2" stroke-width="1.4"/>
+                  <text x="192" y="152" text-anchor="middle" font-size="10.5" font-weight="900" fill="#991b1b">OH</text>
+                  <text x="124" y="206" text-anchor="middle" font-size="11.5" font-weight="900" fill="#1d4ed8">Dạng &alpha;-glucose (-OH C1 quay XUỐNG)</text>
 
-                  <!-- Beta-glucose -->
-                  <text x="495" y="28" text-anchor="middle" font-size="12" font-weight="800" fill="#15803d">&beta;-Glucose (-OH ở C1 quay LÊN)</text>
-                  <polygon points="425,95 455,62 535,62 565,95 535,128 455,128" fill="#f0fdf4" stroke="#16a34a" stroke-width="2.2"/>
-                  <circle cx="535" cy="62" r="12" fill="#ffffff"/>
-                  <text x="535" y="67" text-anchor="middle" font-size="12" font-weight="800" fill="#dc2626">O</text>
-                  <text x="448" y="54" font-size="10" font-weight="800" fill="#0f172a">CH₂OH (C6)</text>
-                  <line x1="455" y1="62" x2="455" y2="42" stroke="#475569" stroke-width="1.8"/>
-                  <!-- C1 label & OH up -->
-                  <text x="574" y="99" font-size="10.5" font-weight="800" fill="#1e293b">C1</text>
-                  <line x1="565" y1="95" x2="565" y2="58" stroke="#16a34a" stroke-width="2.5"/>
-                  <rect x="546" y="38" width="38" height="20" rx="5" fill="#dcfce7" stroke="#22c55e"/>
-                  <text x="565" y="52" text-anchor="middle" font-size="11" font-weight="800" fill="#166534">OH</text>
-                  <text x="495" y="168" text-anchor="middle" font-size="10" font-weight="700" fill="#15803d">Tạo nên Cellulose (Mạch thẳng bền)</text>
+                  <!-- Equilibrium arrow 1 -->
+                  <text x="242" y="116" text-anchor="middle" font-size="22" font-weight="800" fill="#334155">⇌</text>
+
+                  <!-- 2. Open-chain Fischer Glucose (Center) -->
+                  <text x="350" y="34" text-anchor="middle" font-size="12" font-weight="900" fill="#dc2626">CHO</text>
+                  <text x="334" y="29" font-size="9" font-weight="800" fill="#1d4ed8">1</text>
+                  <line x1="350" y1="39" x2="350" y2="168" stroke="#0f172a" stroke-width="2"/>
+                  <!-- C2 H-OH -->
+                  <line x1="316" y1="64" x2="384" y2="64" stroke="#0f172a" stroke-width="1.6"/>
+                  <text x="307" y="68" text-anchor="end" font-size="10.5" fill="#334155">H</text>
+                  <text x="392" y="68" text-anchor="start" font-size="10.5" font-weight="700" fill="#0f172a">OH</text>
+                  <text x="342" y="60" font-size="8.5" font-weight="800" fill="#1d4ed8">2</text>
+                  <!-- C3 HO-H -->
+                  <line x1="316" y1="92" x2="384" y2="92" stroke="#0f172a" stroke-width="1.6"/>
+                  <text x="311" y="96" text-anchor="end" font-size="10.5" font-weight="700" fill="#0f172a">HO</text>
+                  <text x="392" y="96" text-anchor="start" font-size="10.5" fill="#334155">H</text>
+                  <text x="342" y="88" font-size="8.5" font-weight="800" fill="#1d4ed8">3</text>
+                  <!-- C4 H-OH -->
+                  <line x1="316" y1="120" x2="384" y2="120" stroke="#0f172a" stroke-width="1.6"/>
+                  <text x="307" y="124" text-anchor="end" font-size="10.5" fill="#334155">H</text>
+                  <text x="392" y="124" text-anchor="start" font-size="10.5" font-weight="700" fill="#0f172a">OH</text>
+                  <text x="342" y="116" font-size="8.5" font-weight="800" fill="#1d4ed8">4</text>
+                  <!-- C5 H-OH -->
+                  <line x1="316" y1="148" x2="384" y2="148" stroke="#0f172a" stroke-width="1.6"/>
+                  <text x="307" y="152" text-anchor="end" font-size="10.5" fill="#334155">H</text>
+                  <text x="392" y="152" text-anchor="start" font-size="10.5" font-weight="700" fill="#0f172a">OH</text>
+                  <text x="342" y="144" font-size="8.5" font-weight="800" fill="#1d4ed8">5</text>
+                  <!-- C6 CH2OH -->
+                  <text x="350" y="182" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f172a">CH₂OH</text>
+                  <text x="323" y="176" font-size="9" font-weight="800" fill="#1d4ed8">6</text>
+                  <text x="350" y="206" text-anchor="middle" font-size="11.5" font-weight="900" fill="#0f172a">Glucose mạch hở</text>
+
+                  <!-- Equilibrium arrow 2 -->
+                  <text x="456" y="116" text-anchor="middle" font-size="22" font-weight="800" fill="#334155">⇌</text>
+
+                  <!-- 3. Beta-glucose (Right) -->
+                  <polygon points="504,112 532,78 612,78 640,112 612,146 532,146" fill="#f0fdf4" stroke="#1e293b" stroke-width="2"/>
+                  <polyline points="504,112 532,146 612,146 640,112" fill="none" stroke="#0f172a" stroke-width="3.2"/>
+                  <circle cx="612" cy="78" r="11" fill="#ffffff"/>
+                  <text x="612" y="83" text-anchor="middle" font-size="13" font-weight="900" fill="#0f172a">O</text>
+                  <!-- C numbering -->
+                  <text x="647" y="116" font-size="9.5" font-weight="800" fill="#15803d">1</text>
+                  <text x="617" y="160" font-size="9.5" font-weight="800" fill="#15803d">2</text>
+                  <text x="522" y="160" font-size="9.5" font-weight="800" fill="#15803d">3</text>
+                  <text x="493" y="108" font-size="9.5" font-weight="800" fill="#15803d">4</text>
+                  <text x="520" y="75" font-size="9.5" font-weight="800" fill="#15803d">5</text>
+                  <!-- C6 -->
+                  <line x1="532" y1="78" x2="532" y2="54" stroke="#1e293b" stroke-width="1.8"/>
+                  <text x="532" y="47" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0f172a">CH₂OH</text>
+                  <text x="512" y="42" font-size="9" font-weight="800" fill="#15803d">6</text>
+                  <!-- C4, C3, C2 -->
+                  <line x1="504" y1="112" x2="504" y2="92" stroke="#1e293b" stroke-width="1.5"/><text x="504" y="88" text-anchor="middle" font-size="10" fill="#334155">H</text>
+                  <line x1="504" y1="112" x2="504" y2="136" stroke="#1e293b" stroke-width="1.5"/><text x="491" y="146" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">OH</text>
+                  <line x1="532" y1="146" x2="532" y2="124" stroke="#1e293b" stroke-width="1.5"/><text x="544" y="124" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">OH</text>
+                  <line x1="532" y1="146" x2="532" y2="168" stroke="#1e293b" stroke-width="1.5"/><text x="532" y="178" text-anchor="middle" font-size="10" fill="#334155">H</text>
+                  <line x1="612" y1="146" x2="612" y2="124" stroke="#1e293b" stroke-width="1.5"/><text x="603" y="124" text-anchor="middle" font-size="10" fill="#334155">H</text>
+                  <line x1="612" y1="146" x2="612" y2="168" stroke="#1e293b" stroke-width="1.5"/><text x="612" y="178" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">OH</text>
+                  <!-- C1: OH hemiacetal UP (Highlighted), H down -->
+                  <line x1="640" y1="112" x2="640" y2="82" stroke="#16a34a" stroke-width="2.2"/>
+                  <rect x="624" y="60" width="32" height="19" rx="4" fill="#dcfce7" stroke="#16a34a" stroke-dasharray="3,2" stroke-width="1.4"/>
+                  <text x="640" y="73" text-anchor="middle" font-size="10.5" font-weight="900" fill="#166534">OH</text>
+                  <line x1="640" y1="112" x2="640" y2="138" stroke="#1e293b" stroke-width="1.5"/><text x="640" y="150" text-anchor="middle" font-size="10" fill="#334155">H</text>
+                  <text x="572" y="206" text-anchor="middle" font-size="11.5" font-weight="900" fill="#15803d">Dạng &beta;-glucose (-OH C1 quay LÊN)</text>
                 </svg>
+                <div class="svg-hotspot-bar">
+                  <button type="button" class="svg-hotspot-btn" onclick="showSvgTip('tip-glu', 'Nhóm -OH hemiacetal (tại C1)', 'Là nhóm -OH gắn vào C số 1 vừa nối với O trong vòng. Vì rất linh động nên vòng dễ mở ra thành nhóm -CHO mạch hở (tạo tính khử), đồng thời thế riêng với CH₃OH/HCl khan tạo methyl glucoside!')">🔍 Nhóm -OH hemiacetal</button>
+                  <button type="button" class="svg-hotspot-btn" onclick="showSvgTip('tip-glu', 'Phân biệt nhanh α-Glucose vs β-Glucose', 'Mẹo nhớ cực nhanh: α-glucose có -OH ở C1 quay XUỐNG (khác phía với -CH₂OH ở C6 quay lên) → tạo tinh bột; β-glucose có -OH ở C1 quay LÊN (cùng phía với -CH₂OH ở C6) → tạo cellulose!')">🔄 So sánh α vs β</button>
+                  <button type="button" class="svg-hotspot-btn" onclick="showSvgTip('tip-glu', 'Dạng tồn tại chủ yếu trong dung dịch', 'Trong dung dịch nước, glucose tồn tại CHỦ YẾU ở dạng mạch vòng 6 cạnh (>99% là α và β-glucose), chỉ có một lượng rất nhỏ dạng mạch hở nhưng luôn chuyển hóa nhanh sang mạch hở khi có thuốc thử aldehyde!')">💧 Tồn tại trong dung dịch</button>
+                </div>
+                <div id="tip-glu" class="svg-tip-box hidden"></div>
+              </div>
+
+              <ul class="list-disc pl-5 space-y-1.5 mt-2">
+                <li><strong>III. Tính chất hóa học của Glucose (Đủ 4 nhóm phản ứng chuẩn SGK):</strong>
+                  <ol class="list-decimal pl-5 mt-1 space-y-1.5">
+                    <li><strong>Tính chất của polyalcohol (alcohol đa chức):</strong> Hòa tan <code>Cu(OH)<sub>2</sub></code> trong môi trường base ở nhiệt độ thường tạo <span class="hl-green">dung dịch phức màu xanh lam đặc trưng</span>:
+                      <div class="eq-box">2C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> + Cu(OH)<sub>2</sub>&darr; &rarr; <strong>(C<sub>6</sub>H<sub>11</sub>O<sub>6</sub>)<sub>2</sub>Cu</strong> (Phức đồng&ndash;glucose) + 2H<sub>2</sub>O</div>
+                    </li>
+                    <li><strong>Tính chất của nhóm aldehyde (<code>-CHO</code>):</strong>
+                      <div class="eq-box">
+                        a. <strong>Với thuốc thử Tollens (Tráng bạc / tráng gương — đun nhẹ):</strong><br>
+                        &nbsp;&nbsp;&nbsp;CH<sub>2</sub>OH[CHOH]<sub>4</sub>-CHO + 2[Ag(NH<sub>3</sub>)<sub>2</sub>]OH &rarr;(t&deg;) <strong>CH<sub>2</sub>OH[CHOH]<sub>4</sub>-COONH<sub>4</sub></strong> <span class="text-xs">(ammonium gluconate, M=213)</span> + <strong>2Ag&darr;</strong> + 3NH<sub>3</sub> + H<sub>2</sub>O<br>
+                        &nbsp;&nbsp;&nbsp;<span class="hl-green">Hiện tượng: Có lớp bạc sáng bám lên thành ống nghiệm &rarr; Dùng nhận biết glucose!</span><br><br>
+                        b. <strong>Oxi hóa bằng Cu(OH)<sub>2</sub> trong NaOH, đun nóng:</strong><br>
+                        &nbsp;&nbsp;&nbsp;CH<sub>2</sub>OH[CHOH]<sub>4</sub>-CHO + 2Cu(OH)<sub>2</sub> + NaOH &rarr;(t&deg;) <strong>CH<sub>2</sub>OH[CHOH]<sub>4</sub>-COONa</strong> <span class="text-xs">(sodium gluconate)</span> + <strong>Cu<sub>2</sub>O&darr;</strong> + 3H<sub>2</sub>O<br>
+                        &nbsp;&nbsp;&nbsp;<span class="hl-green">Hiện tượng: Xuất hiện kết tủa đỏ gạch Cu<sub>2</sub>O (copper(I) oxide / cuprous oxide) &rarr; Dùng nhận biết glucose!</span><br><br>
+                        c. <strong>Oxi hóa bằng dung dịch bromine (Br<sub>2</sub>):</strong><br>
+                        &nbsp;&nbsp;&nbsp;CH<sub>2</sub>OH[CHOH]<sub>4</sub>-CHO + Br<sub>2</sub> + H<sub>2</sub>O &rarr; <strong>CH<sub>2</sub>OH[CHOH]<sub>4</sub>-COOH</strong> <span class="text-xs">(gluconic acid, M=196)</span> + 2HBr<br>
+                        &nbsp;&nbsp;&nbsp;<span class="hl-green">Hiện tượng: Làm mất màu nước Br<sub>2</sub> &rarr; Dùng phân biệt Glucose với Fructose!</span><br><br>
+                        d. <strong>Khử glucose bằng hydrogen (tạo polyalcohol):</strong><br>
+                        &nbsp;&nbsp;&nbsp;C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> + H<sub>2</sub> &rarr;(Ni, t&deg;) <strong>C<sub>6</sub>H<sub>14</sub>O<sub>6</sub></strong> <span class="text-xs">(sorbitol, M=182)</span>
+                      </div>
+                    </li>
+                    <li><strong>Phản ứng lên men (Fermentation):</strong>
+                      <div class="eq-box">
+                        &bull; <strong>Lên men rượu:</strong> C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> &rarr;(enzyme) <strong>2C<sub>2</sub>H<sub>5</sub>OH</strong> (ethanol) + 2CO<sub>2</sub>&uarr;<br>
+                        &bull; <strong>Lên men lactic:</strong> C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> &rarr;(enzyme) <strong>2CH<sub>3</sub>&minus;CH(OH)&minus;COOH</strong> (lactic acid)
+                      </div>
+                    </li>
+                    <li><span class="hl-purple">Tính chất riêng của nhóm -OH hemiacetal (C1) — Phản ứng với CH<sub>3</sub>OH/HCl khí:</span>
+                      <div class="svg-card">
+                        <div class="text-xs font-bold text-slate-600 dark:text-slate-300 mb-2 text-center">Hình 2.2: Phản ứng khóa nhóm -OH hemiacetal tạo Methyl glucoside (Mất hoàn toàn khả năng mở vòng!)</div>
+                        <svg viewBox="0 0 680 140" class="w-full max-w-2xl" xmlns="http://www.w3.org/2000/svg">
+                          <rect x="6" y="6" width="668" height="128" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+                          <!-- Left: alpha-glucose -->
+                          <polygon points="44,68 68,40 132,40 156,68 132,96 68,96" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+                          <circle cx="132" cy="40" r="10" fill="#fff"/><text x="132" y="44" text-anchor="middle" font-size="11" font-weight="900" fill="#0f172a">O</text>
+                          <text x="68" y="29" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0f172a">CH₂OH</text>
+                          <line x1="156" y1="68" x2="156" y2="95" stroke="#dc2626" stroke-width="2.2"/>
+                          <rect x="140" y="95" width="32" height="18" rx="4" fill="#fee2e2" stroke="#dc2626"/>
+                          <text x="156" y="108" text-anchor="middle" font-size="10" font-weight="900" fill="#991b1b">OH</text>
+                          <text x="100" y="124" text-anchor="middle" font-size="10" font-weight="800" fill="#1d4ed8">&alpha;-glucose</text>
+
+                          <!-- + CH3OH -->
+                          <text x="218" y="72" text-anchor="middle" font-size="12" font-weight="900" fill="#0f172a">+ CH₃OH</text>
+
+                          <!-- Arrow HCl(g) -->
+                          <text x="310" y="54" text-anchor="middle" font-size="10" font-weight="800" fill="#dc2626">HCl (khí)</text>
+                          <line x1="274" y1="68" x2="346" y2="68" stroke="#334155" stroke-width="2.2"/>
+                          <polygon points="350,68 341,63 341,73" fill="#334155"/>
+                          <text x="310" y="84" text-anchor="middle" font-size="9" font-weight="700" fill="#64748b">(⇌ thuận nghịch)</text>
+
+                          <!-- Right: Methyl alpha-glucoside -->
+                          <polygon points="382,68 406,40 470,40 494,68 470,96 406,96" fill="#faf5ff" stroke="#7c3aed" stroke-width="2"/>
+                          <circle cx="470" cy="40" r="10" fill="#fff"/><text x="470" y="44" text-anchor="middle" font-size="11" font-weight="900" fill="#0f172a">O</text>
+                          <text x="406" y="29" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0f172a">CH₂OH</text>
+                          <line x1="494" y1="68" x2="494" y2="95" stroke="#7c3aed" stroke-width="2.2"/>
+                          <rect x="470" y="95" width="48" height="18" rx="4" fill="#f3e8ff" stroke="#7c3aed"/>
+                          <text x="494" y="108" text-anchor="middle" font-size="9.5" font-weight="900" fill="#6b21a8">OCH₃</text>
+                          <text x="438" y="124" text-anchor="middle" font-size="10" font-weight="800" fill="#6b21a8">Methyl &alpha;-glucoside</text>
+
+                          <!-- + H2O & Lock badge -->
+                          <text x="556" y="72" text-anchor="middle" font-size="12" font-weight="900" fill="#0f172a">+ H₂O</text>
+                          <rect x="590" y="34" width="76" height="68" rx="8" fill="#fef2f2" stroke="#fca5a5"/>
+                          <text x="628" y="54" text-anchor="middle" font-size="9" font-weight="900" fill="#991b1b">🔒 KHÓA VÒNG</text>
+                          <text x="628" y="70" text-anchor="middle" font-size="8.5" font-weight="700" fill="#7f1d1d">Hỗn hợp đồng</text>
+                          <text x="628" y="83" text-anchor="middle" font-size="8.5" font-weight="700" fill="#7f1d1d">phân α &amp; β!</text>
+                          <text x="628" y="96" text-anchor="middle" font-size="8" font-weight="800" fill="#dc2626">Ko tráng bạc!</text>
+                        </svg>
+                        <div class="svg-hotspot-bar">
+                          <button type="button" class="svg-hotspot-btn" onclick="showSvgTip('tip-mglu', '⚠️ 2 Bẫy Đúng/Sai của Methyl glucoside', '1) Khi -OH hemiacetal đã chuyển thành -OCH₃, dạng vòng KHÔNG THỂ chuyển sang dạng mạch hở nữa → KHÔNG tráng bạc, KHÔNG mất màu Br₂! 2) Sản phẩm thực tế luôn là HỖN HỢP của cả đồng phân α (methyl α-glucoside) và đồng phân β (methyl β-glucoside)!')">⚠️ Xem 2 Bẫy Methyl glucoside</button>
+                        </div>
+                        <div id="tip-mglu" class="svg-tip-box hidden"></div>
+                      </div>
+                    </li>
+                  </ol>
+                </li>
+                <li><strong>IV. Điều chế Glucose:</strong> Thủy phân tinh bột hoặc cellulose (vỏ bào, mùn cưa...): <code>(C<sub>6</sub>H<sub>10</sub>O<sub>5</sub>)<sub>n</sub> + nH<sub>2</sub>O &rarr;(H<sup>+</sup>, t&deg;) nC<sub>6</sub>H<sub>12</sub>O<sub>6</sub></code>.</li>
+              </ul>
+
+              <!-- PHẦN B: FRUCTOSE -->
+              <h4 class="font-black text-base text-amber-700 dark:text-amber-300 mt-5 mb-2">B. FRUCTOSE (C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> — M = 180)</h4>
+              <ul class="list-disc pl-5 space-y-1.5">
+                <li><strong>I. Tính chất vật lý &amp; Trạng thái tự nhiên:</strong> Chất rắn kết tinh, không màu, dễ tan trong nước, <span class="hl-green">có vị ngọt hơn đường mía</span>. Có nhiều trong quả chín (dứa, xoài, táo, lựu, nho...), rau củ (cà rốt, củ cải đường...). Trong <strong>mật ong</strong>, fructose chiếm khoảng <span class="hl-yellow">40% theo khối lượng</span> làm cho mật ong có vị ngọt sắc.</li>
+                <li><strong>II. Cấu tạo phân tử:</strong> Là hợp chất hữu cơ tạp chức, tồn tại ở cả dạng mạch hở và mạch vòng:
+                  <br>&bull; <em>Dạng mạch hở:</em> <span class="hl-blue">CH<sub>2</sub>OH&minus;[CHOH]<sub>3</sub>&minus;CO&minus;CH<sub>2</sub>OH</span> (1 nhóm <strong>ketone</strong> <em>(xeton)</em> <code>-CO-</code> ở C2 và 5 nhóm alcohol <code>-OH</code>).
+                  <br>&bull; <em>Dạng mạch vòng (chủ yếu trong dung dịch):</em> Mạch vòng <strong>5 cạnh</strong> (<span class="hl-yellow">&alpha;-fructose</span> và <span class="hl-yellow">&beta;-fructose</span>). Nhóm <code>-OH</code> ở <strong>vị trí C số 2</strong> gọi là <span class="hl-red">nhóm -OH hemiketal</span> — có khả năng mở vòng!
+                </li>
+              </ul>
+
+              <!-- SVG 2.3: α-Fructose ⇌ Mạch hở ⇌ β-Fructose (Vòng 5 cạnh chuẩn PDF) -->
+              <div class="svg-card">
+                <div class="text-xs font-bold text-slate-600 dark:text-slate-300 mb-2 text-center">Hình 2.3: Cân bằng chuyển hóa dạng vòng 5 cạnh &alpha;-Fructose &harr; Fructose mạch hở &harr; &beta;-Fructose (Nhóm -OH hemiketal ở C2!)</div>
+                <svg viewBox="0 0 700 220" class="w-full max-w-2xl" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="6" y="6" width="688" height="208" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+
+                  <!-- 1. Alpha-fructose (Left, 5-membered ring) -->
+                  <polygon points="124,62 184,98 162,144 86,144 64,98" fill="#fffbeb" stroke="#1e293b" stroke-width="2"/>
+                  <polyline points="64,98 86,144 162,144 184,98" fill="none" stroke="#0f172a" stroke-width="3.2"/>
+                  <circle cx="124" cy="62" r="11" fill="#ffffff"/><text x="124" y="67" text-anchor="middle" font-size="13" font-weight="900" fill="#0f172a">O</text>
+                  <!-- Numbering -->
+                  <text x="190" y="96" font-size="9.5" font-weight="800" fill="#b45309">2</text>
+                  <text x="166" y="157" font-size="9.5" font-weight="800" fill="#b45309">3</text>
+                  <text x="76" y="157" font-size="9.5" font-weight="800" fill="#b45309">4</text>
+                  <text x="53" y="96" font-size="9.5" font-weight="800" fill="#b45309">5</text>
+                  <!-- C5: CH2OH up (6), H down -->
+                  <line x1="64" y1="98" x2="64" y2="62" stroke="#1e293b" stroke-width="1.6"/>
+                  <text x="64" y="54" text-anchor="middle" font-size="10" font-weight="800" fill="#0f172a">CH₂OH</text>
+                  <text x="40" y="48" font-size="9" font-weight="800" fill="#b45309">6</text>
+                  <line x1="64" y1="98" x2="64" y2="128" stroke="#1e293b" stroke-width="1.5"/><text x="56" y="136" text-anchor="middle" font-size="10" fill="#334155">H</text>
+                  <!-- C4: H up, OH down -->
+                  <line x1="86" y1="144" x2="86" y2="122" stroke="#1e293b" stroke-width="1.5"/><text x="94" y="122" text-anchor="middle" font-size="10" fill="#334155">H</text>
+                  <line x1="86" y1="144" x2="86" y2="168" stroke="#1e293b" stroke-width="1.5"/><text x="86" y="179" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">OH</text>
+                  <!-- C3: OH up, H down -->
+                  <line x1="162" y1="144" x2="162" y2="122" stroke="#1e293b" stroke-width="1.5"/><text x="150" y="122" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">HO</text>
+                  <line x1="162" y1="144" x2="162" y2="168" stroke="#1e293b" stroke-width="1.5"/><text x="162" y="179" text-anchor="middle" font-size="10" fill="#334155">H</text>
+                  <!-- C2: CH2OH up (C1), OH hemiketal DOWN -->
+                  <line x1="184" y1="98" x2="184" y2="62" stroke="#1e293b" stroke-width="1.6"/>
+                  <text x="186" y="54" text-anchor="middle" font-size="10" font-weight="800" fill="#0f172a">CH₂OH</text>
+                  <text x="167" y="44" font-size="9" font-weight="800" fill="#b45309">1</text>
+                  <line x1="184" y1="98" x2="184" y2="128" stroke="#dc2626" stroke-width="2.2"/>
+                  <rect x="168" y="129" width="32" height="19" rx="4" fill="#fee2e2" stroke="#dc2626" stroke-dasharray="3,2" stroke-width="1.4"/>
+                  <text x="184" y="142" text-anchor="middle" font-size="10.5" font-weight="900" fill="#991b1b">OH</text>
+                  <text x="124" y="202" text-anchor="middle" font-size="11.5" font-weight="900" fill="#b45309">&alpha;-fructose (-OH C2 quay XUỐNG)</text>
+
+                  <!-- Arrow 1 -->
+                  <text x="242" y="112" text-anchor="middle" font-size="22" font-weight="800" fill="#334155">⇌</text>
+
+                  <!-- 2. Open-chain Fischer Fructose (Center) -->
+                  <text x="350" y="34" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f172a">CH₂OH</text>
+                  <text x="323" y="28" font-size="9" font-weight="800" fill="#b45309">1</text>
+                  <line x1="350" y1="39" x2="350" y2="168" stroke="#0f172a" stroke-width="2"/>
+                  <!-- C2 =O (ketone) -->
+                  <line x1="350" y1="62" x2="380" y2="62" stroke="#dc2626" stroke-width="2"/>
+                  <line x1="350" y1="67" x2="380" y2="67" stroke="#dc2626" stroke-width="2"/>
+                  <text x="387" y="69" font-size="12" font-weight="900" fill="#dc2626">O</text>
+                  <text x="340" y="62" font-size="8.5" font-weight="800" fill="#b45309">2</text>
+                  <!-- C3 HO-H -->
+                  <line x1="316" y1="92" x2="384" y2="92" stroke="#0f172a" stroke-width="1.6"/>
+                  <text x="311" y="96" text-anchor="end" font-size="10.5" font-weight="700" fill="#0f172a">HO</text>
+                  <text x="392" y="96" text-anchor="start" font-size="10.5" fill="#334155">H</text>
+                  <text x="342" y="88" font-size="8.5" font-weight="800" fill="#b45309">3</text>
+                  <!-- C4 H-OH -->
+                  <line x1="316" y1="120" x2="384" y2="120" stroke="#0f172a" stroke-width="1.6"/>
+                  <text x="307" y="124" text-anchor="end" font-size="10.5" fill="#334155">H</text>
+                  <text x="392" y="124" text-anchor="start" font-size="10.5" font-weight="700" fill="#0f172a">OH</text>
+                  <text x="342" y="116" font-size="8.5" font-weight="800" fill="#b45309">4</text>
+                  <!-- C5 H-OH -->
+                  <line x1="316" y1="148" x2="384" y2="148" stroke="#0f172a" stroke-width="1.6"/>
+                  <text x="307" y="152" text-anchor="end" font-size="10.5" fill="#334155">H</text>
+                  <text x="392" y="152" text-anchor="start" font-size="10.5" font-weight="700" fill="#0f172a">OH</text>
+                  <text x="342" y="144" font-size="8.5" font-weight="800" fill="#b45309">5</text>
+                  <!-- C6 -->
+                  <text x="350" y="182" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f172a">CH₂OH</text>
+                  <text x="323" y="176" font-size="9" font-weight="800" fill="#b45309">6</text>
+                  <text x="350" y="202" text-anchor="middle" font-size="11.5" font-weight="900" fill="#0f172a">Fructose mạch hở</text>
+
+                  <!-- Arrow 2 -->
+                  <text x="456" y="112" text-anchor="middle" font-size="22" font-weight="800" fill="#334155">⇌</text>
+
+                  <!-- 3. Beta-fructose (Right) -->
+                  <polygon points="574,62 634,98 612,144 536,144 514,98" fill="#fef2f2" stroke="#1e293b" stroke-width="2"/>
+                  <polyline points="514,98 536,144 612,144 634,98" fill="none" stroke="#0f172a" stroke-width="3.2"/>
+                  <circle cx="574" cy="62" r="11" fill="#ffffff"/><text x="574" y="67" text-anchor="middle" font-size="13" font-weight="900" fill="#0f172a">O</text>
+                  <text x="641" y="102" font-size="9.5" font-weight="800" fill="#dc2626">2</text>
+                  <text x="616" y="157" font-size="9.5" font-weight="800" fill="#dc2626">3</text>
+                  <text x="526" y="157" font-size="9.5" font-weight="800" fill="#dc2626">4</text>
+                  <text x="503" y="96" font-size="9.5" font-weight="800" fill="#dc2626">5</text>
+                  <!-- C5 -->
+                  <line x1="514" y1="98" x2="514" y2="62" stroke="#1e293b" stroke-width="1.6"/>
+                  <text x="514" y="54" text-anchor="middle" font-size="10" font-weight="800" fill="#0f172a">CH₂OH</text>
+                  <text x="490" y="48" font-size="9" font-weight="800" fill="#dc2626">6</text>
+                  <line x1="514" y1="98" x2="514" y2="128" stroke="#1e293b" stroke-width="1.5"/><text x="506" y="136" text-anchor="middle" font-size="10" fill="#334155">H</text>
+                  <!-- C4, C3 -->
+                  <line x1="536" y1="144" x2="536" y2="122" stroke="#1e293b" stroke-width="1.5"/><text x="544" y="122" text-anchor="middle" font-size="10" fill="#334155">H</text>
+                  <line x1="536" y1="144" x2="536" y2="168" stroke="#1e293b" stroke-width="1.5"/><text x="536" y="179" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">OH</text>
+                  <line x1="612" y1="144" x2="612" y2="122" stroke="#1e293b" stroke-width="1.5"/><text x="600" y="122" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">HO</text>
+                  <line x1="612" y1="144" x2="612" y2="168" stroke="#1e293b" stroke-width="1.5"/><text x="612" y="179" text-anchor="middle" font-size="10" fill="#334155">H</text>
+                  <!-- C2: OH hemiketal UP, CH2OH down -->
+                  <line x1="634" y1="98" x2="634" y2="66" stroke="#dc2626" stroke-width="2.2"/>
+                  <rect x="618" y="45" width="32" height="19" rx="4" fill="#fee2e2" stroke="#dc2626" stroke-dasharray="3,2" stroke-width="1.4"/>
+                  <text x="634" y="58" text-anchor="middle" font-size="10.5" font-weight="900" fill="#991b1b">OH</text>
+                  <line x1="634" y1="98" x2="634" y2="132" stroke="#1e293b" stroke-width="1.6"/>
+                  <text x="642" y="144" text-anchor="middle" font-size="10" font-weight="800" fill="#0f172a">CH₂OH</text>
+                  <text x="648" y="128" font-size="9" font-weight="800" fill="#dc2626">1</text>
+                  <text x="574" y="202" text-anchor="middle" font-size="11.5" font-weight="900" fill="#dc2626">&beta;-fructose (-OH C2 quay LÊN)</text>
+                </svg>
+                <div class="svg-hotspot-bar">
+                  <button type="button" class="svg-hotspot-btn" onclick="showSvgTip('tip-fru', 'Nhóm -OH hemiketal (tại C2)', 'Khác với glucose (hemiacetal ở C1), fructose có nhóm -OH hemiketal ở C số 2 do đóng vòng từ nhóm ketone C=O. Đây là cầu nối quan trọng tạo ra phân tử saccharose!')">🔍 Nhóm -OH hemiketal</button>
+                  <button type="button" class="svg-hotspot-btn" onclick="showSvgTip('tip-fru', 'Cơ chế chuyển hóa Fructose ⇌ Glucose trong Kiềm', 'Trong môi trường base (OH⁻ của thuốc thử Tollens hay Cu(OH)₂/NaOH), fructose chuyển hóa thuận nghịch thành glucose nên VẪN tráng bạc (2Ag) và tạo Cu₂O đỏ gạch! Nhưng nước Br₂ có môi trường acid nên fructose KHÔNG chuyển hóa → KHÔNG làm mất màu Br₂!')">⚗️ Chuyển hóa trong môi trường kiềm</button>
+                </div>
+                <div id="tip-fru" class="svg-tip-box hidden"></div>
+              </div>
+
+              <ul class="list-disc pl-5 space-y-1.5 mt-2">
+                <li><strong>III. Tính chất hóa học của Fructose:</strong>
+                  <br>1. <em>Tính chất polyalcohol:</em> <code>2C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> + Cu(OH)<sub>2</sub>&darr; &rarr; (C<sub>6</sub>H<sub>11</sub>O<sub>6</sub>)<sub>2</sub>Cu + 2H<sub>2</sub>O</code> (dung dịch màu <span class="hl-green">xanh lam đặc trưng</span>).
+                  <br>2. <em>Tính chất nhóm carbonyl (ketone <code>-CO-</code>):</em> Cộng H<sub>2</sub> (<code>Ni, t&deg;</code>) tạo <strong>sorbitol</strong> <code>C<sub>6</sub>H<sub>14</sub>O<sub>6</sub></code>.
+                  <br>3. <em>Phản ứng chuyển hóa trong môi trường base (<code>OH<sup>&minus;</sup></code>):</em> <code>Fructose &harr;(OH<sup>&minus;</sup>) Glucose</code> &rArr; Fructose <strong>CÓ</strong> phản ứng với thuốc thử Tollens (<strong>2Ag&darr;</strong>) và <code>Cu(OH)<sub>2</sub>/NaOH</code> đun nóng (<strong>Cu<sub>2</sub>O&darr; đỏ gạch</strong>), nhưng <span class="hl-red">KHÔNG làm mất màu dung dịch Br<sub>2</sub>!</span>
+                </li>
+              </ul>
+
+              <div class="realworld-box text-xs sm:text-sm verbose-block">
+                <strong>🏥 C. Ứng dụng thực tế của Glucose &amp; Fructose (Đầy đủ 100% theo tài liệu):</strong><br>
+                &bull; <strong>Chung:</strong> Làm chất dinh dưỡng, cung cấp năng lượng cho cơ thể.<br>
+                &bull; <strong>Glucose:</strong> (1) Hấp thụ trực tiếp vào máu đến các mô và tế bào; (2) Công nghiệp thực phẩm: bánh kẹo, <em>ethyl alcohol (ethanol)</em>...; (3) Làm thuốc tăng lực cho trẻ em, người già, người ốm; (4) Tráng gương, tráng ruột phích; (5) Pha <strong>dịch truyền glucose 5%</strong> truyền tĩnh mạch cho bệnh nhân; (6) Nguyên liệu sản xuất <strong>vitamin C</strong>; (7) Làm môi trường nuôi cấy vi sinh vật sản xuất <strong>bột ngọt (mì chính)</strong>, chất kháng sinh.<br>
+                &bull; <strong>Fructose:</strong> Dùng rộng rãi trong sản xuất siro, kẹo, mứt, nước trái cây đóng hộp...
               </div>
             `
           },
+
+          /* === BÀI 4: SACCHAROSE VÀ MALTOSE === */
           {
             id: 'c2_s2',
-            title: '2. Bảng Ma trận So sánh Phản ứng 6 Carbohydrate (Chống Nhầm 100%)',
+            title: 'Bài 4: Saccharose & Maltose (C₁₂H₂₂O₁₁ — M = 342 • Disaccharide đồng phân)',
             html: `
-              <div class="overflow-x-auto">
+              <div class="mb-3 px-3.5 py-2 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-xs sm:text-sm font-bold text-amber-900 dark:text-amber-200">
+                📌 Quy tắc: <span class="hl-blue">Saccharose</span> và <span class="hl-blue">Maltose</span> là <strong>đồng phân của nhau</strong> (<code>C<sub>12</sub>H<sub>22</sub>O<sub>11</sub></code>, M = 342). Trong disaccharide, số thứ tự mỗi C ở từng gốc monosaccharide được đánh số giống hệt như monosaccharide tạo thành nó.<br>
+                🍯 <strong>Thứ tự so sánh độ ngọt (Hay hỏi trắc nghiệm!):</strong> <span class="hl-green">Maltose &lt; Glucose &lt; Saccharose &lt; Fructose</span>
+              </div>
+
+              <!-- PHẦN A: SACCHAROSE -->
+              <h4 class="font-black text-base text-rose-700 dark:text-rose-300 mt-3 mb-2">A. SACCHAROSE (C<sub>12</sub>H<sub>22</sub>O<sub>11</sub> — M = 342)</h4>
+              <ul class="list-disc pl-5 space-y-1.5">
+                <li><strong>I. Tính chất vật lý &amp; Trạng thái tự nhiên:</strong> Chất rắn kết tinh, không màu, không mùi, vị ngọt. <strong>Tan tốt trong nước, độ tan tăng nhanh theo nhiệt độ</strong>. Phổ biến nhất trong <strong>cây mía</strong> (đường mía), <strong>củ cải đường</strong> (đường củ cải) và <strong>hoa thốt nốt</strong>.</li>
+                <li><strong>II. Cấu tạo phân tử:</strong> Được cấu tạo từ <strong>1 đơn vị &alpha;-glucose</strong> và <strong>1 đơn vị &beta;-fructose</strong> liên kết qua nguyên tử oxygen giữa <code>C<sub>1</sub></code> của &alpha;-glucose và <code>C<sub>2</sub></code> của &beta;-fructose bằng <span class="hl-red">liên kết &alpha;-1,2-glycoside</span>. &rArr; <span class="hl-red">Saccharose CHỈ có cấu tạo dạng mạch vòng (không mở vòng được)!</span></li>
+              </ul>
+
+              <!-- SVG 2.4: Saccharose α-1,2-glycoside (Chuẩn PDF đánh số C1-C6 + Tương tác) -->
+              <div class="svg-card">
+                <div class="text-xs font-bold text-slate-600 dark:text-slate-300 mb-2 text-center">Hình 2.4: Cấu tạo vòng Haworth của Saccharose — Liên kết &alpha;-1,2-glycoside khóa chặt cả 2 đầu khử!</div>
+                <svg viewBox="0 0 680 185" class="w-full max-w-2xl" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="6" y="6" width="668" height="173" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+
+                  <!-- Left Ring: alpha-glucose -->
+                  <polygon points="88,92 120,58 212,58 244,92 212,126 120,126" fill="#eff6ff" stroke="#1e293b" stroke-width="2"/>
+                  <polyline points="88,92 120,126 212,126 244,92" fill="none" stroke="#0f172a" stroke-width="3.2"/>
+                  <circle cx="212" cy="58" r="11" fill="#ffffff"/><text x="212" y="63" text-anchor="middle" font-size="12.5" font-weight="900" fill="#0f172a">O</text>
+                  <!-- C numbers -->
+                  <text x="249" y="88" font-size="9.5" font-weight="800" fill="#1d4ed8">1</text>
+                  <text x="216" y="140" font-size="9.5" font-weight="800" fill="#1d4ed8">2</text>
+                  <text x="110" y="140" font-size="9.5" font-weight="800" fill="#1d4ed8">3</text>
+                  <text x="77" y="88" font-size="9.5" font-weight="800" fill="#1d4ed8">4</text>
+                  <text x="108" y="54" font-size="9.5" font-weight="800" fill="#1d4ed8">5</text>
+                  <line x1="120" y1="58" x2="120" y2="36" stroke="#1e293b" stroke-width="1.6"/>
+                  <text x="120" y="29" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0f172a">CH₂OH</text>
+                  <text x="94" y="24" font-size="9" font-weight="800" fill="#1d4ed8">6</text>
+                  <!-- OH / H -->
+                  <text x="88" y="76" text-anchor="middle" font-size="9.5" fill="#334155">H</text>
+                  <text x="84" y="122" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f172a">OH</text>
+                  <text x="128" y="108" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f172a">OH</text>
+                  <text x="120" y="150" text-anchor="middle" font-size="9.5" fill="#334155">H</text>
+                  <text x="206" y="108" text-anchor="middle" font-size="9.5" fill="#334155">H</text>
+                  <text x="212" y="150" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f172a">OH</text>
+                  <text x="244" y="74" text-anchor="middle" font-size="9.5" fill="#334155">H</text>
+                  <text x="166" y="168" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1d4ed8">Đơn vị &alpha;-glucose (C1)</text>
+
+                  <!-- Glycoside Bridge (C1 - O - C2) -->
+                  <polyline points="244,92 316,120 388,92" fill="none" stroke="#dc2626" stroke-width="2.6"/>
+                  <circle cx="316" cy="120" r="13" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+                  <text x="316" y="125" text-anchor="middle" font-size="13" font-weight="900" fill="#991b1b">O</text>
+                  <!-- Label arrow -->
+                  <rect x="256" y="18" width="122" height="22" rx="6" fill="#fee2e2" stroke="#ef4444"/>
+                  <text x="317" y="33" text-anchor="middle" font-size="10.5" font-weight="900" fill="#991b1b">&alpha;-1,2-glycoside</text>
+                  <line x1="317" y1="40" x2="316" y2="104" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="3,2"/>
+
+                  <!-- Right Ring: beta-fructose -->
+                  <polygon points="462,56 536,92 510,136 414,136 388,92" fill="#fffbeb" stroke="#1e293b" stroke-width="2"/>
+                  <polyline points="388,92 414,136 510,136 536,92" fill="none" stroke="#0f172a" stroke-width="3.2"/>
+                  <circle cx="462" cy="56" r="11" fill="#ffffff"/><text x="462" y="61" text-anchor="middle" font-size="12.5" font-weight="900" fill="#0f172a">O</text>
+                  <!-- C numbers -->
+                  <text x="380" y="88" font-size="9.5" font-weight="800" fill="#b45309">2</text>
+                  <text x="406" y="149" font-size="9.5" font-weight="800" fill="#b45309">3</text>
+                  <text x="515" y="149" font-size="9.5" font-weight="800" fill="#b45309">4</text>
+                  <text x="543" y="88" font-size="9.5" font-weight="800" fill="#b45309">5</text>
+                  <!-- C1 CH2OH up -->
+                  <line x1="388" y1="92" x2="388" y2="54" stroke="#1e293b" stroke-width="1.6"/>
+                  <text x="394" y="47" text-anchor="middle" font-size="10" font-weight="800" fill="#0f172a">CH₂OH</text>
+                  <text x="372" y="38" font-size="9" font-weight="800" fill="#b45309">1</text>
+                  <!-- C3, C4 -->
+                  <text x="418" y="114" text-anchor="middle" font-size="9.5" fill="#334155">H</text>
+                  <text x="418" y="156" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f172a">OH</text>
+                  <text x="502" y="114" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f172a">HO</text>
+                  <text x="506" y="156" text-anchor="middle" font-size="9.5" fill="#334155">H</text>
+                  <!-- C6 CH2OH down -->
+                  <line x1="536" y1="92" x2="536" y2="124" stroke="#1e293b" stroke-width="1.6"/>
+                  <text x="562" y="134" text-anchor="middle" font-size="10" font-weight="800" fill="#0f172a">CH₂OH</text>
+                  <text x="556" y="118" font-size="9" font-weight="800" fill="#b45309">6</text>
+                  <text x="536" y="74" text-anchor="middle" font-size="9.5" fill="#334155">H</text>
+                  <text x="462" y="168" text-anchor="middle" font-size="10.5" font-weight="800" fill="#b45309">Đơn vị &beta;-fructose (C2)</text>
+                </svg>
+                <div class="svg-hotspot-bar">
+                  <button type="button" class="svg-hotspot-btn" onclick="showSvgTip('tip-sac', 'Tại sao Saccharose KHÔNG có tính khử?', 'Vì cả nhóm -OH hemiacetal (C1 của α-glucose) và -OH hemiketal (C2 của β-fructose) đều đã dùng để tạo cầu -O- (α-1,2-glycoside). Không còn nhóm tự do → không mở vòng → KHÔNG tráng bạc, KHÔNG tạo Cu₂O đỏ gạch, KHÔNG mất màu nước Br₂!')">🔒 Bẫy: Tại sao không tráng bạc?</button>
+                  <button type="button" class="svg-hotspot-btn" onclick="showSvgTip('tip-sac', 'Sản xuất đường mía & Vai trò khí SO₂', 'Nguyên liệu từ cây mía, củ cải đường hoặc hoa thốt nốt. Trong công nghiệp, người ta sục khí SO₂ để TẨY MÀU vì dung dịch nước mía ép ban đầu có màu sẫm (tạp chất)!')">🏭 Vai trò khí SO₂ tẩy màu</button>
+                </div>
+                <div id="tip-sac" class="svg-tip-box hidden"></div>
+              </div>
+
+              <ul class="list-disc pl-5 space-y-1.5 mt-2">
+                <li><strong>III. Tính chất hóa học của Saccharose:</strong>
+                  <div class="eq-box">
+                    1. <strong>Tính chất polyalcohol:</strong> 2C<sub>12</sub>H<sub>22</sub>O<sub>11</sub> + Cu(OH)<sub>2</sub>&darr; &rarr; <strong>(C<sub>12</sub>H<sub>21</sub>O<sub>11</sub>)<sub>2</sub>Cu</strong> (Phức đồng&ndash;saccharose, <span class="hl-green">xanh lam</span>) + 2H<sub>2</sub>O<br>
+                    2. <strong>Phản ứng thủy phân:</strong> C<sub>12</sub>H<sub>22</sub>O<sub>11</sub> + H<sub>2</sub>O &rarr;(H<sup>+</sup>, t&deg; hoặc enzyme) <strong>C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> (&alpha;-glucose) + C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> (&beta;-fructose)</strong>
+                  </div>
+                </li>
+                <li><strong>IV. Sản xuất Saccharose:</strong> Từ cây mía, củ cải đường hoặc hoa thốt nốt; sử dụng <span class="hl-yellow">khí SO<sub>2</sub> để tẩy màu</span> dung dịch đường.</li>
+              </ul>
+
+              <!-- PHẦN B: MALTOSE -->
+              <h4 class="font-black text-base text-emerald-700 dark:text-emerald-300 mt-5 mb-2">B. MALTOSE (C<sub>12</sub>H<sub>22</sub>O<sub>11</sub> — M = 342)</h4>
+              <ul class="list-disc pl-5 space-y-1.5">
+                <li><strong>I. Tính chất vật lý &amp; Trạng thái tự nhiên:</strong> Chất rắn, vị ngọt, dễ tan trong nước. Có trong <strong>ngũ cốc nảy mầm</strong>, các loại thực vật, rau quả và nhiều nhất trong <span class="hl-blue">mạch nha</span> (sản phẩm thủy phân không hoàn toàn tinh bột).</li>
+                <li><strong>II. Cấu tạo phân tử:</strong> Tạo từ <strong>2 gốc &alpha;-glucose</strong> liên kết qua nguyên tử oxygen bằng <span class="hl-green">liên kết &alpha;-1,4-glycoside</span>.
+                  <br>&bull; Ở trạng thái tinh thể: chỉ có dạng mạch vòng.
+                  <br>&bull; <strong>Trong dung dịch:</strong> Đơn vị glucose thứ 2 <strong>vẫn còn nhóm -OH hemiacetal ở C1</strong> nên <span class="hl-green">có thể mở vòng tạo nhóm carbaldehyde (-CHO)</span>!
+                </li>
+              </ul>
+
+              <!-- SVG 2.5: Maltose Dạng mạch vòng ↔ Dạng mở vòng (-CHO) chuẩn PDF -->
+              <div class="svg-card">
+                <div class="text-xs font-bold text-slate-600 dark:text-slate-300 mb-2 text-center">Hình 2.5: Maltose (Liên kết &alpha;-1,4-glycoside) — Chuyển hóa giữa Dạng mạch vòng &harr; Dạng mở vòng tạo nhóm -CHO!</div>
+                <svg viewBox="0 0 700 185" class="w-full max-w-2xl" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="6" y="6" width="688" height="173" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+
+                  <!-- Left: Closed-ring Maltose -->
+                  <text x="168" y="24" text-anchor="middle" font-size="11" font-weight="900" fill="#166534">1. Dạng mạch vòng (Tinh thể &amp; dung dịch)</text>
+                  <!-- Ring 1 -->
+                  <polygon points="32,88 54,60 112,60 134,88 112,116 54,116" fill="#eff6ff" stroke="#1e293b" stroke-width="1.8"/>
+                  <polyline points="32,88 54,116 112,116 134,88" fill="none" stroke="#0f172a" stroke-width="2.8"/>
+                  <circle cx="112" cy="60" r="9" fill="#fff"/><text x="112" y="64" text-anchor="middle" font-size="10.5" font-weight="900">O</text>
+                  <text x="54" y="50" text-anchor="middle" font-size="9" font-weight="800">CH₂OH</text>
+                  <text x="139" y="84" font-size="8.5" font-weight="800" fill="#1d4ed8">1</text>
+                  <!-- Bridge alpha-1,4 -->
+                  <polyline points="134,88 166,112 198,88" fill="none" stroke="#dc2626" stroke-width="2.2"/>
+                  <circle cx="166" cy="112" r="10" fill="#fee2e2" stroke="#dc2626"/><text x="166" y="116" text-anchor="middle" font-size="10.5" font-weight="900" fill="#991b1b">O</text>
+                  <text x="166" y="46" text-anchor="middle" font-size="9.5" font-weight="800" fill="#dc2626">&alpha;-1,4-glycoside</text>
+                  <line x1="166" y1="50" x2="166" y2="98" stroke="#dc2626" stroke-width="1.2" stroke-dasharray="3,2"/>
+                  <!-- Ring 2 -->
+                  <polygon points="198,88 220,60 278,60 300,88 278,116 220,116" fill="#f0fdf4" stroke="#1e293b" stroke-width="1.8"/>
+                  <polyline points="198,88 220,116 278,116 300,88" fill="none" stroke="#0f172a" stroke-width="2.8"/>
+                  <circle cx="278" cy="60" r="9" fill="#fff"/><text x="278" y="64" text-anchor="middle" font-size="10.5" font-weight="900">O</text>
+                  <text x="220" y="50" text-anchor="middle" font-size="9" font-weight="800">CH₂OH</text>
+                  <text x="190" y="84" font-size="8.5" font-weight="800" fill="#15803d">4</text>
+                  <text x="305" y="84" font-size="8.5" font-weight="800" fill="#dc2626">1</text>
+                  <!-- Free OH hemiacetal -->
+                  <line x1="300" y1="88" x2="300" y2="116" stroke="#dc2626" stroke-width="2.2"/>
+                  <rect x="285" y="117" width="30" height="17" rx="4" fill="#fee2e2" stroke="#dc2626"/>
+                  <text x="300" y="129" text-anchor="middle" font-size="9.5" font-weight="900" fill="#991b1b">OH</text>
+                  <text x="168" y="162" text-anchor="middle" font-size="9.5" font-weight="800" fill="#dc2626">Còn 1 nhóm -OH hemiacetal tự do ở C1!</text>
+
+                  <!-- Equilibrium arrow -->
+                  <text x="348" y="96" text-anchor="middle" font-size="22" font-weight="900" fill="#334155">⇌</text>
+
+                  <!-- Right: Open-ring Maltose -->
+                  <text x="530" y="24" text-anchor="middle" font-size="11" font-weight="900" fill="#0369a1">2. Dạng mở vòng trong dung dịch (Có nhóm -CHO!)</text>
+                  <!-- Ring 1 intact -->
+                  <polygon points="384,88 406,60 464,60 486,88 464,116 406,116" fill="#eff6ff" stroke="#1e293b" stroke-width="1.8"/>
+                  <polyline points="384,88 406,116 464,116 486,88" fill="none" stroke="#0f172a" stroke-width="2.8"/>
+                  <circle cx="464" cy="60" r="9" fill="#fff"/><text x="464" y="64" text-anchor="middle" font-size="10.5" font-weight="900">O</text>
+                  <text x="406" y="50" text-anchor="middle" font-size="9" font-weight="800">CH₂OH</text>
+                  <!-- Bridge -->
+                  <polyline points="486,88 518,112 550,88" fill="none" stroke="#dc2626" stroke-width="2.2"/>
+                  <circle cx="518" cy="112" r="10" fill="#fee2e2" stroke="#dc2626"/><text x="518" y="116" text-anchor="middle" font-size="10.5" font-weight="900" fill="#991b1b">O</text>
+                  <!-- Opened Ring 2 -->
+                  <polyline points="550,88 574,60 618,60" fill="none" stroke="#1e293b" stroke-width="1.8"/>
+                  <text x="630" y="64" font-size="9.5" font-weight="800" fill="#0f172a">OH</text>
+                  <text x="574" y="49" text-anchor="middle" font-size="9" font-weight="800">CH₂OH</text>
+                  <polyline points="550,88 574,116 626,116 654,88" fill="none" stroke="#0f172a" stroke-width="2.8"/>
+                  <!-- C1=O & H aldehyde in teal -->
+                  <line x1="652" y1="88" x2="665" y2="66" stroke="#0284c7" stroke-width="2"/>
+                  <line x1="658" y1="90" x2="671" y2="68" stroke="#0284c7" stroke-width="2"/>
+                  <text x="670" y="62" text-anchor="middle" font-size="11.5" font-weight="900" fill="#0284c7">O</text>
+                  <line x1="654" y1="88" x2="674" y2="108" stroke="#0284c7" stroke-width="2"/>
+                  <text x="680" y="116" text-anchor="middle" font-size="11" font-weight="900" fill="#0284c7">H</text>
+                  <text x="646" y="80" font-size="8.5" font-weight="800" fill="#0284c7">1</text>
+                  <text x="530" y="162" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0369a1">Nhóm -CHO mở vòng → Tráng bạc (2Ag), Cu₂O đỏ gạch, mất màu Br₂!</text>
+                </svg>
+                <div class="svg-hotspot-bar">
+                  <button type="button" class="svg-hotspot-btn" onclick="showSvgTip('tip-mal', 'Phân biệt nhanh Saccharose vs Maltose', 'Dùng thuốc thử Tollens (AgNO₃/NH₃) hoặc nước Br₂ hoặc Cu(OH)₂/NaOH đun nóng: Maltose có phản ứng (tráng bạc 2Ag / mất màu Br₂ / kết tủa Cu₂O đỏ gạch), còn Saccharose KHÔNG phản ứng!')">🧪 Cách phân biệt Saccharose &amp; Maltose</button>
+                  <button type="button" class="svg-hotspot-btn" onclick="showSvgTip('tip-mal', 'Sản phẩm thủy phân khác nhau', 'Thủy phân 1 mol Saccharose → 1 mol α-glucose + 1 mol β-fructose. Thủy phân 1 mol Maltose → 2 mol α-glucose (chỉ tạo duy nhất glucose!).')">⚗️ So sánh sản phẩm thủy phân</button>
+                </div>
+                <div id="tip-mal" class="svg-tip-box hidden"></div>
+              </div>
+
+              <ul class="list-disc pl-5 space-y-1.5 mt-2">
+                <li><strong>III. Tính chất hóa học &amp; Điều chế Maltose:</strong>
+                  <div class="eq-box">
+                    1. <strong>Polyalcohol:</strong> 2C<sub>12</sub>H<sub>22</sub>O<sub>11</sub> + Cu(OH)<sub>2</sub>&darr; &rarr; <strong>(C<sub>12</sub>H<sub>21</sub>O<sub>11</sub>)<sub>2</sub>Cu</strong> (<span class="hl-green">xanh lam</span>) + 2H<sub>2</sub>O<br>
+                    2. <strong>Thủy phân:</strong> C<sub>12</sub>H<sub>22</sub>O<sub>11</sub> + H<sub>2</sub>O &rarr;(H<sup>+</sup>, t&deg; hoặc enzyme) <strong>2C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> (&alpha;-glucose)</strong><br>
+                    3. <strong>Tính khử (khác Saccharose):</strong> + Tollens &rarr; <strong>2Ag&darr;</strong> &bull; + Cu(OH)<sub>2</sub>/NaOH (t&deg;) &rarr; <strong>Cu<sub>2</sub>O&darr; đỏ gạch</strong> &bull; <strong>Làm mất màu nước Br<sub>2</sub></strong>!
+                  </div>
+                  &bull; <strong>Điều chế Maltose:</strong> Thủy phân tinh bột nhờ <span class="hl-blue">enzyme amylase</span> (có trong mầm lúa). Phản ứng này cũng xảy ra trong cơ thể người và động vật.
+                </li>
+              </ul>
+
+              <div class="realworld-box text-xs sm:text-sm verbose-block">
+                <strong>🏭 C. Ứng dụng của Saccharose &amp; Maltose (Đầy đủ theo tài liệu):</strong><br>
+                &bull; <strong>Saccharose:</strong> Cung cấp năng lượng; công nghiệp thực phẩm (bánh kẹo, nước giải khát, đồ uống có gas, đồ hộp, siro...); sản xuất dược phẩm (pha chế thuốc); nguyên liệu tráng gương, tráng ruột phích (sau thủy phân); sản xuất acetic acid và ethanol công nghiệp.<br>
+                &bull; <strong>Maltose:</strong> Sử dụng phổ biến trong sản xuất bánh kẹo và <strong>sản xuất bia</strong>.
+              </div>
+            `
+          },
+
+          /* === BÀI 5: TINH BỘT VÀ CELLULOSE === */
+          {
+            id: 'c2_s3',
+            title: 'Bài 5: Tinh bột (Starch) & Cellulose ((C₆H₁₀O₅)ₙ — M = 162n • Polysaccharide)',
+            html: `
+              <div class="trap-box text-xs sm:text-sm mb-3">
+                <strong>⚠️ 2 BẪY CHẾT NGƯỜI CẦN NHỚ NGAY ĐẦU BÀI 5:</strong><br>
+                1. Tinh bột và Cellulose đều viết gọn là <code>(C<sub>6</sub>H<sub>10</sub>O<sub>5</sub>)<sub>n</sub></code> nhưng <span class="hl-red">KHÔNG phải đồng phân của nhau</span> vì trị số mắt xích <strong>n khác nhau</strong> (phân tử khối cellulose lớn hơn nhiều so với tinh bột)!<br>
+                2. Cellulose viết được là <code>[C<sub>6</sub>H<sub>7</sub>O<sub>2</sub>(OH)<sub>3</sub>]<sub>n</sub></code> nhưng <span class="hl-red">Tinh bột KHÔNG ĐƯỢC viết dưới dạng [C<sub>6</sub>H<sub>7</sub>O<sub>2</sub>(OH)<sub>3</sub>]<sub>n</sub>!</span>
+              </div>
+
+              <!-- PHẦN A: TINH BỘT -->
+              <h4 class="font-black text-base text-brand-700 dark:text-brand-300 mt-3 mb-2">A. TINH BỘT — STARCH [(C<sub>6</sub>H<sub>10</sub>O<sub>5</sub>)<sub>n</sub> — M = 162n]</h4>
+              <ul class="list-disc pl-5 space-y-1.5">
+                <li><strong>I. Tính chất vật lý &amp; Trạng thái tự nhiên:</strong>
+                  <br>&bull; Chất rắn, dạng <strong>bột vô định hình, màu trắng</strong>. Hầu như không tan trong nước lạnh.
+                  <br>&bull; Trong <strong>nước nóng (<span class="hl-yellow">từ 65&deg;C trở lên</span>)</strong>: tan một phần, hạt tinh bột ngậm nước và trương phồng tạo dung dịch keo nhớt gọi là <span class="hl-blue">hồ tinh bột</span>.
+                  <br>&bull; Nguồn carbohydrate dự trữ ở thực vật bậc cao: hạt (gạo, ngô, đậu, lúa mì...), củ (khoai, sắn...), quả (<span class="hl-green">chuối xanh</span>...).
+                </li>
+                <li><strong>II. Cấu tạo phân tử:</strong> Gồm nhiều đơn vị <strong>&alpha;-glucose</strong> liên kết với nhau; là hỗn hợp của <strong>amylose</strong> và <strong>amylopectin</strong>:
+                  <div class="overflow-x-auto mt-1.5">
+                    <table class="w-full text-xs sm:text-sm border-collapse">
+                      <thead>
+                        <tr class="bg-slate-100 dark:bg-slate-800 text-left">
+                          <th class="p-2 border border-slate-200 dark:border-slate-700">Tiêu chí</th>
+                          <th class="p-2 border border-slate-200 dark:border-slate-700 text-blue-700 dark:text-blue-300">Amylose — (C<sub>6</sub>H<sub>10</sub>O<sub>5</sub>)<sub>n</sub></th>
+                          <th class="p-2 border border-slate-200 dark:border-slate-700 text-purple-700 dark:text-purple-300">Amylopectin — (C<sub>6</sub>H<sub>10</sub>O<sub>5</sub>)<sub>n</sub></th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr><td class="p-2 border border-slate-200 dark:border-slate-700 font-bold">Tỉ lệ trong tinh bột</td><td class="p-2 border border-slate-200 dark:border-slate-700">Ít hơn (<span class="hl-blue">20–30%</span> khối lượng)</td><td class="p-2 border border-slate-200 dark:border-slate-700">Nhiều hơn (<span class="hl-purple">70–80%</span> khối lượng)</td></tr>
+                        <tr><td class="p-2 border border-slate-200 dark:border-slate-700 font-bold">Dạng mạch</td><td class="p-2 border border-slate-200 dark:border-slate-700">Dài, <strong>không phân nhánh</strong>, xoắn lại hình lò xo</td><td class="p-2 border border-slate-200 dark:border-slate-700"><strong>Phân nhánh</strong> (làm cơm nếp dẻo dính!)</td></tr>
+                        <tr><td class="p-2 border border-slate-200 dark:border-slate-700 font-bold">Liên kết glycoside</td><td class="p-2 border border-slate-200 dark:border-slate-700">Chỉ có <span class="hl-blue">&alpha;-1,4-glycoside</span></td><td class="p-2 border border-slate-200 dark:border-slate-700">Trong nhánh: <span class="hl-blue">&alpha;-1,4</span> &bull; Nối nhánh vào mạch chính: <span class="hl-purple">&alpha;-1,6-glycoside</span></td></tr>
+                        <tr><td class="p-2 border border-slate-200 dark:border-slate-700 font-bold">Có nhiều hơn trong</td><td class="p-2 border border-slate-200 dark:border-slate-700"><strong>Gạo tẻ</strong></td><td class="p-2 border border-slate-200 dark:border-slate-700"><strong>Gạo nếp</strong> (gần như 100% amylopectin!)</td></tr>
+                        <tr><td class="p-2 border border-slate-200 dark:border-slate-700 font-bold">Tính tan</td><td class="p-2 border border-slate-200 dark:border-slate-700">Tan một phần trong nước nóng</td><td class="p-2 border border-slate-200 dark:border-slate-700">Không tan nước lạnh; trong nước nóng trương phồng tạo hồ tinh bột</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </li>
+              </ul>
+
+              <!-- SVG 2.6: Amylopectin (α-1,4 & α-1,6-glycoside) chuẩn PDF -->
+              <div class="svg-card">
+                <div class="text-xs font-bold text-slate-600 dark:text-slate-300 mb-2 text-center">Hình 2.6: Cấu trúc mạch phân nhánh của Amylopectin — Nhìn rõ nhánh &alpha;-1,6-glycoside gắn vào mạch chính &alpha;-1,4-glycoside</div>
+                <svg viewBox="0 0 680 215" class="w-full max-w-2xl" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="6" y="6" width="668" height="203" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+
+                  <!-- Upper Branch (2 alpha-glucose rings) -->
+                  <polygon points="88,52 106,30 156,30 174,52 156,74 106,74" fill="#f3e8ff" stroke="#7c3aed" stroke-width="1.8"/>
+                  <circle cx="156" cy="30" r="8" fill="#fff"/><text x="156" y="34" text-anchor="middle" font-size="9.5" font-weight="900">O</text>
+                  <text x="131" y="56" text-anchor="middle" font-size="9" font-weight="800" fill="#6b21a8">&alpha;-Glu</text>
+                  <polyline points="174,52 198,66 222,52" fill="none" stroke="#2563eb" stroke-width="2"/>
+                  <circle cx="198" cy="66" r="8" fill="#dbeafe" stroke="#2563eb"/><text x="198" y="69" text-anchor="middle" font-size="9" font-weight="900" fill="#1d4ed8">O</text>
+
+                  <polygon points="222,52 240,30 290,30 308,52 290,74 240,74" fill="#f3e8ff" stroke="#7c3aed" stroke-width="1.8"/>
+                  <circle cx="290" cy="30" r="8" fill="#fff"/><text x="290" y="34" text-anchor="middle" font-size="9.5" font-weight="900">O</text>
+                  <text x="265" y="56" text-anchor="middle" font-size="9" font-weight="800" fill="#6b21a8">&alpha;-Glu (C1)</text>
+                  <text x="313" y="48" font-size="8.5" font-weight="900" fill="#dc2626">1</text>
+
+                  <!-- α-1,6-glycoside vertical branch link -->
+                  <polyline points="308,52 308,88 342,108 342,130" fill="none" stroke="#dc2626" stroke-width="2.6"/>
+                  <circle cx="308" cy="88" r="10" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6"/>
+                  <text x="308" y="92" text-anchor="middle" font-size="10.5" font-weight="900" fill="#991b1b">O</text>
+                  <rect x="330" y="99" width="26" height="16" rx="4" fill="#ffffff"/>
+                  <text x="342" y="111" text-anchor="middle" font-size="9.5" font-weight="900" fill="#dc2626">CH₂</text>
+                  <text x="360" y="106" font-size="8.5" font-weight="900" fill="#dc2626">6</text>
+                  <!-- Callout α-1,6 -->
+                  <rect x="378" y="48" width="144" height="24" rx="6" fill="#fee2e2" stroke="#ef4444"/>
+                  <text x="450" y="64" text-anchor="middle" font-size="10" font-weight="900" fill="#991b1b">Liên kết &alpha;-1,6-glycoside</text>
+                  <line x1="378" y1="60" x2="318" y2="82" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="3,2"/>
+
+                  <!-- Lower Main Chain (3 alpha-glucose rings linked by α-1,4) -->
+                  <text x="58" y="158" font-size="11" font-weight="900" fill="#475569">···O</text>
+                  <!-- Ring M1 -->
+                  <polygon points="88,152 106,130 156,130 174,152 156,174 106,174" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+                  <circle cx="156" cy="130" r="8" fill="#fff"/><text x="156" y="134" text-anchor="middle" font-size="9.5" font-weight="900">O</text>
+                  <text x="131" y="156" text-anchor="middle" font-size="9" font-weight="800" fill="#1d4ed8">&alpha;-Glu</text>
+                  <!-- Link α-1,4 -->
+                  <polyline points="174,152 248,168 322,152" fill="none" stroke="#2563eb" stroke-width="2.2"/>
+                  <circle cx="248" cy="168" r="9" fill="#dbeafe" stroke="#2563eb"/><text x="248" y="172" text-anchor="middle" font-size="9.5" font-weight="900" fill="#1d4ed8">O</text>
+                  <!-- Ring M2 (Branch point at C6) -->
+                  <polygon points="322,152 340,130 390,130 408,152 390,174 340,174" fill="#eff6ff" stroke="#2563eb" stroke-width="2.2"/>
+                  <circle cx="390" cy="130" r="8" fill="#fff"/><text x="390" y="134" text-anchor="middle" font-size="9.5" font-weight="900">O</text>
+                  <text x="365" y="156" text-anchor="middle" font-size="9" font-weight="800" fill="#1d4ed8">&alpha;-Glu (nhánh)</text>
+                  <!-- Link α-1,4 -->
+                  <polyline points="408,152 464,168 520,152" fill="none" stroke="#2563eb" stroke-width="2.2"/>
+                  <circle cx="464" cy="168" r="9" fill="#dbeafe" stroke="#2563eb"/><text x="464" y="172" text-anchor="middle" font-size="9.5" font-weight="900" fill="#1d4ed8">O</text>
+                  <!-- Ring M3 -->
+                  <polygon points="520,152 538,130 588,130 606,152 588,174 538,174" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+                  <circle cx="588" cy="130" r="8" fill="#fff"/><text x="588" y="134" text-anchor="middle" font-size="9.5" font-weight="900">O</text>
+                  <text x="563" y="156" text-anchor="middle" font-size="9" font-weight="800" fill="#1d4ed8">&alpha;-Glu</text>
+                  <text x="614" y="158" font-size="11" font-weight="900" fill="#475569">&minus;O···</text>
+                  <!-- Callout α-1,4 -->
+                  <rect x="390" y="182" width="150" height="20" rx="5" fill="#dbeafe" stroke="#3b82f6"/>
+                  <text x="465" y="196" text-anchor="middle" font-size="9.5" font-weight="900" fill="#1e40af">Liên kết &alpha;-1,4-glycoside</text>
+                </svg>
+                <div class="svg-hotspot-bar">
+                  <button type="button" class="svg-hotspot-btn" onclick="showSvgTip('tip-amp', 'Phân biệt nhanh Amylose vs Amylopectin', 'Amylose chỉ có α-1,4-glycoside nên mạch thẳng xoắn lò xo (hấp phụ I₂ tạo màu xanh tím). Amylopectin có thêm điểm rẽ nhánh α-1,6-glycoside chiếm 70–80% tinh bột, có cực nhiều trong gạo nếp tạo độ dẻo!')">🌿 Amylose vs Amylopectin</button>
+                </div>
+                <div id="tip-amp" class="svg-tip-box hidden"></div>
+              </div>
+
+              <ul class="list-disc pl-5 space-y-1.5 mt-2">
+                <li><strong>III. Tính chất hóa học của Tinh bột:</strong>
+                  <ol class="list-decimal pl-5 mt-1 space-y-1.5">
+                    <li><strong>Phản ứng thủy phân (nhiều giai đoạn):</strong> Tinh bột &rarr; <span class="hl-blue">dextrin (C<sub>6</sub>H<sub>10</sub>O<sub>5</sub>)<sub>x</sub></span> (x &lt; n) &rarr; <strong>maltose</strong> &rarr; sản phẩm cuối cùng là <strong>&alpha;-glucose</strong>:
+                      <div class="eq-box">(C<sub>6</sub>H<sub>10</sub>O<sub>5</sub>)<sub>n</sub> + nH<sub>2</sub>O &rarr;(H<sup>+</sup>, t&deg; hoặc enzyme) nC<sub>6</sub>H<sub>12</sub>O<sub>6</sub> (&alpha;-glucose)</div>
+                    </li>
+                    <li><strong>Thí nghiệm hồ tinh bột với Iodine (I<sub>2</sub>) — 3 bước &amp; Bẫy chuối xanh/chuối chín:</strong>
+                      <br>&ndash; <em>Bước 1 (Nhỏ dd I<sub>2</sub> vào hồ tinh bột):</em> <span class="hl-green">Hóa màu xanh tím</span> do cấu trúc xoắn có lỗ rỗng của tinh bột hấp phụ phân tử I<sub>2</sub>.
+                      <br>&ndash; <em>Bước 2 (Đun nóng):</em> <span class="hl-yellow">Màu xanh tím biến mất</span> vì cấu trúc xoắn bị duỗi ra không giữ được I<sub>2</sub>.
+                      <br>&ndash; <em>Bước 3 (Để nguội):</em> <span class="hl-green">Màu xanh tím xuất hiện trở lại</span> do mạch xoắn lại như ban đầu.
+                      <br>&ndash; <span class="hl-red">⚠️ Bẫy thực tiễn (Chuối chín vs Chuối xanh / Khoai lang):</span> Nhỏ I<sub>2</sub> lên mặt cắt <strong>chuối xanh hoặc khoai lang</strong> &rarr; <strong>hóa xanh tím</strong> (chứa nhiều tinh bột); còn lên mặt cắt <strong>chuối chín</strong> &rarr; <span class="hl-red">KHÔNG có hiện tượng</span> vì khi chín, tinh bột đã chuyển hóa thành glucose!
+                    </li>
+                  </ol>
+                </li>
+                <li><strong>IV. Sự chuyển hóa Tinh bột trong cây cối (Quang hợp — 2 giai đoạn):</strong>
+                  <div class="eq-box">
+                    &bull; Giai đoạn 1 (Tổng hợp glucose): 6CO<sub>2</sub> + 6H<sub>2</sub>O &rarr;(ánh sáng mặt trời, chlorophyll) C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> + 6O<sub>2</sub><br>
+                    &bull; Giai đoạn 2 (Trùng ngưng thành tinh bột): nC<sub>6</sub>H<sub>12</sub>O<sub>6</sub> &rarr; (C<sub>6</sub>H<sub>10</sub>O<sub>5</sub>)<sub>n</sub> + nH<sub>2</sub>O<br>
+                    &rArr; <strong>Phương trình tổng hợp:</strong> 6nCO<sub>2</sub> + 5nH<sub>2</sub>O &rarr;(ánh sáng mặt trời, chlorophyll) <strong>(C<sub>6</sub>H<sub>10</sub>O<sub>5</sub>)<sub>n</sub> + 6nO<sub>2</sub>&uarr;</strong>
+                  </div>
+                </li>
+                <li><span class="hl-purple">V. Sự chuyển hóa Tinh bột trong cơ thể người (Đọc kỹ chống bẫy Đúng/Sai sinh&ndash;hóa!):</span>
+                  <div class="why-box text-xs sm:text-sm">
+                    1. <strong>Ở miệng:</strong> Khi nhai thức ăn chứa tinh bột, <span class="hl-blue">enzyme &alpha;-amylase</span> trong nước bọt thủy phân một phần tinh bột &rarr; <strong>dextrin</strong> &rarr; <strong>maltose</strong> (nên nhai cơm lâu thấy vị ngọt!).<br>
+                    2. <strong>Ở ruột non:</strong> Tiếp tục thủy phân hoàn toàn nhờ enzyme thành <strong>glucose</strong>.<br>
+                    3. <strong>Vận chuyển &amp; Tế bào:</strong> Glucose hấp thụ vào máu đi tới tế bào &rarr; bị oxi hóa bởi enzyme thành <code>CO<sub>2</sub> + H<sub>2</sub>O</code> và giải phóng năng lượng.<br>
+                    4. <strong>Dự trữ &amp; Điều hòa:</strong> Glucose dư chuyển hóa thành <span class="hl-yellow">glycogen (tinh bột động vật)</span> dự trữ ở <strong>gan và cơ</strong>; khi cơ thể thiếu hụt dinh dưỡng, glycogen bị thủy phân ngược lại cung cấp glucose!
+                  </div>
+                </li>
+              </ul>
+
+              <!-- PHẦN B: CELLULOSE -->
+              <h4 class="font-black text-base text-emerald-700 dark:text-emerald-300 mt-5 mb-2">B. CELLULOSE [(C<sub>6</sub>H<sub>10</sub>O<sub>5</sub>)<sub>n</sub> hay [C<sub>6</sub>H<sub>7</sub>O<sub>2</sub>(OH)<sub>3</sub>]<sub>n</sub> — M = 162n]</h4>
+              <ul class="list-disc pl-5 space-y-1.5">
+                <li><strong>I. Tính chất vật lý &amp; Trạng thái tự nhiên:</strong> Chất rắn, dạng sợi, màu trắng, không mùi, không vị. <strong>Không tan trong nước ngay cả khi đun nóng</strong> và không tan trong dung môi hữu cơ thông thường (ether, benzene...). <span class="hl-blue">Tan được trong nước Schweizer</span> — dung dịch phức đồng(II) với ammonia <code>[Cu(NH<sub>3</sub>)<sub>4</sub>](OH)<sub>2</sub></code>. Chiếm khoảng <span class="hl-green">50% khối lượng gỗ khô</span> và <span class="hl-green">90% khối lượng sợi bông</span>, tạo bộ khung vững chắc cho màng tế bào thực vật.</li>
+                <li><strong>II. Cấu tạo phân tử:</strong> Gồm nhiều đơn vị <strong>&beta;-glucose</strong> nối bằng <span class="hl-green">liên kết &beta;-1,4-glycoside</span> tạo <strong>mạch kéo dài (không phân nhánh, không xoắn)</strong>; nhiều mạch ghép song song nhờ liên kết hydrogen tạo sợi cellulose bền dai.</li>
+              </ul>
+
+              <!-- SVG 2.7: Cellulose 4 vòng β-glucose liên kết β-1,4-glycoside chuẩn PDF -->
+              <div class="svg-card">
+                <div class="text-xs font-bold text-slate-600 dark:text-slate-300 mb-2 text-center">Hình 2.7: Đoạn mạch kéo dài Cellulose gồm các đơn vị &beta;-Glucose nối bằng liên kết &beta;-1,4-glycoside (Không nhánh, không xoắn!)</div>
+                <svg viewBox="0 0 680 155" class="w-full max-w-2xl" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="6" y="6" width="668" height="143" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+                  <text x="24" y="88" font-size="11" font-weight="900" fill="#475569">···O</text>
+                  <!-- Ring 1 (lower) -->
+                  <polygon points="56,88 76,62 128,62 148,88 128,114 76,114" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.9"/>
+                  <polyline points="56,88 76,114 128,114 148,88" fill="none" stroke="#14532d" stroke-width="2.8"/>
+                  <circle cx="128" cy="62" r="8" fill="#fff"/><text x="128" y="66" text-anchor="middle" font-size="9.5" font-weight="900">O</text>
+                  <text x="76" y="53" text-anchor="middle" font-size="8.5" font-weight="800">CH₂OH</text>
+                  <text x="102" y="92" text-anchor="middle" font-size="9" font-weight="800" fill="#166534">&beta;-Glu</text>
+                  <!-- Link 1 -->
+                  <line x1="148" y1="88" x2="196" y2="76" stroke="#16a34a" stroke-width="2.2"/>
+                  <circle cx="172" cy="82" r="9" fill="#dcfce7" stroke="#16a34a"/><text x="172" y="86" text-anchor="middle" font-size="9.5" font-weight="900" fill="#166534">O</text>
+
+                  <!-- Ring 2 (stepped up) -->
+                  <polygon points="196,76 216,50 268,50 288,76 268,102 216,102" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.9"/>
+                  <polyline points="196,76 216,102 268,102 288,76" fill="none" stroke="#14532d" stroke-width="2.8"/>
+                  <circle cx="268" cy="50" r="8" fill="#fff"/><text x="268" y="54" text-anchor="middle" font-size="9.5" font-weight="900">O</text>
+                  <text x="216" y="41" text-anchor="middle" font-size="8.5" font-weight="800">CH₂OH</text>
+                  <text x="242" y="80" text-anchor="middle" font-size="9" font-weight="800" fill="#166534">&beta;-Glu</text>
+                  <text x="292" y="72" font-size="8.5" font-weight="900" fill="#dc2626">1</text>
+
+                  <!-- Highlighted β-1,4-glycoside link -->
+                  <line x1="288" y1="76" x2="364" y2="62" stroke="#dc2626" stroke-width="2.6"/>
+                  <circle cx="326" cy="69" r="10.5" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+                  <text x="326" y="73" text-anchor="middle" font-size="11" font-weight="900" fill="#991b1b">O</text>
+                  <rect x="258" y="114" width="142" height="22" rx="6" fill="#fee2e2" stroke="#ef4444"/>
+                  <text x="329" y="129" text-anchor="middle" font-size="10" font-weight="900" fill="#991b1b">&beta;-1,4-glycoside</text>
+                  <line x1="329" y1="114" x2="326" y2="80" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="3,2"/>
+
+                  <!-- Ring 3 -->
+                  <polygon points="364,62 384,36 436,36 456,62 436,88 384,88" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.9"/>
+                  <polyline points="364,62 384,88 436,88 456,62" fill="none" stroke="#14532d" stroke-width="2.8"/>
+                  <circle cx="436" cy="36" r="8" fill="#fff"/><text x="436" y="40" text-anchor="middle" font-size="9.5" font-weight="900">O</text>
+                  <text x="384" y="27" text-anchor="middle" font-size="8.5" font-weight="800">CH₂OH</text>
+                  <text x="357" y="58" font-size="8.5" font-weight="900" fill="#dc2626">4</text>
+                  <text x="410" y="66" text-anchor="middle" font-size="9" font-weight="800" fill="#166534">&beta;-Glu</text>
+
+                  <!-- Link 3 -->
+                  <line x1="456" y1="62" x2="504" y2="50" stroke="#16a34a" stroke-width="2.2"/>
+                  <circle cx="480" cy="56" r="9" fill="#dcfce7" stroke="#16a34a"/><text x="480" y="60" text-anchor="middle" font-size="9.5" font-weight="900" fill="#166534">O</text>
+
+                  <!-- Ring 4 -->
+                  <polygon points="504,50 524,24 576,24 596,50 576,76 524,76" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.9"/>
+                  <polyline points="504,50 524,76 576,76 596,50" fill="none" stroke="#14532d" stroke-width="2.8"/>
+                  <circle cx="576" cy="24" r="8" fill="#fff"/><text x="576" y="28" text-anchor="middle" font-size="9.5" font-weight="900">O</text>
+                  <text x="524" y="16" text-anchor="middle" font-size="8.5" font-weight="800">CH₂OH</text>
+                  <text x="550" y="54" text-anchor="middle" font-size="9" font-weight="800" fill="#166534">&beta;-Glu</text>
+                  <text x="604" y="54" font-size="11" font-weight="900" fill="#475569">&minus;O···</text>
+                  <text x="546" y="128" text-anchor="middle" font-size="9.5" font-weight="800" fill="#166534">3 nhóm -OH tự do / mỗi mắt xích → [C₆H₇O₂(OH)₃]ₙ</text>
+                </svg>
+                <div class="svg-hotspot-bar">
+                  <button type="button" class="svg-hotspot-btn" onclick="showSvgTip('tip-cel', 'Tại sao con người không tiêu hóa được Cellulose còn trâu bò thì được?', 'Vì dạ dày động vật ăn cỏ (trâu, bò, dê...) có vi sinh vật tiết ra enzyme CELLULASE cắt được liên kết β-1,4-glycoside thành β-glucose, còn cơ thể người không có enzyme này (chất xơ chỉ hỗ trợ tiêu hóa)!')">🐄 Enzyme Cellulase</button>
+                  <button type="button" class="svg-hotspot-btn" onclick="showSvgTip('tip-cel', 'Phân biệt Cu(OH)₂ thường vs Nước Schweizer', 'Cellulose KHÔNG tác dụng với Cu(OH)₂ ở nhiệt độ thường hay đun nóng, NHƯNG tan hoàn toàn trong nước Schweizer [Cu(NH₃)₄](OH)₂!')">💧 Bẫy Nước Schweizer</button>
+                </div>
+                <div id="tip-cel" class="svg-tip-box hidden"></div>
+              </div>
+
+              <ul class="list-disc pl-5 space-y-1.5 mt-2">
+                <li><strong>III. Tính chất hóa học của Cellulose (3 phản ứng trọng tâm):</strong>
+                  <div class="eq-box">
+                    1. <strong>Thủy phân (acid vô cơ t&deg; hoặc enzyme <em>cellulase</em> trong dạ dày động vật ăn cỏ):</strong><br>
+                    &nbsp;&nbsp;&nbsp;(C<sub>6</sub>H<sub>10</sub>O<sub>5</sub>)<sub>n</sub> + nH<sub>2</sub>O &rarr;(H<sup>+</sup>, t&deg; hoặc enzyme) <strong>nC<sub>6</sub>H<sub>12</sub>O<sub>6</sub> (&beta;-glucose)</strong><br><br>
+                    2. <strong>Phản ứng với HNO<sub>3</sub> đặc (H<sub>2</sub>SO<sub>4</sub> đặc, t&deg; — Phản ứng tạo ester ở 1, 2 hoặc cả 3 nhóm -OH):</strong><br>
+                    &nbsp;&nbsp;&nbsp;&bull; [C<sub>6</sub>H<sub>7</sub>O<sub>2</sub>(OH)<sub>3</sub>]<sub>n</sub> + 2nHNO<sub>3</sub> &rarr; <strong>[C<sub>6</sub>H<sub>7</sub>O<sub>2</sub>(OH)(ONO<sub>2</sub>)<sub>2</sub>]<sub>n</sub></strong> (<em>cellulose dinitrate</em>) + 2nH<sub>2</sub>O<br>
+                    &nbsp;&nbsp;&nbsp;&bull; [C<sub>6</sub>H<sub>7</sub>O<sub>2</sub>(OH)<sub>3</sub>]<sub>n</sub> + 3nHNO<sub>3</sub> &rarr; <strong>[C<sub>6</sub>H<sub>7</sub>O<sub>2</sub>(ONO<sub>2</sub>)<sub>3</sub>]<sub>n</sub></strong> (<em>cellulose trinitrate, M = 297</em>) + 3nH<sub>2</sub>O<br>
+                    &nbsp;&nbsp;&nbsp;<span class="hl-green">Cellulose trinitrate cháy nhanh, không tàn, không khói &rarr; làm thuốc súng không khói!</span><br><br>
+                    3. <strong>Tan trong nước Schweizer:</strong> Cellulose KHÔNG phản ứng với Cu(OH)<sub>2</sub> nhưng tan trong dung dịch phức <strong>[Cu(NH<sub>3</sub>)<sub>4</sub>](OH)<sub>2</sub></strong>!
+                  </div>
+                </li>
+              </ul>
+
+              <div class="realworld-box text-xs sm:text-sm verbose-block">
+                <strong>🏭 C. Ứng dụng của Tinh bột &amp; Cellulose (Đầy đủ 100% theo tài liệu):</strong><br>
+                &bull; <strong>Tinh bột:</strong> Lương thực chính của con người &amp; động vật; sản xuất bánh, mì sợi, bia, rượu, mạch nha, glucose, ethanol, chất làm đặc, chất kết dính, hồ vải, công nghiệp giấy và dệt may.<br>
+                &bull; <strong>Cellulose:</strong> Vật liệu xây dựng, đồ gia dụng; kéo sợi/dệt vải, giấy viết, giấy bao bì, màng mỏng; sản xuất tơ bán tổng hợp (<strong>tơ viscose</strong> <em>(tơ visco)</em>, <strong>tơ cellulose acetate</strong>); thuốc nổ/thuốc súng không khói, sản xuất <strong>sơn mài, giấy bóng kính, chế tạo phim ảnh</strong>.
+              </div>
+            `
+          },
+
+          /* === MỤC 4: TỔNG ÔN 9.0+ (MA TRẬN SO SÁNH + THÍ NGHIỆM 4 BƯỚC + TOÁN FLEXIO 799) === */
+          {
+            id: 'c2_s4',
+            title: '4. Tổng ôn 9.0+: Ma trận So sánh 6 Carbohydrate, Thí nghiệm Thủy phân 4 Bước & Toán Thực chiến Flexio 799',
+            html: `
+              <div class="overflow-x-auto mb-3">
                 <table class="w-full text-xs sm:text-sm border-collapse">
                   <thead>
                     <tr class="bg-slate-100 dark:bg-slate-800 text-left">
@@ -1073,169 +1725,71 @@
                       <td class="p-2 border border-slate-200 dark:border-slate-700 text-left font-bold">Thủy phân (H<sup>+</sup>, t&deg;)</td>
                       <td class="p-2 border border-slate-200 dark:border-slate-700 text-rose-500">✕</td>
                       <td class="p-2 border border-slate-200 dark:border-slate-700 text-rose-500">✕</td>
-                      <td class="p-2 border border-slate-200 dark:border-slate-700">1 Glu + 1 Fru</td>
-                      <td class="p-2 border border-slate-200 dark:border-slate-700">2 Glu</td>
-                      <td class="p-2 border border-slate-200 dark:border-slate-700">n Glu</td>
-                      <td class="p-2 border border-slate-200 dark:border-slate-700">n Glu</td>
+                      <td class="p-2 border border-slate-200 dark:border-slate-700">1 &alpha;-Glu + 1 &beta;-Fru</td>
+                      <td class="p-2 border border-slate-200 dark:border-slate-700">2 &alpha;-Glu</td>
+                      <td class="p-2 border border-slate-200 dark:border-slate-700">n &alpha;-Glu</td>
+                      <td class="p-2 border border-slate-200 dark:border-slate-700">n &beta;-Glu</td>
                     </tr>
                     <tr>
-                      <td class="p-2 border border-slate-200 dark:border-slate-700 text-left font-bold">Thuốc thử đặc trưng</td>
+                      <td class="p-2 border border-slate-200 dark:border-slate-700 text-left font-bold">Đặc điểm nhận diện</td>
                       <td class="p-2 border border-slate-200 dark:border-slate-700">CH<sub>3</sub>OH/HCl</td>
-                      <td class="p-2 border border-slate-200 dark:border-slate-700">Ngọt nhất mật ong</td>
-                      <td class="p-2 border border-slate-200 dark:border-slate-700">Đường mía</td>
-                      <td class="p-2 border border-slate-200 dark:border-slate-700">Mạch nha</td>
+                      <td class="p-2 border border-slate-200 dark:border-slate-700">40% mật ong</td>
+                      <td class="p-2 border border-slate-200 dark:border-slate-700">&alpha;-1,2 khóa vòng</td>
+                      <td class="p-2 border border-slate-200 dark:border-slate-700">&alpha;-1,4 mở vòng</td>
                       <td class="p-2 border border-slate-200 dark:border-slate-700 text-blue-600 font-bold">I<sub>2</sub> &rarr; xanh tím</td>
-                      <td class="p-2 border border-slate-200 dark:border-slate-700 text-purple-600 font-bold">Nước Schweizer &amp; HNO<sub>3</sub> đặc</td>
+                      <td class="p-2 border border-slate-200 dark:border-slate-700 text-purple-600 font-bold">Schweizer &amp; HNO<sub>3</sub>đ</td>
                     </tr>
                   </tbody>
                 </table>
               </div>
-              <div class="trap-box text-xs sm:text-sm">
-                <strong>⚠️ 3 Bẫy Kinh điển về Carbohydrate:</strong>
-                <ul class="list-disc pl-5 mt-1 space-y-1">
-                  <li><strong>Fructose tráng bạc được NHƯNG KHÔNG mất màu nước Br<sub>2</sub>!</strong> Vì trong môi trường kiềm (OH<sup>&minus;</sup> của thuốc thử Tollens), fructose đồng phân hóa thành glucose nên tráng bạc; còn nước Br<sub>2</sub> có môi trường acid nên fructose không chuyển hóa! &rArr; <span class="hl-green">Dùng nước Br<sub>2</sub> để phân biệt Glucose và Fructose!</span></li>
-                  <li><strong>Thủy phân Saccharose rồi tráng bạc:</strong> <code>1 mol Saccharose &rarr; 1 Glu + 1 Fru &rarr; 4 mol Ag</code> (tạo ammonium gluconate)! Chú ý: trước khi cho AgNO<sub>3</sub>/NH<sub>3</sub> vào dung dịch sau thủy phân acid, <span class="hl-red">bắt buộc trung hòa acid dư bằng NaHCO<sub>3</sub> hoặc NaOH</span>!</li>
-                  <li><strong>Cellulose + HNO<sub>3</sub> đặc (H<sub>2</sub>SO<sub>4</sub> đặc):</strong> Mỗi mắt xích <code>[C<sub>6</sub>H<sub>7</sub>O<sub>2</sub>(OH)<sub>3</sub>]<sub>n</sub></code> (M = 162) phản ứng với 3 HNO<sub>3</sub> tạo <strong>cellulose trinitrate</strong> <code>[C<sub>6</sub>H<sub>7</sub>O<sub>2</sub>(ONO<sub>2</sub>)<sub>3</sub>]<sub>n</sub></code> (<strong>M = 297</strong>, thuốc súng không khói). Chú ý: Cellulose tan trong <span class="hl-blue">nước Schweizer [Cu(NH<sub>3</sub>)<sub>4</sub>](OH)<sub>2</sub></span> nhưng KHÔNG tan trong nước, ethanol hay benzene.</li>
-                </ul>
-              </div>
-            `
-          },
-          {
-            id: 'c2_s3',
-            title: '3. Chuyên sâu 9.0+: Toàn bộ Phản ứng Đặc trưng Glucose, Lên men & Toán Hiệu suất Đa giai đoạn',
-            html: `
-              <ul class="list-disc pl-5 space-y-2">
-                <li><strong>Hệ thống hóa toàn bộ Phản ứng chứng minh Cấu tạo của Glucose (Đề hay hỏi "Phản ứng nào chứng minh..."):</strong>
-                  <div class="overflow-x-auto mt-1.5">
-                    <table class="w-full text-xs sm:text-sm border-collapse">
-                      <thead>
-                        <tr class="bg-slate-100 dark:bg-slate-800 text-left">
-                          <th class="p-2 border border-slate-200 dark:border-slate-700">Đặc điểm cấu tạo cần chứng minh</th>
-                          <th class="p-2 border border-slate-200 dark:border-slate-700">Thuốc thử &amp; Sản phẩm chính (nhớ M!)</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        <tr><td class="p-2 border border-slate-200 dark:border-slate-700 font-bold">Có nhiều nhóm -OH liền kề</td><td class="p-2 border border-slate-200 dark:border-slate-700">+ <code>Cu(OH)<sub>2</sub>/OH<sup>&minus;</sup></code> ở t&deg; thường &rarr; dung dịch phức xanh lam <code>[Cu(C<sub>6</sub>H<sub>11</sub>O<sub>6</sub>)<sub>2</sub>]</code>.</td></tr>
-                        <tr><td class="p-2 border border-slate-200 dark:border-slate-700 font-bold">Có đúng 5 nhóm -OH</td><td class="p-2 border border-slate-200 dark:border-slate-700">Tạo ester 5 chức với acetic anhydride <code>(CH<sub>3</sub>CO)<sub>2</sub>O</code>.</td></tr>
-                        <tr><td class="p-2 border border-slate-200 dark:border-slate-700 font-bold text-blue-600">Có nhóm aldehyde -CHO</td><td class="p-2 border border-slate-200 dark:border-slate-700">&bull; + <code>AgNO<sub>3</sub>/NH<sub>3</sub></code> (Tollens) &rarr; <strong>ammonium gluconate</strong> (<code>M = 213</code>) + <strong>2Ag&darr;</strong>.<br>&bull; + <code>Br<sub>2</sub>/H<sub>2</sub>O</code> &rarr; <strong>gluconic acid</strong> (<code>C<sub>6</sub>H<sub>12</sub>O<sub>7</sub>, M = 196</code>) + 2HBr.<br>&bull; + <code>Cu(OH)<sub>2</sub>/OH<sup>&minus;</sup>, t&deg;</code> &rarr; sodium gluconate + <strong>Cu<sub>2</sub>O&darr; (đỏ gạch)</strong>.<br>&bull; + <code>H<sub>2</sub> (Ni, t&deg;)</code> &rarr; <strong>sorbitol</strong> (<code>C<sub>6</sub>H<sub>14</sub>O<sub>6</sub>, M = 182</code>, alcohol 6 chức, tạo ngọt cho người tiểu đường).</td></tr>
-                        <tr><td class="p-2 border border-slate-200 dark:border-slate-700 font-bold text-purple-600">Tồn tại dạng mạch vòng (-OH hemiacetal ở C1)</td><td class="p-2 border border-slate-200 dark:border-slate-700">+ <code>CH<sub>3</sub>OH / HCl khan</code> &rarr; chỉ thế đúng 1 nhóm -OH ở C1 tạo <strong>methyl &alpha;/&beta;-glucoside</strong> + H<sub>2</sub>O!</td></tr>
-                      </tbody>
-                    </table>
-                  </div>
-                </li>
-                <li><strong>2 Quá trình Lên men kinh điển của Glucose:</strong>
-                  <div class="eq-box">
-                    &bull; <strong>Lên men rượu (Alcoholic fermentation):</strong> C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> <span class="text-xs">(enzyme, 30–35&deg;C)</span> &rarr; <strong>2C<sub>2</sub>H<sub>5</sub>OH + 2CO<sub>2</sub>&uarr;</strong><br>
-                    &bull; <strong>Lên men lactic (Muối dưa, làm sữa chua):</strong> C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> <span class="text-xs">(vi khuẩn lactic)</span> &rarr; <strong>2CH<sub>3</sub>-CH(OH)-COOH</strong> (lactic acid)
-                  </div>
-                </li>
-                <li><span class="hl-purple">Bản chất Cấu trúc Fructose &amp; Cơ chế đồng phân hóa trong Kiềm:</span> Ở trạng thái rắn tinh thể, fructose chủ yếu tồn tại dạng <strong>vòng 5 cạnh (&beta;-fructose)</strong>; trong dung dịch nước tồn tại cân bằng giữa vòng 5 cạnh, vòng 6 cạnh và mạch hở. Trong môi trường kiềm (OH<sup>&minus;</sup>), fructose chuyển hóa thuận nghịch thành glucose qua trung gian <em>enediol</em> &rarr; giải thích vì sao <span class="hl-yellow">fructose tráng bạc và khử Cu(OH)<sub>2</sub> đun nóng ra Cu<sub>2</sub>O được</span>!</li>
-              </ul>
-              <div class="realworld-box text-xs sm:text-sm">
-                <strong>⛽ Hóa học Thực tiễn 9.0+: Sản xuất Xăng sinh học E5/E10 &amp; Bài toán Độ rượu</strong><br>
-                &bull; <strong>Xăng E5</strong> chứa <strong>5% thể tích ethanol khan</strong> và 95% xăng khoáng (tương tự E10 chứa 10% ethanol).<br>
-                &bull; <strong>Công thức Độ rượu (Đ):</strong> <code>V<sub>ethanol nguyên chất</sub> = V<sub>dd rượu</sub> &times; (Đ / 100)</code> &rArr; <code>m<sub>ethanol</sub> = V<sub>ethanol</sub> &times; D</code> (với <code>D<sub>ethanol</sub> = 0,8 g/mL</code>).<br>
-                &bull; <strong>Mẹo quy đổi Hiệu suất H% một dòng (không sai chiều nhân/chia):</strong> <span class="hl-green">"Phải NHÂN, Trái CHIA"</span> — tính chất bên <strong>phải</strong> mũi tên (sản phẩm) thì <strong>nhân H%</strong>; tính chất bên <strong>trái</strong> mũi tên (nguyên liệu đầu) thì <strong>chia H%</strong>!
-              </div>
-              <div class="flexio-box text-xs sm:text-sm">
-                <strong>🧮 Ví dụ thực chiến + Bấm 1 dòng Flexio 799:</strong> Từ <code>1 tấn</code> sắn khô chứa <code>81%</code> tinh bột, sản xuất được bao nhiêu lít ethanol 96&deg; (biết hiệu suất cả quá trình là 80%, D<sub>ethanol</sub> = 0,8 g/mL)?<br>
-                &rarr; Sơ đồ: <code>(C<sub>6</sub>H<sub>10</sub>O<sub>5</sub>)<sub>n</sub> (162) &rarr; 2C<sub>2</sub>H<sub>5</sub>OH (2 &times; 46 = 92)</code>.<br>
-                &rarr; Bấm 1 dòng trên Flexio: <code>(1000 &times; 0.81 &divide; 162) &times; 92 &times; 0.8 &divide; 0.8 &divide; 0.96</code> <span class="fkey">=</span> <strong>479,17 lít</strong>! (Đơn vị kg &harr; lít đồng bộ nên không cần đổi sang gam!)
-              </div>
-            `
-          },
-          {
-            id: 'c2_s4',
-            title: '4. Siêu sâu Hữu cơ 12 (NV 2/3): Trực quan hóa Liên kết Glycoside (SVG), Thí nghiệm Thủy phân 4 Bước & Quang hợp',
-            html: `
-              <div class="svg-card">
-                <div class="text-xs font-bold text-slate-600 dark:text-slate-300 mb-2 text-center">Hình 2.2: Bản chất Liên kết Glycoside — Tại sao Saccharose KHÔNG tráng bạc, Maltose CÓ, Tinh bột xoắn bắt I₂ &amp; Cellulose bền sợi?</div>
-                <svg viewBox="0 0 680 215" class="w-full max-w-2xl" xmlns="http://www.w3.org/2000/svg">
-                  <rect x="6" y="6" width="668" height="203" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
-                  <!-- Top Left: Saccharose -->
-                  <rect x="18" y="18" width="312" height="84" rx="8" fill="#fef2f2" stroke="#fca5a5"/>
-                  <text x="174" y="34" text-anchor="middle" font-size="10.5" font-weight="800" fill="#991b1b">1. SACCHAROSE (α-1,2-glycoside — Khóa 2 đầu khử!)</text>
-                  <polygon points="48,66 64,48 108,48 124,66 108,84 64,84" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
-                  <text x="86" y="70" text-anchor="middle" font-size="9" font-weight="800" fill="#1e40af">α-Glu (C1)</text>
-                  <line x1="124" y1="66" x2="152" y2="66" stroke="#dc2626" stroke-width="2.5"/>
-                  <circle cx="164" cy="66" r="10" fill="#dc2626"/>
-                  <text x="164" y="70" text-anchor="middle" font-size="9.5" font-weight="900" fill="#fff">O</text>
-                  <line x1="174" y1="66" x2="202" y2="66" stroke="#dc2626" stroke-width="2.5"/>
-                  <polygon points="202,66 226,48 266,48 286,66 256,84 220,84" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
-                  <text x="244" y="70" text-anchor="middle" font-size="9" font-weight="800" fill="#92400e">(C2) β-Fru</text>
-                  <text x="174" y="96" text-anchor="middle" font-size="8.8" font-weight="800" fill="#dc2626">Mất hết -OH hemiacetal → KHÔNG mở vòng → KHÔNG tráng bạc!</text>
-
-                  <!-- Top Right: Maltose -->
-                  <rect x="348" y="18" width="314" height="84" rx="8" fill="#f0fdf4" stroke="#86efac"/>
-                  <text x="505" y="34" text-anchor="middle" font-size="10.5" font-weight="800" fill="#166534">2. MALTOSE (α-1,4-glycoside — Còn 1 đầu tự do!)</text>
-                  <polygon points="376,66 392,48 436,48 452,66 436,84 392,84" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
-                  <text x="414" y="70" text-anchor="middle" font-size="9" font-weight="800" fill="#1e40af">α-Glu (C1)</text>
-                  <line x1="452" y1="66" x2="498" y2="66" stroke="#16a34a" stroke-width="2.5"/>
-                  <circle cx="475" cy="66" r="9" fill="#16a34a"/>
-                  <text x="475" y="70" text-anchor="middle" font-size="9" font-weight="900" fill="#fff">O</text>
-                  <polygon points="498,66 514,48 558,48 574,66 558,84 514,84" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
-                  <text x="536" y="70" text-anchor="middle" font-size="9" font-weight="800" fill="#166534">(C4) Glu (C1)</text>
-                  <rect x="580" y="54" width="66" height="22" rx="5" fill="#16a34a"/>
-                  <text x="613" y="68" text-anchor="middle" font-size="8.5" font-weight="800" fill="#fff">-OH tự do!</text>
-                  <text x="505" y="96" text-anchor="middle" font-size="8.8" font-weight="800" fill="#15803d">C1 thứ 2 mở vòng được → CÓ tráng bạc (2Ag) &amp; mất màu Br₂!</text>
-
-                  <!-- Bottom Left: Amylose spiral + I2 -->
-                  <rect x="18" y="114" width="312" height="84" rx="8" fill="#eff6ff" stroke="#93c5fd"/>
-                  <text x="174" y="130" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1d4ed8">3. AMYLOSE (α-1,4 xoắn lò xo ôm phân tử I₂)</text>
-                  <path d="M 42 162 C 58 136, 86 136, 102 162 C 118 188, 146 188, 162 162 C 178 136, 206 136, 222 162 C 238 188, 266 188, 286 162" fill="none" stroke="#2563eb" stroke-width="3.2"/>
-                  <circle cx="90" cy="162" r="7" fill="#4f46e5"/><circle cx="132" cy="162" r="7" fill="#4f46e5"/>
-                  <circle cx="192" cy="162" r="7" fill="#4f46e5"/><circle cx="242" cy="162" r="7" fill="#4f46e5"/>
-                  <text x="166" y="166" text-anchor="middle" font-size="9.5" font-weight="900" fill="#fde047">I₂</text>
-                  <text x="174" y="191" text-anchor="middle" font-size="8.8" font-weight="700" fill="#1e40af">Đun sôi: duỗi xoắn → mất màu; để nguội: xoắn lại → xanh tím!</text>
-
-                  <!-- Bottom Right: Cellulose straight chains + H-bonds -->
-                  <rect x="348" y="114" width="314" height="84" rx="8" fill="#faf5ff" stroke="#c4b5fd"/>
-                  <text x="505" y="130" text-anchor="middle" font-size="10.5" font-weight="800" fill="#6b21a8">4. CELLULOSE (β-1,4 mạch thẳng + nhiều liên kết H)</text>
-                  <line x1="378" y1="148" x2="632" y2="148" stroke="#7c3aed" stroke-width="4" stroke-linecap="round"/>
-                  <line x1="378" y1="172" x2="632" y2="172" stroke="#7c3aed" stroke-width="4" stroke-linecap="round"/>
-                  <line x1="412" y1="150" x2="412" y2="170" stroke="#ef4444" stroke-width="1.8" stroke-dasharray="3,2"/>
-                  <line x1="472" y1="150" x2="472" y2="170" stroke="#ef4444" stroke-width="1.8" stroke-dasharray="3,2"/>
-                  <line x1="532" y1="150" x2="532" y2="170" stroke="#ef4444" stroke-width="1.8" stroke-dasharray="3,2"/>
-                  <line x1="592" y1="150" x2="592" y2="170" stroke="#ef4444" stroke-width="1.8" stroke-dasharray="3,2"/>
-                  <text x="505" y="191" text-anchor="middle" font-size="8.8" font-weight="700" fill="#6b21a8">Liên kết H dày đặc giữa các mạch → sợi dai, không tan trong nước!</text>
-                </svg>
-              </div>
 
               <div class="trap-box text-xs sm:text-sm">
-                <strong>🧪 Thí nghiệm Thủy phân Saccharose / Tinh bột chuẩn SGK 2018 (4 bước &amp; 3 Bẫy Đúng/Sai kinh điển):</strong>
+                <strong>🧪 Thí nghiệm Thủy phân Saccharose / Tinh bột chuẩn SGK 2018 (4 bước &amp; Bẫy NaHCO<sub>3</sub>):</strong>
                 <ol class="list-decimal pl-5 mt-1.5 space-y-1">
-                  <li><strong>Bước 1:</strong> Cho dung dịch saccharose (hoặc hồ tinh bột) + vài giọt <strong>H<sub>2</sub>SO<sub>4</sub> loãng</strong> &rarr; đun nóng nhẹ 3–5 phút để thủy phân tạo glucose (và fructose).</li>
-                  <li><strong>Bước 2:</strong> Làm lạnh ống nghiệm, sau đó thêm từ từ <strong>NaHCO<sub>3</sub> rắn (hoặc NaOH) cho đến hết bọt khí CO<sub>2</sub></strong>.<br>
-                    <span class="hl-red">⚠️ Bẫy chết người:</span> Nếu quên bước trung hòa H<sub>2</sub>SO<sub>4</sub> dư, khi cho Cu(OH)<sub>2</sub> hoặc AgNO<sub>3</sub>/NH<sub>3</sub> vào thì acid sẽ hòa tan Cu(OH)<sub>2</sub> (hoặc phá hủy phức Tollens) &rArr; <strong>thí nghiệm THẤT BẠI (không ra kết tủa Cu<sub>2</sub>O đỏ gạch hay Ag)!</strong>
+                  <li><strong>Bước 1:</strong> Cho dung dịch saccharose (hoặc hồ tinh bột) + vài giọt <strong>H<sub>2</sub>SO<sub>4</sub> loãng</strong> &rarr; đun nóng nhẹ 3–5 phút để thủy phân.</li>
+                  <li><strong>Bước 2:</strong> Làm lạnh, thêm từ từ <strong>NaHCO<sub>3</sub> rắn (hoặc NaOH) cho đến hết bọt khí CO<sub>2</sub></strong>.<br>
+                    <span class="hl-red">⚠️ Bẫy chết người:</span> Quên trung hòa H<sub>2</sub>SO<sub>4</sub> dư sẽ hòa tan Cu(OH)<sub>2</sub> hoặc phá hủy phức Tollens &rArr; <strong>thí nghiệm THẤT BẠI!</strong>
                   </li>
-                  <li><strong>Bước 3:</strong> Nhỏ dung dịch sau bước 2 vào ống nghiệm chứa <strong>Cu(OH)<sub>2</sub> trong NaOH dư</strong> &rarr; lắc nhẹ thu dung dịch <strong>xanh lam thẫm</strong> &rarr; đun nóng xuất hiện <span class="hl-green">kết tủa đỏ gạch Cu<sub>2</sub>O</span>!</li>
-                  <li><strong>Lưu ý kiểm tra thủy phân tinh bột đã hoàn toàn chưa:</strong> Nhỏ 1 giọt dung dịch I<sub>2</sub> vào hỗn hợp sau thủy phân &rarr; nếu <strong>KHÔNG hóa xanh tím</strong> chứng tỏ tinh bột đã thủy phân hết 100%!</li>
+                  <li><strong>Bước 3:</strong> Cho dung dịch sau bước 2 vào <strong>Cu(OH)<sub>2</sub>/NaOH dư</strong> &rarr; lắc nhẹ thu dung dịch <strong>xanh lam thẫm</strong> &rarr; đun nóng xuất hiện <span class="hl-green">kết tủa đỏ gạch Cu<sub>2</sub>O</span>!</li>
+                  <li><strong>Bước 4 (Kiểm tra tinh bột thủy phân hết chưa):</strong> Nhỏ 1 giọt I<sub>2</sub> &rarr; nếu <strong>KHÔNG hóa xanh tím</strong> là thủy phân đã đạt 100%!</li>
                 </ol>
               </div>
 
               <div class="realworld-box text-xs sm:text-sm">
-                <strong>🌿 Phương trình Quang hợp &amp; Công thức Toán Cellulose trinitrate (Phần III Trả lời ngắn):</strong><br>
-                &bull; <strong>Quang hợp:</strong> <code>6nCO<sub>2</sub> + 5nH<sub>2</sub>O &rarr;(ánh sáng, diệp lục) (C<sub>6</sub>H<sub>10</sub>O<sub>5</sub>)<sub>n</sub> + 6nO<sub>2</sub>&uarr;</code> (tạo 162 g tinh bột hấp thụ 6 mol CO<sub>2</sub> và giải phóng 6 mol O<sub>2</sub>!).<br>
-                &bull; <strong>Thuốc súng không khói:</strong> <code>[C<sub>6</sub>H<sub>7</sub>O<sub>2</sub>(OH)<sub>3</sub>]<sub>n</sub> (162) + 3nHNO<sub>3</sub> (189) &rarr; [C<sub>6</sub>H<sub>7</sub>O<sub>2</sub>(ONO<sub>2</sub>)<sub>3</sub>]<sub>n</sub> (297) + 3nH<sub>2</sub>O</code>.<br>
-                &rarr; <em>Ví dụ nhanh:</em> Muốn sản xuất <code>59,4 kg</code> cellulose trinitrate với hiệu suất 80% cần bao nhiêu kg HNO<sub>3</sub> nguyên chất? &rArr; Bấm Flexio ("Trái CHIA"): <code>(59.4 &divide; 297) &times; 189 &divide; 0.8 = <strong>47,25 kg</strong></code>!
+                <strong>⛽ Xăng sinh học E5/E10, Độ rượu &amp; Quy tắc Hiệu suất "Phải NHÂN — Trái CHIA":</strong><br>
+                &bull; <strong>Xăng E5 / E10:</strong> Chứa 5% / 10% thể tích ethanol khan. <strong>Độ rượu (Đ):</strong> <code>V<sub>ethanol</sub> = V<sub>dd rượu</sub> &times; (Đ / 100)</code>; <code>m<sub>ethanol</sub> = V<sub>ethanol</sub> &times; 0,8</code>.<br>
+                &bull; <strong>Tính chất sản phẩm (bên PHẢI mũi tên) &rarr; NHÂN H%</strong>; <strong>Tính nguyên liệu (bên TRÁI mũi tên) &rarr; CHIA H%</strong>!
+              </div>
+
+              <div class="flexio-box text-xs sm:text-sm">
+                <strong>🧮 2 Ví dụ Thực chiến + Bấm 1 dòng trên Flexio Fx-799VN:</strong><br>
+                &bull; <strong>Bài 1 (Lên men sắn ra cồn 96&deg;):</strong> Từ <code>1 tấn</code> sắn khô chứa <code>81%</code> tinh bột (H = 80%, D<sub>ethanol</sub> = 0,8 g/mL) thu bao nhiêu lít ethanol 96&deg;?<br>
+                &nbsp;&nbsp;&rarr; Sơ đồ <code>162 &rarr; 2 &times; 46 = 92</code> &rArr; Bấm Flexio: <code>(1000 &times; 0.81 &divide; 162) &times; 92 &times; 0.8 &divide; 0.8 &divide; 0.96</code> <span class="fkey">=</span> <strong>479,17 lít</strong>!<br>
+                &bull; <strong>Bài 2 (Cellulose trinitrate):</strong> Muốn sản xuất <code>59,4 kg</code> cellulose trinitrate (M = 297, H = 80%) cần bao nhiêu kg HNO<sub>3</sub> nguyên chất?<br>
+                &nbsp;&nbsp;&rarr; Sơ đồ <code>3HNO<sub>3</sub> (189) &rarr; 297</code> ("Trái CHIA") &rArr; Bấm Flexio: <code>(59.4 &divide; 297) &times; 189 &divide; 0.8</code> <span class="fkey">=</span> <strong>47,25 kg</strong>!
               </div>
             `
           }
         ],
         chainId: 'carb_chain',
         miniMcq: {
-          q: 'Để phân biệt hai dung dịch riêng biệt là glucose và fructose ở điều kiện phòng, thuốc thử đơn giản và chính xác nhất là:',
-          opts: ['Dung dịch AgNO₃ trong NH₃', 'Cu(OH)₂ trong môi trường kiềm', 'Nước bromine (Br₂)', 'Dung dịch iodine (I₂)'],
-          ans: 2,
-          exp: 'Glucose có nhóm -CHO làm mất màu nước Br₂ (tạo gluconic acid), còn fructose có nhóm ketone nên không làm mất màu nước Br₂.'
+          q: 'Thứ tự sắp xếp độ ngọt TĂNG dần của các loại đường phổ biến và nồng độ glucose bình thường trong máu người trước khi ăn lần lượt là:',
+          opts: [
+            'Maltose < Glucose < Saccharose < Fructose; và 80–130 mg/dL (4,4–7,2 mmol/L)',
+            'Glucose < Maltose < Saccharose < Fructose; và 80–130 mg/dL (4,4–7,2 mmol/L)',
+            'Maltose < Saccharose < Glucose < Fructose; và 40–60 mg/dL (2,2–3,3 mmol/L)',
+            'Maltose < Glucose < Fructose < Saccharose; và 150–200 mg/dL (8,3–11,1 mmol/L)'
+          ],
+          ans: 0,
+          exp: 'Thứ tự độ ngọt tăng dần chuẩn: Maltose < Glucose < Saccharose < Fructose (mật ong có 40% fructose nên ngọt sắc). Đường huyết trước ăn của người khỏe mạnh là 80–130 mg/dL (4,4–7,2 mmol/L).'
         },
         miniTf: {
-          stem: 'Nhận xét về cấu tạo và tính chất của các carbohydrate:',
+          stem: 'Xét các phát biểu về cấu tạo, tính chất và chuyển hóa của các carbohydrate (Chuẩn PDF & GDPT 2018):',
           items: [
-            { text: 'a) Cả saccharose và maltose đều có công thức phân tử C₁₂H₂₂O₁₁ và đều tham gia phản ứng tráng bạc.', ans: false, exp: 'Sai! Saccharose không còn nhóm -OH hemiacetal nên KHÔNG tráng bạc; chỉ maltose tráng bạc được.' },
-            { text: 'b) Amylopectin có cấu trúc mạch phân nhánh nhờ chứa cả liên kết α-1,4-glycoside và α-1,6-glycoside.', ans: true, exp: 'Đúng! Liên kết α-1,6 tạo ra các nhánh của amylopectin.' },
-            { text: 'c) Cellulose được tạo thành từ các đơn vị β-glucose nối với nhau qua liên kết β-1,4-glycoside.', ans: true, exp: 'Đúng! Do đó mạch cellulose duỗi thẳng, không xoắn như amylose.' },
-            { text: 'd) Đun nóng hồ tinh bột với dung dịch I₂ thu được màu xanh tím; khi đun sôi màu xanh tím biến mất và để nguội màu xuất hiện trở lại.', ans: true, exp: 'Đúng! Đun nóng làm mạch amylose duỗi xoắn giải phóng I₂, để nguội mạch xoắn lại giữ I₂.' }
+            { text: 'a) Khi cho α-glucose phản ứng với CH₃OH (xt HCl khí) thu được methyl glucoside không còn khả năng mở vòng nên không tham gia phản ứng tráng bạc.', ans: true, exp: 'Đúng! Nhóm -OH hemiacetal ở C1 đã chuyển thành -OCH₃ nên khóa vòng hoàn toàn (sản phẩm gồm hỗn hợp đồng phân α và β).' },
+            { text: 'b) Tinh bột và cellulose đều có công thức (C₆H₁₀O₅)ₙ nên chúng là đồng phân của nhau và đều có thể viết dưới dạng [C₆H₇O₂(OH)₃]ₙ.', ans: false, exp: 'Sai cả 2 ý! Trị số n khác nhau nên KHÔNG phải đồng phân, và tinh bột KHÔNG ĐƯỢC viết dưới dạng [C₆H₇O₂(OH)₃]ₙ.' },
+            { text: 'c) Nhỏ dung dịch I₂ vào mặt cắt quả chuối xanh xuất hiện màu xanh tím, còn trên mặt cắt quả chuối chín thì không có hiện tượng này.', ans: true, exp: 'Đúng! Chuối xanh giàu tinh bột hấp phụ I₂; khi chuối chín tinh bột đã chuyển hóa thành glucose nên không hóa xanh tím với I₂.' },
+            { text: 'd) Trong cơ thể người, lượng glucose dư thừa được chuyển hóa thành glycogen (tinh bột động vật) dự trữ ở gan và cơ.', ans: true, exp: 'Đúng! Khi cơ thể thiếu hụt dinh dưỡng, glycogen lại bị thủy phân cung cấp glucose cho tế bào.' }
           ]
         }
       },
@@ -2390,7 +2944,11 @@
       { id: 'p23', ch: 'c3', type: 'mcq', q: 'Số đồng phân cấu tạo amine bậc 1 ứng với công thức phân tử C₄H₁₁N (tham gia phản ứng với HNO₂ ở nhiệt độ thường giải phóng khí N₂) là:', opts: ['2', '3', '4', '8'], ans: 2, exp: 'C₄H₁₁N có tổng 8 đồng phân amine (tỉ lệ bậc 1 : 2 : 3 = 4 : 3 : 1). Chỉ 4 amine bậc 1 (R-NH₂) phản ứng HNO₂ giải phóng khí N₂.' },
       { id: 'p24', ch: 'c3', type: 'mcq', q: 'Đun nóng 0,1 mol tripeptide mạch hở Gly-Glu-Ala trong dung dịch NaOH vừa đủ. Số mol NaOH phản ứng và số mol H₂O sinh ra lần lượt là:', opts: ['0,3 mol và 0,1 mol', '0,4 mol và 0,1 mol', '0,4 mol và 0,2 mol', '0,3 mol và 0,2 mol'], ans: 2, exp: '⚠️ Bẫy Glu (k = 1 nhóm -COOH phụ)! n(NaOH) = (3 + 1)×0,1 = 0,4 mol; n(H₂O) = (1 + 1)×0,1 = 0,2 mol!' },
       { id: 'p25', ch: 'c4', type: 'mcq', q: 'Cho dãy các polymer: PE, PVC, nylon-6,6, tơ nitron, poly(ethylene terephthalate) (PET), nhựa bakelite. Số polymer được điều chế bằng phản ứng TRÙNG NGƯNG là:', opts: ['2', '3', '4', '5'], ans: 1, exp: 'Có 3 polymer trùng ngưng: nylon-6,6, PET và nhựa bakelite (PPF). PE, PVC và tơ nitron đều là trùng hợp!' },
-      { id: 'p26', ch: 'c4', type: 'mcq', q: 'Khi cho 5,668 gam cao su Buna-S phản ứng tối đa với 3,462 gam Br₂ trong CCl₄. Tỉ lệ số mắt xích butadiene : styrene trong mẫu cao su trên là:', opts: ['1 : 1', '1 : 2', '2 : 1', '3 : 2'], ans: 1, exp: 'n(Br₂) = 3,462 / 160 = 0,02164 mol = a (mol mắt xích butadiene). m(styrene) = 5,668 − 54×0,02164 = 4,50 g → b = 4,50 / 104 = 0,04327 mol → a : b = 1 : 2!' }
+      { id: 'p26', ch: 'c4', type: 'mcq', q: 'Khi cho 5,668 gam cao su Buna-S phản ứng tối đa với 3,462 gam Br₂ trong CCl₄. Tỉ lệ số mắt xích butadiene : styrene trong mẫu cao su trên là:', opts: ['1 : 1', '1 : 2', '2 : 1', '3 : 2'], ans: 1, exp: 'n(Br₂) = 3,462 / 160 = 0,02164 mol = a (mol mắt xích butadiene). m(styrene) = 5,668 − 54×0,02164 = 4,50 g → b = 4,50 / 104 = 0,04327 mol → a : b = 1 : 2!' },
+      { id: 'p27', ch: 'c2', type: 'mcq', q: 'Phát biểu nào sau đây ĐÚNG khi nói về sản phẩm của phản ứng giữa glucose với methanol (CH₃OH) có mặt khí HCl làm xúc tác?', opts: ['Chỉ thu được duy nhất đồng phân methyl α-glucoside.', 'Sản phẩm là hỗn hợp của methyl α-glucoside và methyl β-glucoside, không còn khả năng mở vòng.', 'Sản phẩm vẫn giữ nguyên nhóm -OH hemiacetal nên vẫn tráng bạc bình thường.', 'Tất cả 5 nhóm -OH của glucose đều bị thế bởi nhóm -OCH₃.'], ans: 1, exp: 'Chỉ duy nhất nhóm -OH hemiacetal ở C1 phản ứng tạo hỗn hợp methyl α-glucoside và methyl β-glucoside; sau khi tạo -OCH₃ thì vòng bị khóa, không mở vòng được nữa.' },
+      { id: 'p28', ch: 'c2', type: 'mcq', q: 'Khi nhỏ vài giọt dung dịch iodine (I₂) vào mặt cắt của một quả chuối xanh và một quả chuối chín, hiện tượng quan sát được là:', opts: ['Cả hai mặt cắt đều xuất hiện màu xanh tím đậm.', 'Mặt cắt chuối xanh hóa xanh tím, còn mặt cắt chuối chín hầu như không đổi màu xanh tím.', 'Mặt cắt chuối chín hóa xanh tím, còn chuối xanh không đổi màu.', 'Cả hai đều xuất hiện kết tủa đỏ gạch Cu₂O.'], ans: 1, exp: 'Chuối xanh chứa nhiều tinh bột nên hấp phụ I₂ hóa xanh tím; khi chuối chín, tinh bột đã chuyển hóa thành glucose nên không cho màu xanh tím với I₂.' },
+      { id: 'p29', ch: 'c2', type: 'mcq', q: 'Trong công nghiệp sản xuất đường saccharose từ cây mía, người ta thường sử dụng khí nào sau đây để tẩy màu dung dịch nước mía?', opts: ['Khí CO₂', 'Khí NH₃', 'Khí SO₂', 'Khí H₂S'], ans: 2, exp: 'Khí sulfur dioxide (SO₂) có tính tẩy màu nên được dùng để làm mất màu tạp chất trong dung dịch nước đường mía.' },
+      { id: 'p30', ch: 'c2', type: 'mcq', q: 'Cho các phát biểu về tinh bột và cellulose: (1) Gạo nếp dẻo hơn gạo tẻ vì chứa nhiều amylopectin hơn; (2) Tinh bột và cellulose là đồng phân của nhau; (3) Cellulose phản ứng với HNO₃ đặc (H₂SO₄ đặc, t°) có thể tạo cellulose dinitrate hoặc trinitrate; (4) Cellulose tan trong nước Schweizer [Cu(NH₃)₄](OH)₂. Số phát biểu ĐÚNG là:', opts: ['1', '2', '3', '4'], ans: 2, exp: 'Các phát biểu đúng là (1), (3) và (4). Phát biểu (2) SAI vì trị số n của tinh bột và cellulose khác nhau nên KHÔNG phải đồng phân!' }
     ];
 
     /* =========================================================================
@@ -2493,7 +3051,11 @@
       { id: 'fc21', ch: 'Chương 1', front: 'C₈H₈O₂ có bao nhiêu ester thơm (mấy chất ăn 2 NaOH, mấy chất ăn 1 NaOH)?', back: 'Tổng 6 ester thơm:\n• 4 ester phenol (ăn 2 NaOH): Phenyl acetate & o,m,p-Cresyl formate.\n• 2 ester alcohol (ăn 1 NaOH): Benzyl formate & Methyl benzoate.' },
       { id: 'fc22', ch: 'Chương 2', front: 'Vì sao phải thêm NaHCO₃ sau khi thủy phân saccharose/tinh bột bằng H₂SO₄ trước khi thử Cu(OH)₂?', back: 'Để trung hòa hết H₂SO₄ dư (nếu còn acid sẽ hòa tan Cu(OH)₂, thí nghiệm không ra kết tủa đỏ gạch Cu₂O!).' },
       { id: 'fc23', ch: 'Chương 3', front: 'Công thức nhanh n(NaOH) và n(H₂O) khi thủy phân n-peptide chứa k gốc Glu?', back: 'n(NaOH) = (n + k) · n(peptide)\nn(H₂O tạo ra) = (1 + k) · n(peptide)\n(Đừng quên cộng thêm k mol H₂O của nhóm -COOH nhánh Glu!)' },
-      { id: 'fc24', ch: 'Chương 4', front: 'Nhớ nhanh 5 polymer TRÙNG NGƯNG kinh điển & 2 chất MẠNG KHÔNG GIAN?', back: 'Trùng ngưng: Nylon-6,6 • Nylon-6 • Nylon-7 • PET • Bakelite (PPF).\nMạng không gian (không nóng chảy): Cao su lưu hóa (-S-S-) & Nhựa Bakelite.' }
+      { id: 'fc24', ch: 'Chương 4', front: 'Nhớ nhanh 5 polymer TRÙNG NGƯNG kinh điển & 2 chất MẠNG KHÔNG GIAN?', back: 'Trùng ngưng: Nylon-6,6 • Nylon-6 • Nylon-7 • PET • Bakelite (PPF).\nMạng không gian (không nóng chảy): Cao su lưu hóa (-S-S-) & Nhựa Bakelite.' },
+      { id: 'fc25', ch: 'Chương 2', front: 'Thứ tự độ ngọt 4 loại đường & Tỉ lệ Glucose/Fructose trong mật ong?', back: 'Độ ngọt: Maltose < Glucose < Saccharose < Fructose.\nTrong mật ong: ~30% Glucose và ~40% Fructose (tạo vị ngọt sắc).\nĐường huyết trước ăn: 80–130 mg/dL (4,4–7,2 mmol/L).' },
+      { id: 'fc26', ch: 'Chương 2', front: 'Nhóm -OH đặc trưng ở vòng Glucose vs Fructose & Phản ứng tạo Methyl glucoside?', back: 'Glucose: -OH hemiacetal ở C1 (vòng 6 cạnh).\nFructose: -OH hemiketal ở C2 (vòng 5 cạnh).\nGlucose + CH₃OH/HCl(g) → hỗn hợp methyl α & β-glucoside (khóa vòng, KHÔNG mở vòng được nữa!).' },
+      { id: 'fc27', ch: 'Chương 2', front: 'Quá trình tiêu hóa Tinh bột trong cơ thể người & Dự trữ năng lượng?', back: 'Nước bọt (α-amylase): Tinh bột → dextrin → maltose.\nRuột non: → glucose (vào máu/tế bào oxi hóa sinh năng lượng).\nGlucose dư → dự trữ dạng GLYCOGEN ở gan và cơ!' },
+      { id: 'fc28', ch: 'Chương 2', front: '3 điểm hay gài bẫy nhất giữa Tinh bột và Cellulose?', back: '1. KHÔNG phải đồng phân (n khác nhau).\n2. KHÔNG viết tinh bột dạng [C₆H₇O₂(OH)₃]ₙ.\n3. Hồ tinh bột tạo từ ≥65°C (I₂ xanh tím với chuối xanh, KHÔNG với chuối chín); Cellulose tan trong nước Schweizer [Cu(NH₃)₄](OH)₂.' }
     ];
 
     /* =========================================================================
@@ -2931,53 +3493,47 @@
       });
     }
 
+    function showSvgTip(boxId, title, detail) {
+      const box = document.getElementById(boxId);
+      if (!box) return;
+      box.innerHTML = `<div class="font-extrabold text-brand-700 dark:text-brand-300 mb-0.5">💡 ${title}</div><div>${detail}</div>`;
+      box.classList.remove('hidden');
+    }
+
     function renderInteractiveChainHTML(chainId) {
-      const chain = RXN_CHAINS[chainId];
-      if (!chain) return '';
+      const chn = RXN_CHAINS[chainId];
+      if (!chn) return '';
       return `
         <div class="mt-6 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-xs">
           <div class="flex items-center justify-between flex-wrap gap-2 mb-3">
-            <h3 class="font-extrabold text-sm sm:text-base text-slate-900 dark:text-white">🔗 ${chain.title}</h3>
-            <span class="text-xs font-semibold text-brand-600 dark:text-brand-400">Nhấn vào từng mũi tên (1), (2)... để xem điều kiện &amp; phương trình!</span>
+            <h3 class="font-extrabold text-sm sm:text-base text-slate-900 dark:text-white">⛓️ ${chn.title}</h3>
+            <span class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-sky-100 dark:bg-sky-900/50 text-sky-700 dark:text-sky-300">Nhấn vào từng mũi tên để xem PT &amp; ĐK</span>
           </div>
-          <div class="flex flex-wrap items-center gap-2">
-            ${chain.nodes.map((node, idx) => `
-              <span class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-bold text-slate-800 dark:text-slate-100">${node}</span>
-              ${idx < chain.steps.length ? `
-                <button onclick="showChainStep('${chainId}', ${idx})" id="chain-btn-${chainId}-${idx}" class="px-2.5 py-1.5 rounded-xl bg-brand-100 dark:bg-brand-900/50 text-brand-700 dark:text-brand-300 hover:bg-brand-600 hover:text-white text-xs font-extrabold transition shadow-xs">
-                  (${idx + 1}) &rarr;
-                </button>
+          <div class="flex flex-wrap items-center gap-2 py-2">
+            ${chn.nodes.map((node, i) => `
+              <span class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-extrabold text-slate-800 dark:text-slate-100">${node}</span>
+              ${i < chn.steps.length ? `
+                <button type="button" onclick="showChainStep('${chainId}', ${i})" class="px-2.5 py-1 rounded-lg bg-brand-100 dark:bg-brand-900/60 hover:bg-brand-600 text-brand-700 dark:text-brand-200 hover:text-white text-xs font-black transition cursor-pointer" title="Xem phản ứng (${i + 1})">(${i + 1}) &rarr;</button>
               ` : ''}
             `).join('')}
           </div>
-          <div id="chain-detail-${chainId}" class="mt-3 p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm text-slate-600 dark:text-slate-300">
-            👆 Bấm vào một mũi tên <strong>(1) &rarr;</strong> bất kỳ ở trên để mở khóa phương trình và điều kiện phản ứng.
+          <div id="chain-out-${chainId}" class="mt-3 p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-dashed border-brand-300 dark:border-brand-700 text-xs sm:text-sm">
+            <div class="text-brand-700 dark:text-brand-300 font-extrabold mb-1">Phản ứng (1) — Điều kiện: ${chn.steps[0].cond}</div>
+            <div class="font-mono font-bold text-slate-800 dark:text-slate-100">${chn.steps[0].eq}</div>
           </div>
         </div>
       `;
     }
 
     function showChainStep(chainId, idx) {
-      const chain = RXN_CHAINS[chainId];
-      if (!chain || !chain.steps[idx]) return;
-      const step = chain.steps[idx];
-      const box = document.getElementById(`chain-detail-${chainId}`);
-      if (!box) return;
-      box.innerHTML = `
-        <div class="flex flex-wrap items-center gap-2 mb-1">
-          <span class="px-2 py-0.5 rounded-md bg-brand-600 text-white text-[11px] font-bold">Phản ứng (${idx + 1})</span>
-          <span class="text-xs font-bold text-emerald-700 dark:text-emerald-300">Điều kiện: ${step.cond}</span>
-        </div>
-        <div class="font-mono font-bold text-slate-900 dark:text-white text-xs sm:text-sm mt-1">${step.eq}</div>
+      const chn = RXN_CHAINS[chainId];
+      const out = document.getElementById('chain-out-' + chainId);
+      if (!chn || !out || !chn.steps[idx]) return;
+      const st = chn.steps[idx];
+      out.innerHTML = `
+        <div class="text-brand-700 dark:text-brand-300 font-extrabold mb-1">Phản ứng (${idx + 1}) — Điều kiện: ${st.cond}</div>
+        <div class="font-mono font-bold text-slate-800 dark:text-slate-100">${st.eq}</div>
       `;
-      chain.steps.forEach((_, i) => {
-        const btn = document.getElementById(`chain-btn-${chainId}-${i}`);
-        if (btn) {
-          btn.className = i === idx
-            ? 'px-2.5 py-1.5 rounded-xl bg-brand-600 text-white text-xs font-extrabold transition shadow-sm ring-2 ring-brand-400/50'
-            : 'px-2.5 py-1.5 rounded-xl bg-brand-100 dark:bg-brand-900/50 text-brand-700 dark:text-brand-300 hover:bg-brand-600 hover:text-white text-xs font-extrabold transition shadow-xs';
-        }
-      });
     }
 
     function renderMiniCheckHTML(ch) {
