@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A00 HUB — Cổng Ôn thi THPT QG &amp; V-SAT (Hoàng)</title>
+
+  <!-- Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              400: '#818cf8',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca'
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Hiệu ứng nền lưới tinh tế & chuyển động mượt cho thẻ môn học */
+    .bg-grid-pattern {
+      background-image: radial-gradient(rgba(99, 102, 241, 0.14) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    .subject-card {
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .subject-card:hover {
+      transform: translateY(-4px);
+    }
+  </style>
+</head>
+
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 font-sans antialiased min-h-screen bg-grid-pattern">
+  <!-- Toast Notification Container (Không sử dụng alert/confirm) -->
+  <div id="toast-box" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Thanh điều hướng trên cùng -->
+  <header class="sticky top-0 z-30 bg-white/85 dark:bg-slate-900/85 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-600 via-purple-600 to-sky-500 text-white font-black text-base flex items-center justify-center shadow-md">
+          A00
+        </div>
+        <div>
+          <div class="font-black text-sm sm:text-base text-slate-900 dark:text-white leading-tight flex items-center gap-2">
+            A00 HUB <span class="px-2 py-0.5 text-[10px] rounded-full bg-emerald-100 dark:bg-emerald-900/50 text-emerald-700 dark:text-emerald-300 font-extrabold">HOÀNG</span>
+          </div>
+          <div class="text-[11px] text-slate-500 dark:text-slate-400 font-medium">Mục tiêu 8.5–9.0+ • ĐH Ngân hàng TP.HCM</div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <!-- Nút chỉnh ngày thi -->
+        <button onclick="openDateModal()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800/60 text-xs font-bold text-amber-800 dark:text-amber-300 hover:bg-amber-100 dark:hover:bg-amber-900/60 transition">
+          <span>📅</span>
+          <span id="hub-countdown">THPT QG: -- ngày</span>
+        </button>
+
+        <!-- Nút đổi chế độ Sáng / Tối -->
+        <button onclick="toggleTheme()" id="theme-toggle" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-slate-200 dark:hover:bg-slate-700 transition text-sm" title="Chuyển chế độ Sáng / Tối">
+          ☀️
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Nội dung chính -->
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
+    <!-- Hero Banner tổng quan -->
+    <section class="rounded-3xl bg-gradient-to-br from-slate-900 via-indigo-950 to-purple-950 text-white p-6 sm:p-8 shadow-xl relative overflow-hidden border border-indigo-800/60">
+      <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-5">
+        <div class="space-y-2 max-w-xl">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 text-indigo-200 text-xs font-bold backdrop-blur-xs">
+            🚀 Kiến trúc Tách file An toàn trên GitHub Pages
+          </span>
+          <h1 class="text-2xl sm:text-3xl font-black tracking-tight leading-snug">
+            Cổng Ôn thi Khối A00 của Hoàng
+          </h1>
+          <p class="text-xs sm:text-sm text-indigo-100/85 leading-relaxed">
+            Mỗi môn học nằm trong một file HTML độc lập, liên kết về cùng một đường link gốc duy nhất. Cập nhật môn Toán hay Vật lý sẽ <strong>không bao giờ ảnh hưởng</strong> đến dữ liệu Hóa học đã hoàn thiện.
+          </p>
+        </div>
+
+        <!-- Khung Thống kê nhanh đồng bộ từ localStorage -->
+        <div class="grid grid-cols-2 gap-2.5 shrink-0 min-w-[230px]">
+          <div class="rounded-2xl bg-white/10 backdrop-blur-xs border border-white/10 p-3.5 text-center">
+            <div class="text-[11px] text-indigo-200 font-semibold">Tiến độ Hóa 12</div>
+            <div id="stat-h12-pct" class="text-2xl font-black text-emerald-300 mt-0.5">0%</div>
+            <div id="stat-h12-sub" class="text-[10px] text-indigo-200/80 mt-0.5">0/7 chương</div>
+          </div>
+          <div class="rounded-2xl bg-white/10 backdrop-blur-xs border border-white/10 p-3.5 text-center">
+            <div class="text-[11px] text-indigo-200 font-semibold">Câu hay sai H12</div>
+            <div id="stat-h12-wrong" class="text-2xl font-black text-amber-300 mt-0.5">0</div>
+            <div class="text-[10px] text-indigo-200/80 mt-0.5">tự đồng bộ</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lưới các Môn học (Liên kết trực tiếp tới từng file HTML cùng thư mục) -->
+    <section>
+      <div class="flex items-center justify-between mb-3.5">
+        <h2 class="font-black text-base sm:text-lg text-slate-900 dark:text-white">📚 Chọn Môn học để bắt đầu</h2>
+        <span class="text-xs text-slate-500 dark:text-slate-400 font-medium">1 link gốc • 4 phân hệ độc lập</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- Thẻ 1: Hóa 12 & THPT QG -->
+        <a href="./hoa12.html" class="subject-card group block rounded-2xl bg-white dark:bg-slate-900 border-2 border-brand-200 dark:border-brand-800/80 hover:border-brand-500 p-5 shadow-sm hover:shadow-xl">
+          <div class="flex items-start justify-between gap-3 mb-3">
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-brand-600 to-purple-600 text-white font-black text-lg flex items-center justify-center shadow-md">
+              H12
+            </div>
+            <span class="px-2.5 py-1 rounded-lg bg-emerald-100 dark:bg-emerald-900/50 text-emerald-700 dark:text-emerald-300 text-[11px] font-extrabold">
+              ✅ Đang hoạt động
+            </span>
+          </div>
+          <h3 class="font-black text-lg text-slate-900 dark:text-white group-hover:text-brand-600 dark:group-hover:text-brand-400 transition">
+            ChemHub Web 2 — Hóa 12 &amp; THPT QG
+          </h3>
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1.5 leading-relaxed">
+            Đủ 7/7 Chương Hóa 12 (Ch2–Ch5 chuẩn 100% PDF), Bảng Thế điện cực chuẩn tương tác, Phòng Lab Pin/Faraday, Flexio 799 &amp; Thi thử 50 phút.
+          </p>
+          <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs">
+            <span class="font-mono text-slate-400">./hoa12.html</span>
+            <span class="font-extrabold text-brand-600 dark:text-brand-400 group-hover:translate-x-1 transition-transform">Vào học ngay &rarr;</span>
+          </div>
+        </a>
+
+        <!-- Thẻ 2: Cứu gốc Hóa 10-11 & V-SAT -->
+        <a href="./hoa1011.html" class="subject-card group block rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-sky-500 p-5 shadow-sm hover:shadow-xl">
+          <div class="flex items-start justify-between gap-3 mb-3">
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-sky-500 to-cyan-600 text-white font-black text-base flex items-center justify-center shadow-md">
+              10–11
+            </div>
+            <span class="px-2.5 py-1 rounded-lg bg-emerald-100 dark:bg-emerald-900/50 text-emerald-700 dark:text-emerald-300 text-[11px] font-extrabold">
+              ✅ Đang hoạt động
+            </span>
+          </div>
+          <h3 class="font-black text-lg text-slate-900 dark:text-white group-hover:text-sky-600 dark:group-hover:text-sky-400 transition">
+            ChemHub Web 1 — Cứu gốc Hóa 10–11 &amp; V-SAT
+          </h3>
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1.5 leading-relaxed">
+            8 chuyên đề nền tảng (Cấu hình e, BTH, Phản ứng Oxh–Khử, Enthalpy, pH, Halogen, Hữu cơ 11) giúp chắc gốc 100% trước khi đánh V-SAT.
+          </p>
+          <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs">
+            <span class="font-mono text-slate-400">./hoa1011.html</span>
+            <span class="font-extrabold text-sky-600 dark:text-sky-400 group-hover:translate-x-1 transition-transform">Vào học ngay &rarr;</span>
+          </div>
+        </a>
+
+        <!-- Thẻ 3: Toán 12 & THPT QG (Sẵn sàng gắn toan12.html) -->
+        <div onclick="openOptionalSubject('./toan12.html', 'Toán 12 (toan12.html)')" class="subject-card cursor-pointer group rounded-2xl bg-white dark:bg-slate-900 border border-dashed border-amber-300 dark:border-amber-700 hover:border-amber-500 p-5 shadow-sm hover:shadow-xl">
+          <div class="flex items-start justify-between gap-3 mb-3">
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-500 to-orange-600 text-white font-black text-lg flex items-center justify-center shadow-md">
+              ∫dx
+            </div>
+            <span id="badge-toan12" class="px-2.5 py-1 rounded-lg bg-amber-100 dark:bg-amber-900/50 text-amber-800 dark:text-amber-300 text-[11px] font-extrabold">
+              🛠️ Sẵn sàng nối toan12.html
+            </span>
+          </div>
+          <h3 class="font-black text-lg text-slate-900 dark:text-white group-hover:text-amber-600 dark:group-hover:text-amber-400 transition">
+            MathHub — Toán 12 &amp; THPT QG
+          </h3>
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1.5 leading-relaxed">
+            Khảo sát hàm số, Nguyên hàm – Tích phân, Hình học Oxyz, Xác suất có điều kiện &amp; mẹo bấm máy Flexio 799 chuyên Toán.
+          </p>
+          <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs">
+            <span class="font-mono text-slate-400">./toan12.html</span>
+            <span class="font-extrabold text-amber-600 dark:text-amber-400">Mở / Kiểm tra file &rarr;</span>
+          </div>
+        </div>
+
+        <!-- Thẻ 4: Vật lý 12 (Dự phòng mở rộng) -->
+        <div onclick="openOptionalSubject('./ly12.html', 'Vật lý 12 (ly12.html)')" class="subject-card cursor-pointer group rounded-2xl bg-white dark:bg-slate-900 border border-dashed border-slate-300 dark:border-slate-700 hover:border-rose-400 p-5 shadow-sm hover:shadow-xl opacity-90 hover:opacity-100">
+          <div class="flex items-start justify-between gap-3 mb-3">
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-rose-500 to-pink-600 text-white font-black text-lg flex items-center justify-center shadow-md">
+              ⚛️
+            </div>
+            <span id="badge-ly12" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 text-[11px] font-extrabold">
+              ⏳ Dự phòng mở rộng
+            </span>
+          </div>
+          <h3 class="font-black text-lg text-slate-900 dark:text-white group-hover:text-rose-500 transition">
+            PhysHub — Vật lý 12 (Mở rộng sau)
+          </h3>
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1.5 leading-relaxed">
+            Vật lý nhiệt, Khí lí tưởng, Từ trường &amp; Vật lý hạt nhân (GDPT 2018). Chỉ cần up thêm file <code>ly12.html</code> vào kho GitHub là tự mở được ngay!
+          </p>
+          <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs">
+            <span class="font-mono text-slate-400">./ly12.html</span>
+            <span class="font-extrabold text-slate-500 dark:text-slate-400">Mở / Kiểm tra file &rarr;</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Checklist Mục tiêu Tuần (Tự lưu trên trình duyệt của Hoàng) -->
+    <section class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 shadow-xs">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <div>
+          <h2 class="font-black text-base text-slate-900 dark:text-white">✅ Checklist Mục tiêu Tuần của Hoàng (Khối A00)</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Tự động lưu trên máy của bạn, không lẫn với người khác.</p>
+        </div>
+        <button onclick="resetChecklist()" class="text-xs font-bold text-slate-400 hover:text-rose-500 transition">Đặt lại mẫu</button>
+      </div>
+
+      <div id="checklist-items" class="space-y-2 mb-3"></div>
+
+      <form onsubmit="addChecklistItem(event)" class="flex gap-2">
+        <input id="new-task-input" type="text" placeholder="Thêm mục tiêu mới (VD: Làm đề thi thử Toán 12 số 1)..." class="flex-1 px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm outline-none focus:ring-2 focus:ring-brand-500" />
+        <button type="submit" class="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs sm:text-sm font-bold transition shrink-0">+ Thêm</button>
+      </form>
+    </section>
+
+    <!-- Cẩm nang Cấu trúc GitHub An toàn (Thu gọn/Mở khi cần) -->
+    <details class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden shadow-xs">
+      <summary class="px-5 py-4 cursor-pointer font-extrabold text-sm text-slate-900 dark:text-white flex items-center justify-between bg-slate-50/70 dark:bg-slate-800/50 hover:bg-slate-100 dark:hover:bg-slate-800 transition select-none">
+        <span>🛡️ Sơ đồ Kho GitHub CHEMHUBHOANG &amp; Quy trình Thêm môn Toán an toàn</span>
+        <span class="text-xs text-brand-600 dark:text-brand-400 font-bold">Nhấn mở / đóng</span>
+      </summary>
+      <div class="p-5 border-t border-slate-200 dark:border-slate-800 text-xs sm:text-sm space-y-3 text-slate-600 dark:text-slate-300">
+        <div class="p-3.5 rounded-xl bg-slate-900 text-slate-100 font-mono text-xs leading-relaxed overflow-x-auto">
+          📁 CHEMHUBHOANG (main)<br>
+          ├── 📄 <span class="text-emerald-400 font-bold">index.html</span> &nbsp;&nbsp;&nbsp;&larr; Trang chủ này (Mở bằng link gốc: dauhub.github.io/CHEMHUBHOANG/)<br>
+          ├── 📄 <span class="text-sky-400 font-bold">hoa1011.html</span> &nbsp;&larr; Web 1: Cứu gốc Hóa 10–11 &amp; V-SAT<br>
+          ├── 📄 <span class="text-indigo-400 font-bold">hoa12.html</span> &nbsp;&nbsp;&nbsp;&larr; Web 2: Hóa 12 &amp; THPT QG (đã hợp nhất đủ 7 chương)<br>
+          ├── 📄 <span class="text-amber-400 font-bold">toan12.html</span> &nbsp;&nbsp;&larr; Web 3: Toán 12 (tạo ở khung chat mới rồi up lên đây!)<br>
+          └── 📄 <span class="text-rose-400 font-bold">ly12.html</span> &nbsp;&nbsp;&nbsp;&nbsp;&larr; Web 4: Vật lý 12 (thêm bất cứ lúc nào cần)
+        </div>
+        <ol class="list-decimal pl-5 space-y-1.5">
+          <li><strong>Cập nhật từng môn độc lập:</strong> Muốn sửa môn nào thì chỉ mở đúng file môn đó trên GitHub bấm Edit dán đè — không bao giờ sợ làm mất bài môn khác.</li>
+          <li><strong>Mở khung chat mới khi xây môn Toán:</strong> Để AI có bộ nhớ trống 100%, viết lý thuyết, đồ thị SVG và công thức Toán sắc nét nhất mà không bị quá tải.</li>
+          <li><strong>Chỉ cần lưu 1 link duy nhất trên điện thoại/máy tính:</strong> <code class="text-brand-600 dark:text-brand-400 font-bold">https://dauhub.github.io/CHEMHUBHOANG/</code></li>
+        </ol>
+      </div>
+    </details>
+  </main>
+
+  <footer class="max-w-5xl mx-auto px-4 sm:px-6 py-6 text-center text-xs text-slate-400">
+    A00 HUB &bull; Xây dựng riêng cho Hoàng &bull; Chuẩn GDPT 2018 &bull; Dữ liệu lưu riêng tư trên thiết bị
+  </footer>
+
+  <!-- Modal chỉnh ngày thi THPT QG -->
+  <div id="date-modal" class="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs hidden items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl max-w-sm w-full p-5 shadow-2xl">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="font-extrabold text-base text-slate-900 dark:text-white">📅 Chỉnh ngày thi THPT QG</h3>
+        <button onclick="closeDateModal()" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">✕</button>
+      </div>
+      <p class="text-xs text-slate-500 dark:text-slate-400 mb-3">Ngày thi sẽ đồng bộ hiển thị ngay trên Cổng ôn thi A00.</p>
+      <input id="date-input" type="date" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-bold mb-4" />
+      <div class="flex justify-end gap-2">
+        <button onclick="closeDateModal()" class="px-4 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 text-xs font-bold">Hủy</button>
+        <button onclick="saveExamDate()" class="px-4 py-2 rounded-xl bg-brand-600 text-white text-xs font-bold hover:bg-brand-700">Lưu lại</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       QUẢN LÝ TRẠNG THÁI TRANG CHỦ A00 HUB & ĐỌC TIẾN ĐỘ TỪ WEB HÓA 12
+       ========================================================================= */
+    const HUB_KEY = 'a00hub_hoang_v1';
+    const HOA12_KEY = 'chemhub_web2_hoa12_v1';
+
+    const DEFAULT_TASKS = [
+      { id: 1, text: 'Ôn lại Bảng Dãy Thế điện cực chuẩn & Pin Galvani (Hóa 12 - Ch5)', done: false },
+      { id: 2, text: 'Tạo file toan12.html ở khung chat mới và đẩy lên GitHub CHEMHUBHOANG', done: false },
+      { id: 3, text: 'Bấm giờ làm trọn vẹn 1 Đề Thi thử THPT QG 50 phút (mục tiêu ≥ 8.5đ)', done: false }
+    ];
+
+    let hubState = loadHubState();
+
+    function loadHubState() {
+      try {
+        const raw = localStorage.getItem(HUB_KEY);
+        const h12Raw = localStorage.getItem(HOA12_KEY);
+        const h12 = h12Raw ? JSON.parse(h12Raw) : null;
+        const base = {
+          theme: (h12 && h12.theme) ? h12.theme : 'dark',
+          examDate: (h12 && h12.examDate) ? h12.examDate : '2027-06-26',
+          tasks: DEFAULT_TASKS
+        };
+        return raw ? { ...base, ...JSON.parse(raw) } : base;
+      } catch (e) {
+        return { theme: 'dark', examDate: '2027-06-26', tasks: DEFAULT_TASKS };
+      }
+    }
+
+    function saveHubState() {
+      try {
+        localStorage.setItem(HUB_KEY, JSON.stringify(hubState));
+      } catch (e) {}
+    }
+
+    function showToast(msg, type = 'info') {
+      const box = document.getElementById('toast-box');
+      const clsMap = {
+        info: 'bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900',
+        success: 'bg-emerald-600 text-white',
+        warn: 'bg-amber-600 text-white'
+      };
+      const el = document.createElement('div');
+      el.className = `pointer-events-auto px-4 py-2.5 rounded-xl shadow-lg text-xs sm:text-sm font-bold transition-all duration-300 ${clsMap[type] || clsMap.info}`;
+      el.textContent = msg;
+      box.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        setTimeout(() => el.remove(), 300);
+      }, 2800);
+    }
+
+    function applyTheme() {
+      const isDark = hubState.theme === 'dark';
+      document.documentElement.classList.toggle('dark', isDark);
+      const btn = document.getElementById('theme-toggle');
+      if (btn) btn.textContent = isDark ? '☀️' : '🌙';
+    }
+
+    function toggleTheme() {
+      hubState.theme = hubState.theme === 'dark' ? 'light' : 'dark';
+      applyTheme();
+      saveHubState();
+    }
+
+    function updateCountdown() {
+      const lbl = document.getElementById('hub-countdown');
+      if (!lbl) return;
+      const target = new Date(hubState.examDate + 'T07:30:00');
+      const diff = Math.ceil((target - new Date()) / (1000 * 60 * 60 * 24));
+      lbl.textContent = diff > 0 ? `THPT QG: còn ${diff} ngày` : (diff === 0 ? 'THPT QG: Hôm nay!' : 'THPT QG: Đã qua');
+    }
+
+    function openDateModal() {
+      document.getElementById('date-input').value = hubState.examDate;
+      const m = document.getElementById('date-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeDateModal() {
+      const m = document.getElementById('date-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function saveExamDate() {
+      const val = document.getElementById('date-input').value;
+      if (val) {
+        hubState.examDate = val;
+        saveHubState();
+        updateCountdown();
+        showToast('📅 Đã cập nhật ngày thi THPT QG!', 'success');
+      }
+      closeDateModal();
+    }
+
+    /* Đọc tiến độ thực tế từ ChemHub Hóa 12 nếu mở cùng tên miền GitHub Pages */
+    function syncHoa12Stats() {
+      try {
+        const raw = localStorage.getItem(HOA12_KEY);
+        if (!raw) return;
+        const h12 = JSON.parse(raw);
+        const doneCh = Array.isArray(h12.completedChapters) ? h12.completedChapters.length : 0;
+        const doneSec = Array.isArray(h12.completedSections) ? h12.completedSections.length : 0;
+        const wrongCount = Array.isArray(h12.wrongIds) ? h12.wrongIds.length : 0;
+        const pct = Math.min(100, Math.round(((doneCh * 2 + doneSec) / (7 * 2 + 26)) * 100));
+
+        document.getElementById('stat-h12-pct').textContent = `${pct}%`;
+        document.getElementById('stat-h12-sub').textContent = `${doneCh}/7 chương • ${doneSec} mục`;
+        document.getElementById('stat-h12-wrong').textContent = wrongCount;
+      } catch (e) {}
+    }
+
+    /* Kiểm tra file toan12.html / ly12.html đã được up lên GitHub chưa trước khi chuyển trang */
+    async function checkOptionalFileBadges() {
+      const pairs = [
+        { url: './toan12.html', id: 'badge-toan12' },
+        { url: './ly12.html', id: 'badge-ly12' }
+      ];
+      for (const item of pairs) {
+        try {
+          const res = await fetch(item.url, { method: 'HEAD' });
+          if (res.ok) {
+            const el = document.getElementById(item.id);
+            if (el) {
+              el.className = 'px-2.5 py-1 rounded-lg bg-emerald-100 dark:bg-emerald-900/50 text-emerald-700 dark:text-emerald-300 text-[11px] font-extrabold';
+              el.textContent = '✅ Đang hoạt động';
+            }
+          }
+        } catch (e) {}
+      }
+    }
+
+    async function openOptionalSubject(url, label) {
+      try {
+        const res = await fetch(url, { method: 'HEAD' });
+        if (res.ok) {
+          window.location.href = url;
+          return;
+        }
+      } catch (e) {}
+      showToast(`🛠️ Chưa thấy file ${label} trên GitHub! Hãy tạo ở khung chat mới rồi up vào kho CHEMHUBHOANG nhé.`, 'warn');
+    }
+
+    /* Quản lý Checklist mục tiêu tuần */
+    function escapeHtml(str) {
+      return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function renderChecklist() {
+      const wrap = document.getElementById('checklist-items');
+      if (!wrap) return;
+      if (!hubState.tasks.length) {
+        wrap.innerHTML = `<div class="text-xs text-slate-400 text-center py-3">Chưa có mục tiêu nào. Thêm mục tiêu bên dưới nhé Hoàng!</div>`;
+        return;
+      }
+      wrap.innerHTML = hubState.tasks.map(t => `
+        <div class="flex items-center justify-between gap-2.5 p-2.5 rounded-xl border ${t.done ? 'bg-emerald-50/50 dark:bg-emerald-950/20 border-emerald-200 dark:border-emerald-800/60' : 'bg-slate-50 dark:bg-slate-800/60 border-slate-200 dark:border-slate-700'}">
+          <button onclick="toggleTask(${t.id})" class="flex items-center gap-2.5 text-left flex-1 min-w-0">
+            <span class="w-5 h-5 shrink-0 rounded-md border-2 flex items-center justify-center text-[11px] font-black ${t.done ? 'bg-emerald-500 border-emerald-500 text-white' : 'border-slate-300 dark:border-slate-600 text-transparent'}">✓</span>
+            <span class="text-xs sm:text-sm font-semibold truncate ${t.done ? 'line-through text-slate-400' : 'text-slate-800 dark:text-slate-100'}">${escapeHtml(t.text)}</span>
+          </button>
+          <button onclick="deleteTask(${t.id})" class="text-xs px-2 py-1 rounded-lg text-slate-400 hover:text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/40" title="Xóa">✕</button>
+        </div>
+      `).join('');
+    }
+
+    function toggleTask(id) {
+      const t = hubState.tasks.find(x => x.id === id);
+      if (t) {
+        t.done = !t.done;
+        saveHubState();
+        renderChecklist();
+      }
+    }
+
+    function deleteTask(id) {
+      hubState.tasks = hubState.tasks.filter(x => x.id !== id);
+      saveHubState();
+      renderChecklist();
+    }
+
+    function addChecklistItem(e) {
+      e.preventDefault();
+      const inp = document.getElementById('new-task-input');
+      const txt = (inp.value || '').trim();
+      if (!txt) return;
+      hubState.tasks.push({ id: Date.now(), text: txt, done: false });
+      inp.value = '';
+      saveHubState();
+      renderChecklist();
+    }
+
+    function resetChecklist() {
+      hubState.tasks = DEFAULT_TASKS.map(x => ({ ...x }));
+      saveHubState();
+      renderChecklist();
+      showToast('Đã khôi phục checklist mẫu.', 'info');
+    }
+
+    window.onload = function () {
+      applyTheme();
+      updateCountdown();
+      syncHoa12Stats();
+      renderChecklist();
+      checkOptionalFileBadges();
+    };
+  </script>
+</body>
+</html>
