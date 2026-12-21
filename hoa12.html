@@ -442,8 +442,8 @@
         </div>
         <div id="sidebar-sub" class="text-[11px] text-slate-600 dark:text-slate-400 mt-1.5">0/7 chương &bull; 0 mục nhỏ xong</div>
         <div class="mt-2 pt-2 border-t border-brand-200/60 dark:border-brand-800/60 flex items-center justify-between text-[10px] font-bold">
-          <span class="text-emerald-700 dark:text-emerald-300">✅ Ch2 &amp; Ch3: Chuẩn PDF</span>
-          <span class="text-slate-400">⏳ Đợi PDF chương mới</span>
+          <span class="text-emerald-700 dark:text-emerald-300">✅ Ch2–Ch4: Chuẩn PDF</span>
+          <span class="text-brand-600 dark:text-brand-300">📚 Đủ 7/7 Chương</span>
         </div>
       </div>
 
@@ -668,6 +668,425 @@
        3. DỮ LIỆU LÝ THUYẾT CHUYÊN SÂU 7 CHƯƠNG HÓA 12 (CHUẨN GDPT 2018)
        ========================================================================= */
     const CHAPTERS = [
+      /* -----------------------------------------------------------------------
+         CHƯƠNG 1: ESTER – LIPID – XÀ PHÒNG & CHẤT GIẶT RỬA (ĐẦY ĐỦ 5 MỤC + 3 SVG)
+         ----------------------------------------------------------------------- */
+      {
+        id: 'c1',
+        num: 'Chương 1',
+        shortTitle: 'Ester – Lipid & Xà phòng',
+        title: 'Ester – Lipid – Xà phòng & Chất giặt rửa (Chuẩn GDPT 2018)',
+        tag: 'Hữu cơ • 5 Mục Siêu sâu + 3 SVG',
+        bridge: '<strong>Cầu nối từ Hóa 11:</strong> Ôn lại phản ứng ester hóa thuận nghịch giữa <code>RCOOH</code> và <code>R′OH</code> (H<sub>2</sub>SO<sub>4</sub> đặc, t&deg;), cấu tạo liên kết hydrogen quyết định nhiệt độ sôi và phản ứng cộng H<sub>2</sub>/Br<sub>2</sub> vào nối đôi C=C.',
+        sections: [
+          {
+            id: 'c1_s1',
+            title: '1. Cấu tạo, Danh pháp, Đồng phân Ester & So sánh Nhiệt độ sôi',
+            html: `
+              <ul class="list-disc pl-5 space-y-1.5">
+                <li><strong>Khái niệm &amp; CTPT:</strong> Thay nhóm <code>-OH</code> ở nhóm carboxyl của carboxylic acid bằng nhóm <code>-OR′</code> thu được ester <code>R-COO-R′</code>. Ester no, đơn chức, mạch hở: <span class="hl-blue">C<sub>n</sub>H<sub>2n</sub>O<sub>2</sub> (n &ge; 2)</span>.</li>
+                <li><strong>Danh pháp chuẩn GDPT 2018:</strong> <span class="hl-yellow">Tên gốc R′ (alkyl/aryl) + tên gốc acid RCOO&minus; (đổi đuôi -ic acid &rarr; -ate)</span>.<br>
+                  <em>VD:</em> <code>HCOOCH<sub>3</sub></code> (<em>methyl formate / methyl methanoate</em>), <code>CH<sub>3</sub>COOC<sub>2</sub>H<sub>5</sub></code> (<em>ethyl acetate</em>), <code>CH<sub>2</sub>=CH-COOCH<sub>3</sub></code> (<em>methyl acrylate</em>), <code>CH<sub>3</sub>COO-CH=CH<sub>2</sub></code> (<em>vinyl acetate</em>), <code>CH<sub>3</sub>COOC<sub>6</sub>H<sub>5</sub></code> (<em>phenyl acetate</em>).</li>
+                <li><strong>Số đồng phân Ester no, đơn chức, mạch hở (Thuộc dãy vàng):</strong> <span class="hl-blue">2<sup>n&minus;2</sup> (n &le; 4)</span> &rarr; <strong>C<sub>2</sub>: 1 &bull; C<sub>3</sub>: 2 &bull; C<sub>4</sub>: 4 &bull; <span class="hl-red">C<sub>5</sub>: 9</span></strong> (nhớ bẫy C<sub>5</sub> là 9 chứ không phải 8!).</li>
+                <li><strong>Tính chất vật lý &amp; Bản chất nhiệt độ sôi:</strong> Chất lỏng hoặc rắn, rất ít tan trong nước, <strong>nhẹ hơn nước</strong> (tách lớp nổi lên trên), có mùi thơm đặc trưng: <em>isoamyl acetate</em> (chuối chín), <em>ethyl butyrate</em> (dứa chín), <em>benzyl acetate</em> (hoa nhài).
+                  <div class="why-box text-xs sm:text-sm">
+                    <strong>💡 Tại sao t&deg;<sub>sôi</sub>: Ester &lt; Alcohol &lt; Carboxylic acid (cùng M)?</strong><br>
+                    Vì phân tử ester <strong>KHÔNG có liên kết hydrogen giữa các phân tử</strong> với nhau; còn alcohol và đặc biệt carboxylic acid (tạo liên kết H vòng đôi bền chặt) có liên kết hydrogen liên phân tử mạnh!
+                  </div>
+                </li>
+              </ul>
+            `
+          },
+          {
+            id: 'c1_s2',
+            title: '2. Phản ứng Thủy phân Ester, Thí nghiệm Điều chế Ethyl acetate & Ester đặc biệt',
+            html: `
+              <div class="formula-strip">
+                <div class="formula-chip text-xs">
+                  <div class="font-extrabold text-blue-600 mb-1">Thủy phân môi trường Acid (H<sup>+</sup>, t&deg;)</div>
+                  <div class="font-mono">RCOOR′ + H<sub>2</sub>O &harr; RCOOH + R′OH</div>
+                  <div class="mt-1">Phản ứng <strong>thuận nghịch (&harr;)</strong>, hỗn hợp sau phản ứng luôn tách 2 lớp!</div>
+                </div>
+                <div class="formula-chip text-xs">
+                  <div class="font-extrabold text-rose-600 mb-1">Xà phòng hóa môi trường Kiềm (NaOH, t&deg;)</div>
+                  <div class="font-mono">RCOOR′ + NaOH &rarr; RCOONa + R′OH</div>
+                  <div class="mt-1">Phản ứng <strong>một chiều (&rarr;)</strong>, hoàn toàn; sản phẩm tan đồng nhất nếu không thêm NaCl!</div>
+                </div>
+              </div>
+              <ul class="list-disc pl-5 space-y-1.5 mt-2">
+                <li><span class="hl-red">3 Loại Ester đặc biệt hay gài bẫy Đúng/Sai (KHÔNG tạo alcohol!):</span>
+                  <br>1. <strong>Ester của Vinyl (<code>RCOO-CH=CH-R′</code>):</strong> Thủy phân tạo <strong>Aldehyde</strong> (VD: <code>CH<sub>3</sub>COOCH=CH<sub>2</sub> + NaOH &rarr; CH<sub>3</sub>COONa + CH<sub>3</sub>CHO</code>).
+                  <br>2. <strong>Ester của Phenol (<code>RCOO-C<sub>6</sub>H<sub>4</sub>-R′</code>):</strong> Tác dụng <strong>2 NaOH</strong> tạo <span class="hl-red">2 MUỐI + H<sub>2</sub>O</span> (VD: <code>CH<sub>3</sub>COOC<sub>6</sub>H<sub>5</sub> + 2NaOH &rarr; CH<sub>3</sub>COONa + C<sub>6</sub>H<sub>5</sub>ONa + H<sub>2</sub>O</code>).
+                  <br>3. <strong>Ester của Formic acid (<code>HCOOR′</code>):</strong> Có nhóm <code>-CHO</code> ẩn &rarr; <strong>tham gia phản ứng tráng bạc (2Ag)</strong> và làm mất màu nước Br<sub>2</sub>!
+                </li>
+              </ul>
+              <div class="svg-card">
+                <div class="text-xs font-bold text-slate-600 dark:text-slate-300 mb-2 text-center">Hình 1.1: Sơ đồ Thí nghiệm Điều chế Ethyl acetate &amp; Vai trò dung dịch NaCl bão hòa</div>
+                <svg viewBox="0 0 660 175" class="w-full max-w-2xl" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="6" y="6" width="648" height="163" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+                  <rect x="28" y="34" width="128" height="106" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+                  <text x="92" y="56" text-anchor="middle" font-size="9.5" font-weight="900" fill="#92400e">Bình cầu phản ứng</text>
+                  <text x="92" y="76" text-anchor="middle" font-size="8.5" font-weight="700" fill="#78350f">CH₃COOH + C₂H₅OH</text>
+                  <text x="92" y="92" text-anchor="middle" font-size="8.5" font-weight="900" fill="#dc2626">+ H₂SO₄ đặc (xt &amp; hút H₂O)</text>
+                  <text x="92" y="114" text-anchor="middle" font-size="8.5" font-weight="800" fill="#ea580c">🔥 Đun nhẹ 65–70°C</text>
+                  <text x="92" y="130" text-anchor="middle" font-size="7.8" fill="#78350f">(Có đá bọt tránh sôi trào)</text>
+
+                  <line x1="156" y1="84" x2="232" y2="84" stroke="#475569" stroke-width="3"/>
+                  <polygon points="238,84 228,79 228,89" fill="#475569"/>
+                  <text x="195" y="74" text-anchor="middle" font-size="8.5" font-weight="800" fill="#1d4ed8">Ống sinh hàn</text>
+                  <text x="195" y="102" text-anchor="middle" font-size="8" font-weight="700" fill="#0369a1">(Làm lạnh ngưng tụ)</text>
+
+                  <rect x="248" y="42" width="108" height="102" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+                  <rect x="250" y="64" width="104" height="24" fill="#fde047"/>
+                  <text x="302" y="79" text-anchor="middle" font-size="8.5" font-weight="900" fill="#854d0e">Ester nổi trên (mùi thơm)</text>
+                  <text x="302" y="114" text-anchor="middle" font-size="8.5" font-weight="800" fill="#0369a1">dd NaCl bão hòa</text>
+                  <text x="302" y="130" text-anchor="middle" font-size="7.8" fill="#0c4a6e">(Tăng d, giảm độ tan ester)</text>
+
+                  <rect x="378" y="24" width="260" height="128" rx="10" fill="#fef2f2" stroke="#fca5a5"/>
+                  <text x="508" y="44" text-anchor="middle" font-size="10" font-weight="900" fill="#991b1b">⚠️ 4 Bẫy Đúng/Sai Thí nghiệm Ester hóa:</text>
+                  <text x="390" y="66" font-size="8.5" font-weight="700" fill="#7f1d1d">1. H₂SO₄ đặc vừa làm xúc tác, vừa HÚT NƯỚC → đẩy CB sang phải.</text>
+                  <text x="390" y="86" font-size="8.5" font-weight="700" fill="#7f1d1d">2. KHÔNG dùng H₂SO₄ loãng (làm tăng nước → giảm H%).</text>
+                  <text x="390" y="106" font-size="8.5" font-weight="700" fill="#7f1d1d">3. Đun nhẹ 65–70°C (KO đun sôi mạnh làm bay hơi C₂H₅OH).</text>
+                  <text x="390" y="126" font-size="8.5" font-weight="900" fill="#dc2626">4. KHÔNG thay NaCl bão hòa bằng NaOH (sẽ thủy phân ester!).</text>
+                </svg>
+              </div>
+            `
+          },
+          {
+            id: 'c1_s3',
+            title: '3. Lipid, Chất béo (Triglyceride), Omega-3/6, Xà phòng & Chất giặt rửa',
+            html: `
+              <ul class="list-disc pl-5 space-y-1.5">
+                <li><strong>Lipid vs Chất béo:</strong> Lipid là tập hợp các chất hữu cơ không tan trong nước (gồm chất béo, sáp, steroid, phospholipid). <strong>Chất béo (triglyceride)</strong> là triester của <strong>glycerol</strong> với các <strong>acid béo</strong> (monocarboxylic mạch C chẵn dài 12–24 C, không nhánh).</li>
+                <li><strong>4 Acid béo &amp; 4 Triglyceride kinh điển bắt buộc thuộc M:</strong>
+                  <div class="overflow-x-auto mt-1.5">
+                    <table class="w-full text-xs border-collapse">
+                      <thead><tr class="bg-slate-100 dark:bg-slate-800 text-left"><th class="p-2 border border-slate-200 dark:border-slate-700">Acid béo (CTCT)</th><th class="p-2 border border-slate-200 dark:border-slate-700">Đặc điểm nối đôi</th><th class="p-2 border border-slate-200 dark:border-slate-700">Triglyceride tương ứng (M)</th><th class="p-2 border border-slate-200 dark:border-slate-700">Trạng thái 25&deg;C</th></tr></thead>
+                      <tbody>
+                        <tr><td class="p-2 border border-slate-200 dark:border-slate-700 font-bold">Palmitic (C<sub>15</sub>H<sub>31</sub>COOH)</td><td class="p-2 border border-slate-200 dark:border-slate-700">No (0 C=C)</td><td class="p-2 border border-slate-200 dark:border-slate-700 font-mono">Tripalmitin (<strong>806</strong>)</td><td class="p-2 border border-slate-200 dark:border-slate-700">Rắn (mỡ ĐV)</td></tr>
+                        <tr><td class="p-2 border border-slate-200 dark:border-slate-700 font-bold">Stearic (C<sub>17</sub>H<sub>35</sub>COOH)</td><td class="p-2 border border-slate-200 dark:border-slate-700">No (0 C=C)</td><td class="p-2 border border-slate-200 dark:border-slate-700 font-mono">Tristearin (<strong>890</strong>)</td><td class="p-2 border border-slate-200 dark:border-slate-700">Rắn (mỡ ĐV)</td></tr>
+                        <tr><td class="p-2 border border-slate-200 dark:border-slate-700 font-bold text-blue-600">Oleic (C<sub>17</sub>H<sub>33</sub>COOH)</td><td class="p-2 border border-slate-200 dark:border-slate-700">1 C=C (<em>omega-9</em>)</td><td class="p-2 border border-slate-200 dark:border-slate-700 font-mono">Triolein (<strong>884</strong>, +3H<sub>2</sub>)</td><td class="p-2 border border-slate-200 dark:border-slate-700">Lỏng (dầu TV)</td></tr>
+                        <tr><td class="p-2 border border-slate-200 dark:border-slate-700 font-bold text-emerald-600">Linoleic (C<sub>17</sub>H<sub>31</sub>COOH)</td><td class="p-2 border border-slate-200 dark:border-slate-700">2 C=C (<strong>omega-6</strong>)</td><td class="p-2 border border-slate-200 dark:border-slate-700 font-mono">Trilinolein (<strong>878</strong>, +6H<sub>2</sub>)</td><td class="p-2 border border-slate-200 dark:border-slate-700">Lỏng (dầu TV)</td></tr>
+                        <tr><td class="p-2 border border-slate-200 dark:border-slate-700 font-bold text-purple-600">&alpha;-Linolenic (C<sub>17</sub>H<sub>29</sub>COOH)</td><td class="p-2 border border-slate-200 dark:border-slate-700">3 C=C (<strong>omega-3</strong>)</td><td class="p-2 border border-slate-200 dark:border-slate-700 font-mono">Trilinolenin (<strong>872</strong>, +9H<sub>2</sub>)</td><td class="p-2 border border-slate-200 dark:border-slate-700">Lỏng (dầu cá/hạt)</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </li>
+                <li><strong>Xà phòng vs Chất giặt rửa tổng hợp:</strong>
+                  <br>&bull; <strong>Xà phòng:</strong> Muối <code>Na<sup>+</sup>/K<sup>+</sup></code> của acid béo (VD: <code>C<sub>17</sub>H<sub>35</sub>COONa</code>) &rarr; <span class="hl-red">mất tác dụng trong nước cứng</span> do tạo kết tủa <code>(RCOO)<sub>2</sub>Ca/Mg</code>; <em>dễ phân hủy sinh học</em>.
+                  <br>&bull; <strong>Chất giặt rửa tổng hợp:</strong> Muối sodium alkylsulfate (<code>R-OSO<sub>3</sub>Na</code>) hoặc alkylbenzenesulfonate (<code>R-C<sub>6</sub>H<sub>4</sub>-SO<sub>3</sub>Na</code>) &rarr; <span class="hl-green">dùng tốt trong nước cứng</span> nhưng khó phân hủy sinh học hơn xà phòng.
+                </li>
+              </ul>
+            `
+          },
+          {
+            id: 'c1_s4',
+            title: '4. Chuyên sâu 9.0+: Đọc Công thức Khung phân tử, Omega-3/6 (SVG), Ester Đa chức & Micelle',
+            html: `
+              <div class="svg-card">
+                <div class="text-xs font-bold text-slate-600 dark:text-slate-300 mb-2 text-center">Hình 1.2: Đọc nhanh Công thức Khung phân tử (Skeletal Formula) &amp; Quy tắc đếm Omega-3 / Omega-6</div>
+                <svg viewBox="0 0 660 155" class="w-full max-w-2xl" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="6" y="6" width="648" height="143" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+                  <text x="150" y="26" text-anchor="middle" font-size="10.5" font-weight="900" fill="#1d4ed8">1. Đọc Công thức khung Ethyl acetate</text>
+                  <polyline points="46,84 82,60 118,84 154,60 190,84 226,60" fill="none" stroke="#1e293b" stroke-width="2.5"/>
+                  <line x1="115" y1="84" x2="115" y2="116" stroke="#dc2626" stroke-width="2.2"/><line x1="121" y1="84" x2="121" y2="116" stroke="#dc2626" stroke-width="2.2"/>
+                  <text x="118" y="130" text-anchor="middle" font-size="10" font-weight="900" fill="#dc2626">O (=O)</text>
+                  <circle cx="154" cy="60" r="10" fill="#fee2e2" stroke="#dc2626"/><text x="154" y="64" text-anchor="middle" font-size="9.5" font-weight="900" fill="#dc2626">O</text>
+                  <text x="82" y="50" text-anchor="middle" font-size="8.5" font-weight="800" fill="#1d4ed8">CH₃</text>
+                  <text x="190" y="99" text-anchor="middle" font-size="8.5" font-weight="800" fill="#15803d">CH₂</text>
+                  <text x="234" y="54" text-anchor="middle" font-size="8.5" font-weight="800" fill="#15803d">CH₃</text>
+
+                  <line x1="274" y1="18" x2="274" y2="136" stroke="#cbd5e1" stroke-dasharray="4,4"/>
+                  <text x="464" y="26" text-anchor="middle" font-size="10.5" font-weight="900" fill="#7c3aed">2. Quy tắc Đếm Omega (Tính từ đầu -CH₃!)</text>
+                  <polyline points="300,76 332,56 364,76 396,56 428,76 460,56 492,76 524,56" fill="none" stroke="#1e293b" stroke-width="2.4"/>
+                  <line x1="398" y1="62" x2="426" y2="80" stroke="#7c3aed" stroke-width="2.6"/>
+                  <text x="300" y="94" text-anchor="middle" font-size="9" font-weight="900" fill="#dc2626">ω1 (CH₃)</text>
+                  <text x="332" y="48" text-anchor="middle" font-size="8.5" font-weight="800" fill="#475569">ω2</text>
+                  <text x="364" y="94" text-anchor="middle" font-size="9" font-weight="900" fill="#7c3aed">ω3</text>
+                  <text x="580" y="68" text-anchor="middle" font-size="9" font-weight="800" fill="#0f172a">... —COOH</text>
+                  <rect x="300" y="106" width="330" height="32" rx="6" fill="#faf5ff" stroke="#c4b5fd"/>
+                  <text x="465" y="126" text-anchor="middle" font-size="9" font-weight="800" fill="#6b21a8">Nối đôi đầu tiên ở C số 3 (từ -CH₃) → Omega-3; ở C số 6 → Omega-6!</text>
+                </svg>
+              </div>
+              <ul class="list-disc pl-5 space-y-1.5 mt-2 text-xs sm:text-sm">
+                <li><strong>Cơ chế giặt rửa Micelle:</strong> Phân tử xà phòng có <strong>đầu ưa nước</strong> (<code>-COO<sup>&minus;</sup></code>) hướng ra nước và <strong>đuôi kị nước</strong> (gốc hydrocarbon dài) bám sâu vào vết dầu mỡ &rarr; tách dầu mỡ thành hạt nhỏ phân tán (nhũ tương) rồi rửa trôi!</li>
+                <li><strong>Công thức Độ bất bão hòa <code>k</code> &amp; Bảo toàn O:</strong> <code>n<sub>CO₂</sub> &minus; n<sub>H₂O</sub> = (k &minus; 1) &middot; n<sub>ester</sub></code> (với chất béo: <code>n<sub>Br₂</sub> = (k &minus; 3) &middot; n<sub>chất béo</sub></code>!).</li>
+              </ul>
+            `
+          },
+          {
+            id: 'c1_s5',
+            title: '5. Siêu sâu Hữu cơ 12: Trọn bộ 6 Ester thơm C₈H₈O₂, Thí nghiệm Xà phòng hóa & Phổ IR (SVG)',
+            html: `
+              <ul class="list-disc pl-5 space-y-1.5">
+                <li><strong>6 Đồng phân Ester thơm <code>C<sub>8</sub>H<sub>8</sub>O<sub>2</sub></code> (M = 136 — Bắt buộc thuộc lòng):</strong>
+                  <br>&bull; <span class="hl-red">4 Ester của Phenol (tác dụng 2 NaOH &rarr; 2 muối + H<sub>2</sub>O):</span> <code>CH<sub>3</sub>COOC<sub>6</sub>H<sub>5</sub></code> (phenyl acetate) và 3 đồng phân <em>o, m, p</em>-<code>HCOOC<sub>6</sub>H<sub>4</sub>CH<sub>3</sub></code> (cresyl formate).
+                  <br>&bull; <span class="hl-blue">2 Ester của Alcohol (tác dụng 1 NaOH &rarr; 1 muối + 1 alcohol):</span> <code>HCOOCH<sub>2</sub>C<sub>6</sub>H<sub>5</sub></code> (benzyl formate) và <code>C<sub>6</sub>H<sub>5</sub>COOCH<sub>3</sub></code> (methyl benzoate).
+                </li>
+                <li><strong>Thí nghiệm Xà phòng hóa dầu thực vật (4 bước &amp; hiện tượng):</strong> Đun dầu ăn + NaOH đặc (~30 phút, thỉnh thoảng thêm ít nước cất giữ thể tích không đổi) &rarr; thêm <strong>dd NaCl bão hòa</strong> (hiệu ứng <em>salting out</em>) &rarr; <span class="hl-green">lớp rắn màu trắng nhẹ (xà phòng) nổi lên trên!</span></li>
+              </ul>
+              <div class="svg-card">
+                <div class="text-xs font-bold text-slate-600 dark:text-slate-300 mb-2 text-center">Hình 1.3: So sánh Phổ Hồng ngoại (IR) phân biệt Ester vs Carboxylic acid cùng CTPT C<sub>n</sub>H<sub>2n</sub>O<sub>2</sub></div>
+                <svg viewBox="0 0 660 150" class="w-full max-w-2xl" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="6" y="6" width="648" height="138" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+                  <text x="168" y="25" text-anchor="middle" font-size="10" font-weight="900" fill="#1d4ed8">Phổ IR của ESTER (RCOOR′)</text>
+                  <line x1="28" y1="114" x2="308" y2="114" stroke="#475569" stroke-width="1.6"/>
+                  <path d="M 32 42 L 175 42 L 185 106 L 195 42 L 240 42 L 248 96 L 256 42 L 304 42" fill="none" stroke="#2563eb" stroke-width="2.4"/>
+                  <text x="185" y="130" text-anchor="middle" font-size="8.5" font-weight="900" fill="#2563eb">C=O (1750–1735)</text>
+                  <text x="100" y="68" text-anchor="middle" font-size="8.5" font-weight="800" fill="#15803d">KHÔNG có bầu O-H!</text>
+
+                  <line x1="330" y1="18" x2="330" y2="134" stroke="#cbd5e1" stroke-dasharray="4,4"/>
+                  <text x="495" y="25" text-anchor="middle" font-size="10" font-weight="900" fill="#dc2626">Phổ IR của CARBOXYLIC ACID (RCOOH)</text>
+                  <line x1="352" y1="114" x2="632" y2="114" stroke="#475569" stroke-width="1.6"/>
+                  <path d="M 356 42 L 385 42 Q 425 106 465 42 L 505 42 L 515 106 L 525 42 L 628 42" fill="none" stroke="#dc2626" stroke-width="2.4"/>
+                  <text x="425" y="130" text-anchor="middle" font-size="8.5" font-weight="900" fill="#dc2626">Bầu rộng O-H (3300–2500)</text>
+                  <text x="530" y="130" text-anchor="middle" font-size="8.5" font-weight="900" fill="#dc2626">C=O (~1715)</text>
+                </svg>
+              </div>
+            `
+          }
+        ],
+        chainId: 'ester_carb',
+        miniMcq: {
+          q: 'Khi xà phòng hóa hoàn toàn 1 mol phenyl acetate (CH₃COOC₆H₅) bằng dung dịch NaOH dư đun nóng, số mol NaOH đã phản ứng và sản phẩm hữu cơ thu được là:',
+          opts: ['1 mol NaOH; tạo CH₃COONa và C₆H₅OH', '2 mol NaOH; tạo CH₃COONa và C₆H₅ONa', '2 mol NaOH; tạo CH₃COONa và C₆H₅OH', '1 mol NaOH; tạo HCOONa và C₆H₅CH₂OH'],
+          ans: 1,
+          exp: 'Phenyl acetate là ester của phenol nên phản ứng theo tỉ lệ 1 : 2 NaOH tạo 2 muối (CH₃COONa + C₆H₅ONa) và H₂O!'
+        },
+        miniTf: {
+          stem: 'Xét thí nghiệm điều chế ethyl acetate từ acetic acid và ethanol có H₂SO₄ đặc xúc tác:',
+          items: [
+            { text: 'a) H₂SO₄ đặc vừa đóng vai trò chất xúc tác vừa hút nước giúp chuyển dịch cân bằng về phía tạo ester.', ans: true, exp: 'Đúng! Hút nước làm giảm nồng độ H₂O nên cân bằng dịch sang chiều thuận.' },
+            { text: 'b) Sau phản ứng, thêm dung dịch NaOH bão hòa vào hỗn hợp để ester tách lớp nổi lên trên rõ hơn.', ans: false, exp: 'Sai! Phải dùng dung dịch NaCl bão hòa; dùng NaOH sẽ thủy phân mất ester!' },
+            { text: 'c) Ethyl acetate có nhiệt độ sôi thấp hơn acetic acid vì không tạo được liên kết hydrogen giữa các phân tử.', ans: true, exp: 'Đúng! Acetic acid tạo liên kết H rất bền nên t°sôi = 118°C, cao hơn hẳn ethyl acetate (77°C).' },
+            { text: 'd) Nếu thay ethanol bằng phenol (C₆H₅OH) thì vẫn thu được phenyl acetate với hiệu suất cao tương tự.', ans: false, exp: 'Sai! Phenol KHÔNG phản ứng ester hóa trực tiếp với carboxylic acid (phải dùng anhydride acid hoặc acyl chloride).' }
+          ]
+        }
+      },
+
+      /* -----------------------------------------------------------------------
+         CHƯƠNG 2: CARBOHYDRATE (CHUẨN 100% PDF 8 TRANG + 6 SVG TƯƠNG TÁC + 9.0+)
+         ----------------------------------------------------------------------- */
+      {
+        id: 'c2',
+        num: 'Chương 2',
+        shortTitle: 'Carbohydrate',
+        title: 'Carbohydrate (Bài 3: Glucose & Fructose • Bài 4: Saccharose & Maltose • Bài 5: Tinh bột & Cellulose)',
+        tag: 'Hữu cơ • Chuẩn 100% PDF + 6 SVG Tương tác',
+        bridge: '<strong>Cầu nối từ Hóa 11:</strong> Ôn lại phản ứng của <strong>alcohol đa chức</strong> có các nhóm <code>-OH</code> liền kề hòa tan <code>Cu(OH)<sub>2</sub></code> tạo phức xanh lam, phản ứng oxi hóa <code>-CHO</code> bằng thuốc thử Tollens/Br<sub>2</sub> và tính chất nhóm ketone.',
+        sections: [
+          {
+            id: 'c2_s1',
+            title: 'Bài 3: Glucose & Fructose (C₆H₁₂O₆ • Vòng Haworth, -OH Hemiacetal/Hemiketal, Methyl glucoside & Ứng dụng)',
+            html: `
+              <h4 class="font-black text-base text-brand-700 dark:text-brand-300 mb-2">A. GLUCOSE (C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> — M = 180)</h4>
+              <ul class="list-disc pl-5 space-y-1.5">
+                <li><strong>I. Tính chất vật lý &amp; Trạng thái tự nhiên:</strong> Chất rắn tinh thể không màu, dễ tan trong nước, có vị ngọt nhưng <strong>không ngọt bằng đường mía</strong>. Có nhiều trong quả nho chín (<em>đường nho</em>), chiếm <span class="hl-green">~30% khối lượng mật ong</span>. Trong máu người trưởng thành khỏe mạnh trước khi ăn, nồng độ glucose được duy trì trong khoảng hẹp <span class="hl-blue">80–130 mg/dL (hay 4,4–7,2 mmol/L)</span>.</li>
+                <li><strong>II. Cấu tạo phân tử:</strong> Hợp chất hữu cơ tạp chức tồn tại ở dạng mạch hở <code>CH<sub>2</sub>OH-[CHOH]<sub>4</sub>-CHO</code> (1 aldehyde + 5 alcohol) và <strong>chủ yếu ở dạng mạch vòng 6 cạnh</strong> (<code>&alpha;-glucose</code> và <code>&beta;-glucose</code>) chuyển hóa lẫn nhau qua nhóm <span class="hl-red">-OH hemiacetal ở vị trí C1</span> (có khả năng mở vòng!).</li>
+              </ul>
+
+              <div class="svg-card">
+                <div class="text-xs font-bold text-slate-600 dark:text-slate-300 mb-2 text-center">Hình 2.1: Cân bằng Mạch vòng 6 cạnh (&alpha;/&beta;-Glucose) &harr; Mạch hở &amp; Phản ứng Khóa vòng Methyl glucoside</div>
+                <svg viewBox="0 0 680 185" class="w-full max-w-2xl" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="6" y="6" width="668" height="173" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+                  <!-- Alpha-glucose -->
+                  <polygon points="36,92 64,62 124,62 152,92 124,122 64,122" fill="#eff6ff" stroke="#1e293b" stroke-width="2"/>
+                  <circle cx="124" cy="62" r="10" fill="#ffffff" stroke="#dc2626" stroke-width="1.5"/><text x="124" y="66" text-anchor="middle" font-size="9.5" font-weight="900" fill="#dc2626">O</text>
+                  <text x="62" y="48" text-anchor="middle" font-size="8.5" font-weight="800" fill="#1d4ed8">⁶CH₂OH</text>
+                  <text x="164" y="96" font-size="8.5" font-weight="800" fill="#0f172a">¹C</text>
+                  <rect x="136" y="106" width="32" height="18" rx="4" fill="#fee2e2" stroke="#dc2626" stroke-dasharray="3,2"/>
+                  <text x="152" y="119" text-anchor="middle" font-size="9" font-weight="900" fill="#dc2626">OH↓</text>
+                  <text x="94" y="152" text-anchor="middle" font-size="9.5" font-weight="900" fill="#1d4ed8">α-Glucose (-OH C1 dưới)</text>
+
+                  <text x="198" y="96" text-anchor="middle" font-size="14" font-weight="900" fill="#475569">⇌</text>
+
+                  <!-- Open chain -->
+                  <rect x="220" y="34" width="112" height="114" rx="8" fill="#fefce8" stroke="#eab308"/>
+                  <text x="276" y="54" text-anchor="middle" font-size="10" font-weight="900" fill="#dc2626">¹CHO</text>
+                  <text x="276" y="74" text-anchor="middle" font-size="9" font-weight="700" fill="#1e293b">[CHOH]₄</text>
+                  <text x="276" y="94" text-anchor="middle" font-size="9" font-weight="800" fill="#1d4ed8">⁶CH₂OH</text>
+                  <text x="276" y="122" text-anchor="middle" font-size="8.5" font-weight="800" fill="#854d0e">Mạch hở (ít)</text>
+                  <text x="276" y="138" text-anchor="middle" font-size="8" fill="#a16207">→ Tráng bạc, Br₂</text>
+
+                  <text x="354" y="96" text-anchor="middle" font-size="14" font-weight="900" fill="#475569">⇌</text>
+
+                  <!-- Beta-glucose -->
+                  <polygon points="376,92 404,62 464,62 492,92 464,122 404,122" fill="#f0fdf4" stroke="#1e293b" stroke-width="2"/>
+                  <circle cx="464" cy="62" r="10" fill="#ffffff" stroke="#dc2626" stroke-width="1.5"/><text x="464" y="66" text-anchor="middle" font-size="9.5" font-weight="900" fill="#dc2626">O</text>
+                  <text x="402" y="48" text-anchor="middle" font-size="8.5" font-weight="800" fill="#15803d">⁶CH₂OH</text>
+                  <rect x="476" y="62" width="32" height="18" rx="4" fill="#fee2e2" stroke="#dc2626" stroke-dasharray="3,2"/>
+                  <text x="492" y="75" text-anchor="middle" font-size="9" font-weight="900" fill="#dc2626">OH↑</text>
+                  <text x="434" y="152" text-anchor="middle" font-size="9.5" font-weight="900" fill="#15803d">β-Glucose (-OH C1 trên)</text>
+
+                  <!-- Methyl glucoside lock -->
+                  <rect x="520" y="28" width="144" height="132" rx="10" fill="#faf5ff" stroke="#a855f7"/>
+                  <text x="592" y="48" text-anchor="middle" font-size="9.2" font-weight="900" fill="#6b21a8">+ CH₃OH / HCl(g)</text>
+                  <text x="592" y="68" text-anchor="middle" font-size="9" font-weight="800" fill="#7e22ce">-OH(C1) → -OCH₃</text>
+                  <text x="592" y="88" text-anchor="middle" font-size="8.5" font-weight="700" fill="#4c1d95">Hỗn hợp methyl α &amp; β</text>
+                  <text x="592" y="102" text-anchor="middle" font-size="8.5" font-weight="700" fill="#4c1d95">glucoside (+ H₂O)</text>
+                  <text x="592" y="128" text-anchor="middle" font-size="8.5" font-weight="900" fill="#dc2626">🔒 KHÓA VÒNG:</text>
+                  <text x="592" y="143" text-anchor="middle" font-size="8" font-weight="800" fill="#991b1b">KO mở vòng được nữa!</text>
+                </svg>
+                <div class="svg-hotspot-bar">
+                  <button type="button" class="svg-hotspot-btn" onclick="showSvgTip('tip-glu', 'Bản chất nhóm -OH Hemiacetal (C1)', 'Chính nhóm -OH ở C1 (nối trực tiếp với C đã gắn nguyên tử O vòng) giúp mạch vòng mở ra tạo nhóm -CHO! Khi chuyển thành -OCH₃ (methyl glucoside), vòng bị khóa cứng không còn tráng bạc được nữa!')">🔑 Nhóm -OH Hemiacetal</button>
+                  <button type="button" class="svg-hotspot-btn" onclick="showSvgTip('tip-glu', 'Lưu ý sản phẩm Methyl glucoside (Hay gài Đúng/Sai)', 'Cho α-glucose (hoặc β-glucose) tác dụng CH₃OH/HCl(g) luôn thu được HỖN HỢP cả 2 đồng phân methyl α-glucoside và methyl β-glucoside (không phải chỉ 1 chất duy nhất)!')">⚠️ Hỗn hợp α &amp; β-glucoside</button>
+                </div>
+                <div id="tip-glu" class="svg-tip-box hidden"></div>
+              </div>
+
+              <div class="eq-box">
+                1. <strong>Polyalcohol:</strong> 2C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> + Cu(OH)<sub>2</sub> &rarr; <strong>(C<sub>6</sub>H<sub>11</sub>O<sub>6</sub>)<sub>2</sub>Cu (xanh lam)</strong> + 2H<sub>2</sub>O<br>
+                2. <strong>Aldehyde:</strong><br>
+                &nbsp;&nbsp;&bull; <em>Tollens (đun nhẹ):</em> + 2[Ag(NH<sub>3</sub>)<sub>2</sub>]OH &rarr; CH<sub>2</sub>OH[CHOH]<sub>4</sub>COONH<sub>4</sub> (<em>ammonium gluconate</em>) + <strong>2Ag&darr;</strong> + 3NH<sub>3</sub> + H<sub>2</sub>O<br>
+                &nbsp;&nbsp;&bull; <em>Cu(OH)<sub>2</sub>/NaOH (t&deg;):</em> + 2Cu(OH)<sub>2</sub> + NaOH &rarr; CH<sub>2</sub>OH[CHOH]<sub>4</sub>COONa + <strong>Cu<sub>2</sub>O&darr; (đỏ gạch)</strong> + 3H<sub>2</sub>O<br>
+                &nbsp;&nbsp;&bull; <em>Nước Br<sub>2</sub> (nhận biết Glucose với Fructose):</em> + Br<sub>2</sub> + H<sub>2</sub>O &rarr; CH<sub>2</sub>OH[CHOH]<sub>4</sub>COOH (<em>gluconic acid</em>) + 2HBr<br>
+                &nbsp;&nbsp;&bull; <em>Khử bằng H<sub>2</sub> (Ni, t&deg;):</em> C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> + H<sub>2</sub> &rarr; <strong>C<sub>6</sub>H<sub>14</sub>O<sub>6</sub> (Sorbitol, M = 182)</strong><br>
+                3. <strong>Lên men:</strong> Rượu: <code>C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> &rarr; 2C<sub>2</sub>H<sub>5</sub>OH + 2CO<sub>2</sub>&uarr;</code> &bull; Lactic: <code>C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> &rarr; 2CH<sub>3</sub>-CH(OH)-COOH</code>
+              </div>
+
+              <h4 class="font-black text-base text-purple-700 dark:text-purple-300 mt-4 mb-2">B. FRUCTOSE (C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> — M = 180) &amp; ỨNG DỤNG</h4>
+              <ul class="list-disc pl-5 space-y-1.5">
+                <li><strong>Tính chất &amp; Cấu tạo:</strong> Ngọt hơn đường mía; chiếm <span class="hl-green">~40% khối lượng mật ong</span> (vị ngọt sắc). Mạch hở <code>CH<sub>2</sub>OH-[CHOH]<sub>3</sub>-CO-CH<sub>2</sub>OH</code> (1 ketone + 5 alcohol); trong dung dịch chủ yếu ở dạng <strong>vòng 5 cạnh (&alpha;/&beta;-fructose)</strong> với nhóm <span class="hl-red">-OH hemiketal ở C2</span>.</li>
+                <li><strong>Chuyển hóa trong kiềm (<code>Fructose &harr; Glucose</code>):</strong> Hòa tan Cu(OH)<sub>2</sub> xanh lam; + H<sub>2</sub> &rarr; Sorbitol; <strong>tráng bạc (2Ag) &amp; tạo Cu<sub>2</sub>O đỏ gạch</strong> trong kiềm; nhưng <span class="hl-red">KHÔNG làm mất màu nước Br<sub>2</sub></span>!</li>
+                <li class="verbose-block"><strong>Ứng dụng thực tế (Chuẩn PDF):</strong> <em>Glucose:</em> hấp thụ trực tiếp vào máu, pha <strong>dịch truyền tĩnh mạch 5%</strong>, thuốc tăng lực, tráng gương/ruột phích, sản xuất <strong>vitamin C</strong>, nuôi cấy vi sinh vật sản xuất bột ngọt/kháng sinh, lên men ethanol. <em>Fructose:</em> sản xuất siro, kẹo, mứt, nước trái cây đóng hộp.</li>
+              </ul>
+            `
+          },
+          {
+            id: 'c2_s2',
+            title: 'Bài 4: Saccharose & Maltose (C₁₂H₂₂O₁₁ • Độ ngọt, α-1,2 vs α-1,4, Maltose mở vòng & Tẩy màu SO₂)',
+            html: `
+              <ul class="list-disc pl-5 space-y-1.5">
+                <li><strong>Đồng phân <code>C<sub>12</sub>H<sub>22</sub>O<sub>11</sub></code> (M = 342) &amp; Thứ tự Độ ngọt (Hay hỏi!):</strong> <span class="hl-yellow">Maltose &lt; Glucose &lt; Saccharose &lt; Fructose</span>!</li>
+                <li><strong>Saccharose (đường mía, củ cải đường, hoa thốt nốt):</strong> Độ tan tăng nhanh theo nhiệt độ. Tạo bởi 1 gốc <strong>&alpha;-glucose (C1)</strong> nối 1 gốc <strong>&beta;-fructose (C2)</strong> qua liên kết <span class="hl-red">&alpha;-1,2-glycoside</span> &rarr; <strong>CHỈ có mạch vòng</strong> (không còn -OH hemiacetal/hemiketal &rarr; không mở vòng, không tráng bạc!). Hòa tan Cu(OH)<sub>2</sub> tạo dd xanh lam; thủy phân (H<sup>+</sup>/enzyme) tạo <strong>1 &alpha;-glucose + 1 &beta;-fructose</strong>. <em>Sản xuất:</em> dùng khí <span class="hl-blue">SO<sub>2</sub> để tẩy màu</span> dung dịch đường mía.</li>
+                <li><strong>Maltose (đường mạch nha, ngũ cốc nảy mầm):</strong> Tạo bởi <strong>2 gốc &alpha;-glucose</strong> qua liên kết <span class="hl-blue">&alpha;-1,4-glycoside</span>. Ở tinh thể dạng vòng, nhưng trong dung dịch <strong>CÒN 1 nhóm -OH hemiacetal tự do ở C1</strong> nên mở vòng tạo <code>-CHO</code> &rarr; có tính khử (tráng bạc 2Ag, tạo Cu<sub>2</sub>O đỏ gạch, mất màu Br<sub>2</sub>)! Thủy phân tạo <strong>2 &alpha;-glucose</strong>. Điều chế bằng thủy phân tinh bột nhờ <em>enzyme amylase</em>.</li>
+              </ul>
+
+              <div class="svg-card">
+                <div class="text-xs font-bold text-slate-600 dark:text-slate-300 mb-2 text-center">Hình 2.2: Đối chiếu Cấu tạo Saccharose (&alpha;-1,2 khóa vòng) vs Maltose (&alpha;-1,4 còn nhóm -OH C1 mở vòng ra -CHO)</div>
+                <svg viewBox="0 0 680 165" class="w-full max-w-2xl" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="6" y="6" width="668" height="153" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+                  <!-- Saccharose -->
+                  <text x="165" y="25" text-anchor="middle" font-size="10.5" font-weight="900" fill="#dc2626">1. SACCHAROSE (α-1,2-glycoside)</text>
+                  <polygon points="34,86 58,60 112,60 136,86 112,112 58,112" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+                  <text x="85" y="90" text-anchor="middle" font-size="9" font-weight="900" fill="#1d4ed8">α-Glu (C1)</text>
+                  <line x1="136" y1="86" x2="160" y2="98" stroke="#dc2626" stroke-width="2.2"/>
+                  <circle cx="168" cy="100" r="10" fill="#fee2e2" stroke="#dc2626"/><text x="168" y="104" text-anchor="middle" font-size="9" font-weight="900" fill="#dc2626">O</text>
+                  <line x1="176" y1="98" x2="200" y2="86" stroke="#dc2626" stroke-width="2.2"/>
+                  <polygon points="200,86 244,58 288,86 272,114 216,114" fill="#faf5ff" stroke="#7c3aed" stroke-width="2"/>
+                  <text x="244" y="92" text-anchor="middle" font-size="8.8" font-weight="900" fill="#6b21a8">β-Fru (C2)</text>
+                  <text x="165" y="142" text-anchor="middle" font-size="9" font-weight="800" fill="#dc2626">🔒 Khóa cả C1 &amp; C2 → KO mở vòng, KO tráng bạc!</text>
+
+                  <line x1="330" y1="18" x2="330" y2="148" stroke="#cbd5e1" stroke-dasharray="4,4"/>
+
+                  <!-- Maltose -->
+                  <text x="504" y="25" text-anchor="middle" font-size="10.5" font-weight="900" fill="#15803d">2. MALTOSE (α-1,4-glycoside — Mở vòng được!)</text>
+                  <polygon points="354,86 376,60 426,60 448,86 426,112 376,112" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+                  <text x="401" y="90" text-anchor="middle" font-size="9" font-weight="900" fill="#1d4ed8">α-Glu (C1)</text>
+                  <line x1="448" y1="86" x2="470" y2="98" stroke="#16a34a" stroke-width="2.2"/>
+                  <circle cx="478" cy="100" r="10" fill="#dcfce7" stroke="#16a34a"/><text x="478" y="104" text-anchor="middle" font-size="9" font-weight="900" fill="#15803d">O</text>
+                  <line x1="486" y1="98" x2="508" y2="86" stroke="#16a34a" stroke-width="2.2"/>
+                  <polygon points="508,86 530,60 580,60 602,86 580,112 530,112" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+                  <text x="555" y="90" text-anchor="middle" font-size="8.8" font-weight="900" fill="#15803d">(C4) α-Glu</text>
+                  <rect x="606" y="74" width="54" height="24" rx="5" fill="#fef08a" stroke="#ca8a04"/>
+                  <text x="633" y="90" text-anchor="middle" font-size="8.5" font-weight="900" fill="#854d0e">-OH → -CHO</text>
+                  <text x="504" y="142" text-anchor="middle" font-size="9" font-weight="800" fill="#15803d">🔓 Còn -OH hemiacetal tự do → Mở vòng, Tráng bạc, Mất màu Br₂!</text>
+                </svg>
+                <div class="svg-hotspot-bar">
+                  <button type="button" class="svg-hotspot-btn" onclick="showSvgTip('tip-disac', 'Ứng dụng Saccharose & Maltose (Chuẩn PDF)', 'Saccharose: bánh kẹo, nước giải khát, dược phẩm, tráng gương/ruột phích (sau khi thủy phân!), sản xuất ethanol & acetic acid. Maltose: sản xuất bánh kẹo và sản xuất BIA!')">🍺 Ứng dụng Saccharose &amp; Maltose</button>
+                </div>
+                <div id="tip-disac" class="svg-tip-box hidden"></div>
+              </div>
+            `
+          },
+          {
+            id: 'c2_s3',
+            title: 'Bài 5: Tinh bột & Cellulose ((C₆H₁₀O₅)ₙ • Amylose/Amylopectin, Thí nghiệm I₂, Chuyển hóa ở Cây/Người & Schweizer)',
+            html: `
+              <div class="trap-box text-xs sm:text-sm mb-3">
+                <strong>⚠️ 2 CÂU BẪY CHẾT NGƯỜI PHẢI NHỚ NGAY ĐẦU BÀI 5:</strong><br>
+                1. Tinh bột và Cellulose <span class="hl-red">KHÔNG phải đồng phân của nhau</span> vì trị số mắt xích <code>n</code> khác nhau!<br>
+                2. Chỉ Cellulose được viết là <code>[C<sub>6</sub>H<sub>7</sub>O<sub>2</sub>(OH)<sub>3</sub>]<sub>n</sub></code>; <span class="hl-red">Tinh bột KHÔNG ĐƯỢC viết dạng này!</span>
+              </div>
+              <ul class="list-disc pl-5 space-y-1.5">
+                <li><strong>A. Tinh bột — Hỗn hợp của Amylose (20–30%) &amp; Amylopectin (70–80%):</strong> Bột vô định hình màu trắng, không tan nước lạnh; trong nước nóng <span class="hl-blue">&ge; 65&deg;C</span> trương phồng tạo <strong>hồ tinh bột</strong>.
+                  <br>&bull; <em>Amylose:</em> Mạch không nhánh, xoắn lò xo (liên kết <code>&alpha;-1,4-glycoside</code>), tan được trong nước, nhiều hơn mức thường trong <strong>gạo tẻ</strong>.
+                  <br>&bull; <em>Amylopectin:</em> Mạch phân nhánh (<code>&alpha;-1,4</code> và <code>&alpha;-1,6-glycoside</code>), không tan nước lạnh, tạo hồ tinh bột, chiếm rất nhiều trong <strong>gạo nếp</strong> (nên xôi dẻo dính!).
+                  <br>&bull; <em>Thủy phân:</em> Qua các giai đoạn trung gian <strong>dextrin <code>(C<sub>6</sub>H<sub>10</sub>O<sub>5</sub>)<sub>x</sub></code></strong> và <strong>maltose</strong> &rarr; cuối cùng thu <strong>&alpha;-glucose</strong>.
+                  <br>&bull; <em>Thí nghiệm với I<sub>2</sub> (3 bước):</em> Nhỏ I<sub>2</sub> vào hồ tinh bột &rarr; <span class="hl-blue">xanh tím</span> (xoắn hấp phụ I<sub>2</sub>); đun nóng &rarr; <strong>mất màu</strong> (mạch duỗi ra); để nguội &rarr; <strong>xanh tím trở lại</strong>! <em>Thực tế:</em> Mặt cắt <strong>chuối xanh/khoai lang</strong> hóa xanh tím, còn <strong>chuối chín KHÔNG đổi màu</strong> (vì tinh bột đã chuyển thành glucose!).
+                  <br>&bull; <em>Chuyển hóa sinh học (PDF Trang 7):</em> Trong cây xanh (quang hợp có chlorophyll: <code>6nCO<sub>2</sub> + 5nH<sub>2</sub>O &rarr; (C<sub>6</sub>H<sub>10</sub>O<sub>5</sub>)<sub>n</sub> + 6nO<sub>2</sub></code>). Trong cơ thể người: nhai nước bọt (<strong>&alpha;-amylase</strong>) &rarr; dextrin &rarr; maltose &rarr; ruột non thành glucose &rarr; vào máu/tế bào oxi hóa sinh năng lượng; glucose dư dự trữ dạng <span class="hl-purple">glycogen</span> ở <strong>gan và cơ</strong>!
+                </li>
+                <li><strong>B. Cellulose (<code>[C<sub>6</sub>H<sub>7</sub>O<sub>2</sub>(OH)<sub>3</sub>]<sub>n</sub></code>):</strong> Chất rắn dạng sợi màu trắng (50% gỗ khô, ~90% sợi bông), không tan nước/ether/benzene, <strong>tan trong nước Schweizer <code>[Cu(NH<sub>3</sub>)<sub>4</sub>](OH)<sub>2</sub></code></strong>. Cấu tạo từ các gốc <strong>&beta;-glucose</strong> nối bằng liên kết <span class="hl-green">&beta;-1,4-glycoside</span> mạch kéo dài không nhánh, không xoắn.
+                  <br>&bull; <em>Thủy phân:</em> Xúc tác H<sup>+</sup>, t&deg; hoặc <em>enzyme cellulase</em> (dạ dày động vật ăn cỏ) &rarr; <strong>&beta;-glucose</strong>.
+                  <br>&bull; <em>Phản ứng với HNO<sub>3</sub> đặc (H<sub>2</sub>SO<sub>4</sub> đặc, t&deg;):</em> Tùy điều kiện thế 2 hay 3 nhóm <code>-OH</code> tạo <strong>cellulose dinitrate</strong> <code>[C<sub>6</sub>H<sub>7</sub>O<sub>2</sub>(OH)(ONO<sub>2</sub>)<sub>2</sub>]<sub>n</sub></code> hoặc <strong>cellulose trinitrate</strong> <code>[C<sub>6</sub>H<sub>7</sub>O<sub>2</sub>(ONO<sub>2</sub>)<sub>3</sub>]<sub>n</sub></code> (<code>M = 297</code>, thuốc súng không khói!).
+                </li>
+              </ul>
+              <div class="svg-card">
+                <div class="text-xs font-bold text-slate-600 dark:text-slate-300 mb-2 text-center">Hình 2.3: Trực quan Liên kết &alpha;-1,6 Phân nhánh của Amylopectin vs Chuỗi thẳng &beta;-1,4 của Cellulose</div>
+                <svg viewBox="0 0 680 155" class="w-full max-w-2xl" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="6" y="6" width="668" height="143" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+                  <text x="165" y="24" text-anchor="middle" font-size="10" font-weight="900" fill="#1d4ed8">Amylopectin (Phân nhánh α-1,4 &amp; α-1,6)</text>
+                  <rect x="30" y="96" width="66" height="28" rx="6" fill="#dbeafe" stroke="#2563eb"/><text x="63" y="114" text-anchor="middle" font-size="9" font-weight="800" fill="#1e40af">α-Glu</text>
+                  <line x1="96" y1="110" x2="128" y2="110" stroke="#2563eb" stroke-width="2"/><text x="112" y="105" text-anchor="middle" font-size="7.5" font-weight="800" fill="#2563eb">α-1,4</text>
+                  <rect x="128" y="96" width="66" height="28" rx="6" fill="#dbeafe" stroke="#2563eb"/><text x="161" y="114" text-anchor="middle" font-size="9" font-weight="800" fill="#1e40af">α-Glu</text>
+                  <line x1="194" y1="110" x2="226" y2="110" stroke="#2563eb" stroke-width="2"/>
+                  <rect x="226" y="96" width="66" height="28" rx="6" fill="#dbeafe" stroke="#2563eb"/><text x="259" y="114" text-anchor="middle" font-size="9" font-weight="800" fill="#1e40af">α-Glu</text>
+                  <line x1="161" y1="96" x2="161" y2="68" stroke="#dc2626" stroke-width="2.5"/><text x="192" y="84" font-size="8" font-weight="900" fill="#dc2626">α-1,6 (Nhánh!)</text>
+                  <rect x="128" y="40" width="66" height="28" rx="6" fill="#fee2e2" stroke="#dc2626"/><text x="161" y="58" text-anchor="middle" font-size="9" font-weight="800" fill="#991b1b">α-Glu</text>
+
+                  <line x1="330" y1="18" x2="330" y2="136" stroke="#cbd5e1" stroke-dasharray="4,4"/>
+                  <text x="504" y="24" text-anchor="middle" font-size="10" font-weight="900" fill="#15803d">Cellulose (Chuỗi thẳng β-1,4 — Tạo sợi bền)</text>
+                  <rect x="352" y="64" width="66" height="32" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/><text x="385" y="84" text-anchor="middle" font-size="9" font-weight="900" fill="#166534">β-Glu</text>
+                  <line x1="418" y1="80" x2="454" y2="80" stroke="#16a34a" stroke-width="2.4"/><text x="436" y="72" text-anchor="middle" font-size="7.8" font-weight="900" fill="#15803d">β-1,4</text>
+                  <rect x="454" y="64" width="66" height="32" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/><text x="487" y="84" text-anchor="middle" font-size="9" font-weight="900" fill="#166534">β-Glu</text>
+                  <line x1="520" y1="80" x2="556" y2="80" stroke="#16a34a" stroke-width="2.4"/><text x="538" y="72" text-anchor="middle" font-size="7.8" font-weight="900" fill="#15803d">β-1,4</text>
+                  <rect x="556" y="64" width="66" height="32" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/><text x="589" y="84" text-anchor="middle" font-size="9" font-weight="900" fill="#166534">β-Glu</text>
+                  <text x="504" y="122" text-anchor="middle" font-size="8.8" font-weight="800" fill="#166534">Nhiều mạch thẳng xếp bó song song nhờ liên kết H → Sợi cellulose siêu bền!</text>
+                </svg>
+              </div>
+            `
+          },
+          {
+            id: 'c2_s4',
+            title: '4. Tổng ôn 9.0+: Ma trận So sánh 6 Carbohydrate, Thí nghiệm Thủy phân 4 bước & Toán Flexio (E5/E10)',
+            html: `
+              <div class="overflow-x-auto">
+                <table class="w-full text-xs border-collapse text-center">
+                  <thead><tr class="bg-slate-100 dark:bg-slate-800"><th class="p-2 border border-slate-200 dark:border-slate-700 text-left">Phản ứng / Tính chất</th><th class="p-2 border border-slate-200 dark:border-slate-700">Glucose</th><th class="p-2 border border-slate-200 dark:border-slate-700">Fructose</th><th class="p-2 border border-slate-200 dark:border-slate-700">Saccharose</th><th class="p-2 border border-slate-200 dark:border-slate-700">Maltose</th><th class="p-2 border border-slate-200 dark:border-slate-700">Tinh bột</th><th class="p-2 border border-slate-200 dark:border-slate-700">Cellulose</th></tr></thead>
+                  <tbody>
+                    <tr><td class="p-2 border border-slate-200 dark:border-slate-700 text-left font-bold">Cu(OH)<sub>2</sub> (25&deg;C)</td><td class="p-2 border border-slate-200 dark:border-slate-700 text-blue-600 font-bold">Xanh lam</td><td class="p-2 border border-slate-200 dark:border-slate-700 text-blue-600 font-bold">Xanh lam</td><td class="p-2 border border-slate-200 dark:border-slate-700 text-blue-600 font-bold">Xanh lam</td><td class="p-2 border border-slate-200 dark:border-slate-700 text-blue-600 font-bold">Xanh lam</td><td class="p-2 border border-slate-200 dark:border-slate-700">✕</td><td class="p-2 border border-slate-200 dark:border-slate-700">✕ (Schweizer)</td></tr>
+                    <tr><td class="p-2 border border-slate-200 dark:border-slate-700 text-left font-bold">Tollens (2Ag) / Cu<sub>2</sub>O</td><td class="p-2 border border-slate-200 dark:border-slate-700 text-emerald-600 font-bold">✓</td><td class="p-2 border border-slate-200 dark:border-slate-700 text-emerald-600 font-bold">✓ (kiềm)</td><td class="p-2 border border-slate-200 dark:border-slate-700 text-rose-600 font-bold">✕</td><td class="p-2 border border-slate-200 dark:border-slate-700 text-emerald-600 font-bold">✓</td><td class="p-2 border border-slate-200 dark:border-slate-700">✕</td><td class="p-2 border border-slate-200 dark:border-slate-700">✕</td></tr>
+                    <tr><td class="p-2 border border-slate-200 dark:border-slate-700 text-left font-bold">Mất màu nước Br<sub>2</sub></td><td class="p-2 border border-slate-200 dark:border-slate-700 text-emerald-600 font-bold">✓</td><td class="p-2 border border-slate-200 dark:border-slate-700 text-rose-600 font-bold">✕</td><td class="p-2 border border-slate-200 dark:border-slate-700">✕</td><td class="p-2 border border-slate-200 dark:border-slate-700 text-emerald-600 font-bold">✓</td><td class="p-2 border border-slate-200 dark:border-slate-700">✕</td><td class="p-2 border border-slate-200 dark:border-slate-700">✕</td></tr>
+                    <tr><td class="p-2 border border-slate-200 dark:border-slate-700 text-left font-bold">Thủy phân (H<sup>+</sup>)</td><td class="p-2 border border-slate-200 dark:border-slate-700">✕</td><td class="p-2 border border-slate-200 dark:border-slate-700">✕</td><td class="p-2 border border-slate-200 dark:border-slate-700">✓ (Glu+Fru)</td><td class="p-2 border border-slate-200 dark:border-slate-700">✓ (2Glu)</td><td class="p-2 border border-slate-200 dark:border-slate-700">✓ (nGlu)</td><td class="p-2 border border-slate-200 dark:border-slate-700">✓ (nGlu)</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="flexio-box text-xs sm:text-sm">
+                <strong>🧮 Mẹo Bấm Hiệu suất Đa giai đoạn ("Phải NHÂN – Trái CHIA") &amp; Xăng sinh học E5/E10:</strong><br>
+                &bull; <code>Tinh bột (162) &rarr; Glucose (180) &rarr; 2C<sub>2</sub>H<sub>5</sub>OH (2&times;46)</code>. Tìm sản phẩm (bên PHẢI) &rarr; <strong>nhân H%</strong>; tìm nguyên liệu (bên TRÁI) &rarr; <strong>chia H%</strong>!<br>
+                &bull; <strong>Xăng E5</strong> chứa 5% thể tích ethanol khan + 95% xăng truyền thống; khối lượng riêng <code>D<sub>ethanol</sub> = 0,8 g/mL</code> &rarr; <code>m = V &middot; D</code>.
+              </div>
+            `
+          }
+        ],
+        chainId: 'carb_chain',
+        miniMcq: {
+          q: 'Thứ tự tăng dần độ ngọt của 4 loại đường phổ biến trong tự nhiên là:',
+          opts: ['Glucose < Maltose < Saccharose < Fructose', 'Maltose < Glucose < Saccharose < Fructose', 'Maltose < Saccharose < Glucose < Fructose', 'Fructose < Saccharose < Glucose < Maltose'],
+          ans: 1,
+          exp: 'Thứ tự độ ngọt tăng dần chuẩn tài liệu: Maltose < Glucose < Saccharose < Fructose (Fructose ngọt nhất, tạo vị ngọt sắc của mật ong).'
+        },
+        miniTf: {
+          stem: 'Xét các kiến thức về cấu tạo, thí nghiệm và chuyển hóa Carbohydrate (Chuẩn PDF & GDPT 2018):',
+          items: [
+            { text: 'a) Cho glucose tác dụng với CH₃OH (xúc tác HCl khí) thu được hỗn hợp methyl α-glucoside và methyl β-glucoside không còn khả năng mở vòng.', ans: true, exp: 'Đúng! Nhóm -OH hemiacetal ở C1 chuyển thành -OCH₃ làm khóa vòng hoàn toàn.' },
+            { text: 'b) Tinh bột và cellulose có cùng công thức (C₆H₁₀O₅)ₙ nên chúng là đồng phân cấu tạo của nhau.', ans: false, exp: 'Sai! Trị số mắt xích n của tinh bột và cellulose khác nhau nên KHÔNG phải đồng phân!' },
+            { text: 'c) Nhỏ dung dịch I₂ vào mặt cắt quả chuối chín sẽ thấy xuất hiện màu xanh tím đậm hơn so với mặt cắt quả chuối xanh.', ans: false, exp: 'Sai! Chuối xanh giàu tinh bột nên hóa xanh tím; chuối chín tinh bột đã chuyển thành glucose nên KHÔNG hóa xanh tím.' },
+            { text: 'd) Trong cơ thể người, lượng glucose dư thừa được chuyển hóa thành glycogen và dự trữ chủ yếu ở gan và cơ.', ans: true, exp: 'Đúng! Khi cơ thể thiếu dinh dưỡng, glycogen lại thủy phân cung cấp glucose cho máu.' }
+          ]
+        }
+      },
+
       /* -----------------------------------------------------------------------
          CHƯƠNG 3: HỢP CHẤT CHỨA NITROGEN (NÂNG CẤP CHUẨN 100% PDF 17 TRANG + 4 SVG + 9.0+)
          ----------------------------------------------------------------------- */
@@ -1337,200 +1756,404 @@
       },
 
       /* -----------------------------------------------------------------------
-         CHƯƠNG 4: POLYMER & VẬT LIỆU POLYMER
+         CHƯƠNG 4: POLYMER (NÂNG CẤP CHUẨN 100% PDF 12 TRANG + 3 SVG TƯƠNG TÁC + 9.0+)
          ----------------------------------------------------------------------- */
       {
         id: 'c4',
         num: 'Chương 4',
         shortTitle: 'Polymer & Vật liệu',
-        title: 'Polymer & Vật liệu Polymer (Chất dẻo, Tơ, Cao su, Keo dán)',
-        tag: 'Hữu cơ • Gỡ điểm Lý thuyết + Mã nhựa',
-        bridge: '<strong>Cầu nối từ Hóa 11:</strong> Nhớ phản ứng trùng hợp alkene/alkadiene liên hợp (buta-1,3-diene, isoprene, styrene) và phản ứng tạo ester/amide từ các hợp chất đa chức.',
+        title: 'Polymer (Bài 9: Đại cương • Bài 10: Chất dẻo & Composite • Bài 11: Tơ – Cao su – Keo dán)',
+        tag: 'Hữu cơ • Chuẩn 100% PDF + 3 SVG Tương tác',
+        bridge: '<strong>Cầu nối từ Hóa 11 &amp; Chương 1–3:</strong> Ôn lại phản ứng trùng hợp alkene/alkadiene liên hợp (buta-1,3-diene, isoprene, styrene), phản ứng tạo ester (<code>-COO-</code>) của Chương 1, liên kết amide (<code>-CO-NH-</code>) của Chương 3 và cấu trúc cellulose của Chương 2.',
         sections: [
+          /* === BÀI 9: ĐẠI CƯƠNG VỀ POLYMER === */
           {
             id: 'c4_s1',
-            title: '1. Phân loại Polymer, Trùng hợp vs Trùng ngưng & Cấu trúc mạch',
+            title: 'Bài 9: Đại cương về Polymer (Danh pháp, 3 Phân loại, Nhiệt dẻo/Nhiệt rắn, 3 Nhóm Phản ứng & Khâu mạch SVG)',
             html: `
-              <div class="formula-strip">
-                <div class="formula-chip">
-                  <div class="font-extrabold text-blue-600 dark:text-blue-400 text-xs">Phản ứng Trùng hợp (Addition)</div>
-                  <div class="text-xs mt-1">Monomer có <strong>liên kết bội (C=C)</strong> hoặc <strong>vòng kém bền</strong> (caprolactam). Không tách phân tử nhỏ &rArr; <code>M<sub>polymer</sub> = n &middot; M<sub>monomer</sub></code>.</div>
-                </div>
-                <div class="formula-chip">
-                  <div class="font-extrabold text-purple-600 dark:text-purple-400 text-xs">Phản ứng Trùng ngưng (Condensation)</div>
-                  <div class="text-xs mt-1">Monomer có <strong>&ge; 2 nhóm chức</strong> phản ứng được với nhau (-OH, -COOH, -NH<sub>2</sub>), <strong>giải phóng H<sub>2</sub>O</strong> (tơ nylon-6,6; PET; nhựa PPF).</div>
-                </div>
-              </div>
-              <ul class="list-disc pl-5 space-y-1.5 mt-2">
-                <li><strong>3 dạng cấu trúc mạch (Rất hay hỏi ghép cặp):</strong>
-                  <br>&bull; <em>Mạch không phân nhánh:</em> PE, PP, PVC, PS, cellulose, amylose, tơ nylon.
-                  <br>&bull; <em>Mạch phân nhánh:</em> <span class="hl-yellow">Amylopectin, glycogen</span>.
-                  <br>&bull; <em>Mạng không gian (rất bền nhiệt, không nóng chảy):</em> <span class="hl-red">Cao su lưu hóa (cầu nối -S-S-), nhựa bakelite (phenol-formaldehyde)</span>.
+              <h4 class="font-black text-base text-brand-700 dark:text-brand-300 mb-2">I. KHÁI NIỆM – DANH PHÁP – PHÂN LOẠI – CẤU TRÚC</h4>
+              <ul class="list-disc pl-5 space-y-1.5">
+                <li><strong>1. Khái niệm:</strong> <strong>Polymer</strong> là hợp chất có phân tử khối lớn do nhiều đơn vị nhỏ (<strong>mắt xích</strong>) liên kết tạo nên. <strong>Monomer</strong> (nghĩa là <em>"phần"</em>) là phân tử nhỏ phản ứng tạo polymer.<br>
+                  <em>VD:</em> Polyethylene <code>(-CH<sub>2</sub>-CH<sub>2</sub>-)<sub>n</sub></code> (monomer <code>CH<sub>2</sub>=CH<sub>2</sub></code>); Capron <code>(-NH-[CH<sub>2</sub>]<sub>5</sub>-CO-)<sub>n</sub></code> (monomer <code>H<sub>2</sub>N-[CH<sub>2</sub>]<sub>5</sub>-COOH</code> hoặc caprolactam).</li>
+                <li><strong>2. Quy tắc Danh pháp chuẩn GDPT 2018 (Chú ý dấu ngoặc đơn!):</strong>
+                  <br>&bull; <code>Poly + tên monomer</code> (khi tên monomer có <strong>1 cụm từ</strong>): <em>Polyethylene (PE), Polystyrene (PS)</em>.
+                  <br>&bull; <span class="hl-blue">Poly + (tên monomer)</span> (thêm <strong>dấu ngoặc đơn</strong> khi tên monomer có <strong>&ge; 2 cụm từ</strong> hoặc tạo từ <strong>&ge; 2 loại monomer</strong>): <em>Poly(vinyl chloride) (PVC), Poly(phenol formaldehyde) (PPF)</em>.
+                  <br>&bull; <em>Tên riêng thông thường:</em> <code>(-CF<sub>2</sub>-CF<sub>2</sub>-)<sub>n</sub></code> (<strong>teflon</strong>), <code>(C<sub>6</sub>H<sub>10</sub>O<sub>5</sub>)<sub>n</sub></code> (cellulose), <code>(-NH-[CH<sub>2</sub>]<sub>5</sub>-CO-)<sub>n</sub></code> (capron).
                 </li>
-                <li><span class="hl-red">BẪY KINH ĐIỂN:</span> <strong>Tơ capron (nylon-6)</strong> là chất duy nhất điều chế được bằng <strong>CẢ trùng hợp</strong> (mở vòng caprolactam) <strong>LẪN trùng ngưng</strong> (&varepsilon;-aminocaproic acid)!</li>
-                <li><strong>Phản ứng đặc biệt của Polymer:</strong>
-                  <br>&bull; <em>Cắt mạch:</em> Thủy phân tinh bột/cellulose/nylon/protein; nhiệt phân PS tạo lại styrene (depolymer hóa).
-                  <br>&bull; <em>Tăng mạch:</em> Lưu hóa cao su (thêm S tạo cầu nối disulfide -S-S-).
-                  <br>&bull; <em>Giữ nguyên mạch:</em> Thủy phân PVAc (poly(vinyl acetate)) trong NaOH tạo PVA (poly(vinyl alcohol)).
+                <li><strong>3. Phân loại theo Nguồn gốc (3 loại — Đầy đủ danh sách PDF):</strong>
+                  <div class="formula-strip">
+                    <div class="formula-chip text-xs">
+                      <div class="font-extrabold text-emerald-600 mb-1">1. Polymer THIÊN NHIÊN</div>
+                      <div>Có sẵn trong tự nhiên: cao su thiên nhiên, tinh bột (amylose, amylopectin), cellulose, peptide, protein, bông, len, tơ tằm, tơ nhện, keo hồ tinh bột...</div>
+                    </div>
+                    <div class="formula-chip text-xs">
+                      <div class="font-extrabold text-amber-600 mb-1">2. Polymer BÁN TỔNG HỢP (Nhân tạo)</div>
+                      <div>Từ thiên nhiên chế biến hóa học thêm: <span class="hl-yellow">Tơ viscose, tơ cellulose acetate, cellulose trinitrate, cao su lưu hóa!</span></div>
+                    </div>
+                    <div class="formula-chip text-xs">
+                      <div class="font-extrabold text-blue-600 mb-1">3. Polymer TỔNG HỢP (2 nhóm)</div>
+                      <div>&bull; <strong>Trùng hợp:</strong> PE, PVC, PVA, PS, PP, buna, buna-S, buna-N, isoprene, chloroprene, tơ nitron (olon), teflon, capron (từ caprolactam).<br>&bull; <strong>Trùng ngưng:</strong> capron (từ &varepsilon;-aminocaproic acid), nylon-7, nylon-6,6, PPF, tơ lapsan (dacron/PET), keo urea-formaldehyde.</div>
+                    </div>
+                  </div>
                 </li>
+                <li><strong>4. Cấu trúc mạch (3 dạng):</strong> Mạch <strong>phân nhánh</strong> (chỉ nhớ 2 chất: <span class="hl-yellow">amylopectin &amp; glycogen</span>); Mạch <strong>mạng không gian</strong> (<span class="hl-red">cao su lưu hóa &amp; nhựa bakelite/rezit</span>); Mạch <strong>không phân nhánh</strong> (các chất còn lại!).</li>
               </ul>
+
+              <h4 class="font-black text-base text-brand-700 dark:text-brand-300 mt-4 mb-2">II. TÍNH CHẤT VẬT LÝ (Nhiệt dẻo vs Nhiệt rắn • Độ tan • Polymer bán dẫn)</h4>
+              <ul class="list-disc pl-5 space-y-1.5">
+                <li>Hầu hết là chất rắn, không bay hơi, <span class="hl-red">không có nhiệt độ nóng chảy xác định</span> mà nóng chảy trong một khoảng nhiệt độ rộng.</li>
+                <li><strong>Phân biệt Polymer Nhiệt dẻo vs Nhiệt rắn (Cực hay ra Đúng/Sai):</strong>
+                  <br>&bull; <span class="hl-blue">Polymer nhiệt dẻo</span> (PE, PP, PVC, PS...): Nóng chảy thành chất lỏng độ nhớt cao, dễ ăn khuôn, nguội rắn lại &rarr; đun nóng &amp; tạo hình <strong>nhiều lần</strong>, <strong>tái chế được</strong>.
+                  <br>&bull; <span class="hl-red">Polymer nhiệt rắn</span> (PPF — tay cầm chảo/xoong/nồi, vỏ công tắc điện...): Nung nóng <strong>KHÔNG nóng chảy mà bị phân hủy</strong> &rarr; chỉ tạo hình <strong>1 lần</strong>, <strong>KHÔNG tái chế được</strong>!
+                </li>
+                <li><strong>Tính tan &amp; Định hướng vật liệu:</strong> Hầu hết không tan trong nước, alcohol, dung môi thường; một số tan trong dung môi thích hợp tạo dd nhớt (<em>polybuta-1,3-diene tan trong benzene; polystyrene tan trong xăng</em>). Ứng dụng đa dạng: tính dẻo (PE, PP), đàn hồi (polyisoprene), dai bền kéo sợi (capron, nylon-6,6), cách điện/nhiệt (PE, PVC, PPF) và <span class="hl-purple">tính bán dẫn (polyacetylene, polythiophene)</span>!</li>
+              </ul>
+
+              <h4 class="font-black text-base text-brand-700 dark:text-brand-300 mt-4 mb-2">III. 3 NHÓM PHẢN ỨNG HÓA HỌC &amp; 2 PHƯƠNG PHÁP TỔNG HỢP</h4>
+              <div class="eq-box">
+                <strong>1. Phản ứng CẮT MẠCH (Thủy phân hoặc Giải trùng hợp / Depolymer hóa):</strong><br>
+                &bull; <em>Thủy phân (H<sup>+</sup>/OH<sup>&minus;</sup>/enzyme):</em> Tinh bột/cellulose &rarr; glucose; Capron <code>(-NH[CH<sub>2</sub>]<sub>5</sub>CO-)<sub>n</sub> + nH<sub>2</sub>O &rarr; nH<sub>2</sub>N[CH<sub>2</sub>]<sub>5</sub>COOH</code>; PET <code>(-CO-C<sub>6</sub>H<sub>4</sub>-COO-C<sub>2</sub>H<sub>4</sub>-O-)<sub>n</sub> + 2nH<sub>2</sub>O &rarr; nHOOC-C<sub>6</sub>H<sub>4</sub>-COOH + nHO-C<sub>2</sub>H<sub>4</sub>-OH</code>.<br>
+                &bull; <em>Giải trùng hợp (nhiệt phân/quang phân):</em> Polystyrene <code>(-CH<sub>2</sub>-CH(C<sub>6</sub>H<sub>5</sub>)-)<sub>n</sub> &rarr;(t&deg;) nCH<sub>2</sub>=CH-C<sub>6</sub>H<sub>5</sub></code> (styrene).<br><br>
+                <strong>2. Phản ứng GIỮ NGUYÊN MẠCH (Xảy ra ở nhóm thế đính mạch hoặc cộng vào nối đôi C=C):</strong><br>
+                &bull; <em>Thủy phân nhóm thế:</em> PVAc <code>(-CH<sub>2</sub>-CH(OCOCH<sub>3</sub>)-)<sub>n</sub> + nNaOH &rarr;(t&deg;) nCH<sub>3</sub>COONa + (-CH<sub>2</sub>-CH(OH)-)<sub>n</sub> (PVA)</code>.<br>
+                &bull; <em>Cộng H<sub>2</sub>, X<sub>2</sub>, HX vào nối đôi:</em> Polyisoprene <code>(-CH<sub>2</sub>-C(CH<sub>3</sub>)=CH-CH<sub>2</sub>-)<sub>n</sub> + nBr<sub>2</sub> &rarr; (-CH<sub>2</sub>-CBr(CH<sub>3</sub>)-CHBr-CH<sub>2</sub>-)<sub>n</sub></code>.<br><br>
+                <strong>3. Phản ứng TĂNG MẠCH (Khâu mạch tạo mạng không gian &rarr; bền hơn, khó nóng chảy/hòa tan):</strong><br>
+                &bull; <em>Lưu hóa cao su (+ nS, t&deg;):</em> Tạo <strong>cầu nối disulfide <code>-S-S-</code></strong>.<br>
+                &bull; <em>Tạo nhựa Rezit từ nhựa Rezol (150&deg;C, tách nH<sub>2</sub>O):</em> Tạo <strong>cầu nối <code>-CH<sub>2</sub>-</code></strong>.<br><br>
+                <strong>4. Tổng hợp Polymer:</strong> <strong>Trùng hợp</strong> (cần nối bội C=C hoặc vòng kém bền mở vòng như <em>&varepsilon;-caprolactam</em> &rarr; nylon-6) &bull; <strong>Trùng ngưng</strong> (cần &ge; 2 nhóm chức phản ứng được, tách phân tử nhỏ như H<sub>2</sub>O: <em>PET, nylon-6,6, PPF</em>).
+              </div>
+
+              <!-- SVG 4.1: 3 cấu trúc mạch + 2 quá trình Khâu mạch chuẩn Trang 3 PDF -->
+              <div class="svg-card">
+                <div class="text-xs font-bold text-slate-600 dark:text-slate-300 mb-2 text-center">Hình 4.1: Sơ đồ 3 Cấu trúc Mạch Polymer &amp; 2 Quá trình Khâu mạch Kinh điển (Lưu hóa cao su &amp; Nhựa Rezit — Trang 3 PDF)</div>
+                <svg viewBox="0 0 680 198" class="w-full max-w-2xl" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="6" y="6" width="668" height="186" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+                  <!-- Top strip: Linear & Branched -->
+                  <rect x="18" y="16" width="194" height="66" rx="8" fill="#eff6ff" stroke="#93c5fd"/>
+                  <text x="115" y="32" text-anchor="middle" font-size="9.2" font-weight="900" fill="#1d4ed8">1. Không phân nhánh (Nhiệt dẻo)</text>
+                  <path d="M 34 50 Q 74 42 114 50 T 194 50" fill="none" stroke="#2563eb" stroke-width="2.6"/>
+                  <path d="M 34 64 Q 74 56 114 64 T 194 64" fill="none" stroke="#2563eb" stroke-width="2.6"/>
+                  <text x="115" y="77" text-anchor="middle" font-size="7.8" font-weight="700" fill="#1e40af">PE, PP, PVC, PS, Nylon, Cellulose</text>
+
+                  <rect x="224" y="16" width="210" height="66" rx="8" fill="#f0fdf4" stroke="#86efac"/>
+                  <text x="329" y="32" text-anchor="middle" font-size="9.2" font-weight="900" fill="#15803d">2. Phân nhánh (Chỉ 2 chất!)</text>
+                  <line x1="244" y1="56" x2="414" y2="56" stroke="#16a34a" stroke-width="2.8"/>
+                  <line x1="280" y1="56" x2="298" y2="39" stroke="#16a34a" stroke-width="2.2"/>
+                  <line x1="342" y1="56" x2="362" y2="38" stroke="#16a34a" stroke-width="2.2"/>
+                  <line x1="312" y1="56" x2="328" y2="70" stroke="#16a34a" stroke-width="2.2"/>
+                  <text x="329" y="77" text-anchor="middle" font-size="8.2" font-weight="800" fill="#166534">Amylopectin &amp; Glycogen</text>
+
+                  <rect x="446" y="16" width="216" height="66" rx="8" fill="#fef2f2" stroke="#fca5a5"/>
+                  <text x="554" y="32" text-anchor="middle" font-size="9.2" font-weight="900" fill="#991b1b">3. Mạng Không gian (Nhiệt rắn)</text>
+                  <line x1="466" y1="45" x2="642" y2="45" stroke="#dc2626" stroke-width="2.4"/>
+                  <line x1="466" y1="63" x2="642" y2="63" stroke="#dc2626" stroke-width="2.4"/>
+                  <line x1="504" y1="45" x2="504" y2="63" stroke="#eab308" stroke-width="2.6"/>
+                  <line x1="554" y1="45" x2="554" y2="63" stroke="#eab308" stroke-width="2.6"/>
+                  <line x1="604" y1="45" x2="604" y2="63" stroke="#eab308" stroke-width="2.6"/>
+                  <text x="554" y="77" text-anchor="middle" font-size="7.8" font-weight="800" fill="#dc2626">Cao su lưu hóa &amp; Nhựa Bakelite (Rezit)</text>
+
+                  <!-- Bottom Left: Vulcanization (PDF p.3) -->
+                  <rect x="18" y="94" width="314" height="86" rx="8" fill="#fffbeb" stroke="#fcd34d"/>
+                  <text x="175" y="111" text-anchor="middle" font-size="9.5" font-weight="900" fill="#92400e">A. Quá trình Lưu hóa Cao su (+ nS, t°)</text>
+                  <path d="M 32 132 Q 62 124 94 132 T 134 130" fill="none" stroke="#1e293b" stroke-width="2.2"/>
+                  <path d="M 32 152 Q 66 160 96 150 T 134 152" fill="none" stroke="#1e293b" stroke-width="2.2"/>
+                  <text x="82" y="172" text-anchor="middle" font-size="8" font-weight="700" fill="#475569">Cao su chưa lưu hóa</text>
+                  <text x="166" y="139" text-anchor="middle" font-size="8" font-weight="900" fill="#d97706">+ nS, t°</text>
+                  <line x1="142" y1="145" x2="188" y2="145" stroke="#d97706" stroke-width="2"/><polygon points="193,145 185,141 185,149" fill="#d97706"/>
+                  <path d="M 202 132 Q 242 126 278 132 T 318 130" fill="none" stroke="#1e293b" stroke-width="2.2"/>
+                  <path d="M 202 152 Q 242 158 278 150 T 318 152" fill="none" stroke="#1e293b" stroke-width="2.2"/>
+                  <line x1="234" y1="130" x2="234" y2="154" stroke="#dc2626" stroke-width="2.6" stroke-dasharray="3,2"/>
+                  <line x1="286" y1="131" x2="286" y2="152" stroke="#dc2626" stroke-width="2.6" stroke-dasharray="3,2"/>
+                  <text x="260" y="146" text-anchor="middle" font-size="8" font-weight="900" fill="#dc2626">-S-S-</text>
+                  <text x="260" y="172" text-anchor="middle" font-size="8" font-weight="800" fill="#b45309">Cầu nối disulfide (-S-S-)</text>
+
+                  <!-- Bottom Right: Rezol -> Rezit (PDF p.3) -->
+                  <rect x="346" y="94" width="316" height="86" rx="8" fill="#faf5ff" stroke="#c4b5fd"/>
+                  <text x="504" y="111" text-anchor="middle" font-size="9.5" font-weight="900" fill="#6b21a8">B. Tạo nhựa Rezit từ Rezol (150°C, −nH₂O)</text>
+                  <rect x="360" y="124" width="96" height="34" rx="6" fill="#ffffff" stroke="#7c3aed"/>
+                  <text x="408" y="139" text-anchor="middle" font-size="8.2" font-weight="800" fill="#5b21b6">Nhựa REZOL</text>
+                  <text x="408" y="152" text-anchor="middle" font-size="7.5" fill="#6b21a8">(Còn -CH₂OH nhánh)</text>
+                  <text x="488" y="136" text-anchor="middle" font-size="8" font-weight="900" fill="#7c3aed">150°C</text>
+                  <line x1="462" y1="142" x2="510" y2="142" stroke="#7c3aed" stroke-width="2"/><polygon points="515,142 507,138 507,146" fill="#7c3aed"/>
+                  <rect x="522" y="124" width="128" height="34" rx="6" fill="#f3e8ff" stroke="#7c3aed" stroke-width="1.8"/>
+                  <text x="586" y="139" text-anchor="middle" font-size="8.5" font-weight="900" fill="#581c87">Nhựa REZIT (Bakelite)</text>
+                  <text x="586" y="152" text-anchor="middle" font-size="7.8" font-weight="800" fill="#dc2626">Cầu nối -CH₂- (+ nH₂O)</text>
+                  <text x="504" y="172" text-anchor="middle" font-size="8" font-weight="800" fill="#6b21a8">Mạng không gian → Nhiệt rắn, KO nóng chảy, làm tay cầm chảo!</text>
+                </svg>
+                <div class="svg-hotspot-bar">
+                  <button type="button" class="svg-hotspot-btn" onclick="showSvgTip('tip-pol1', 'Phân biệt Nhựa Novolac vs Nhựa Rezit (Đều là PPF!)', 'PPF (poly(phenol-formaldehyde)) có 3 dạng tùy tỉ lệ & xúc tác: 1) Phenol DƯ + HCHO (xt acid H⁺) → Nhựa NOVOLAC (mạch KHÔNG phân nhánh, nhiệt dẻo!). 2) HCHO dư + Phenol (xt base OH⁻) → Nhựa REZOL → đun 150°C tách H₂O thành Nhựa REZIT/Bakelite (mạng KHÔNG GIAN, nhiệt rắn)!')">🔥 Bẫy Novolac vs Rezit</button>
+                  <button type="button" class="svg-hotspot-btn" onclick="showSvgTip('tip-pol1', 'Tại sao Capron (Nylon-6) xuất hiện ở CẢ Trùng hợp lẫn Trùng ngưng?', 'Capron (-NH-[CH₂]₅-CO-)ₙ là polymer DUY NHẤT điều chế được bằng cả 2 cách: Trùng hợp mở vòng ε-caprolactam HOẶC Trùng ngưng ε-aminocaproic acid!')">⭐ Ngoại lệ Capron</button>
+                </div>
+                <div id="tip-pol1" class="svg-tip-box hidden"></div>
+              </div>
             `
           },
+
+          /* === BÀI 10: CHẤT DẺO VÀ VẬT LIỆU COMPOSITE === */
           {
             id: 'c4_s2',
-            title: '2. Bảng Tổng hợp Vật liệu Polymer & 7 Mã Nhựa Tái chế (Hóa Thực tiễn)',
+            title: 'Bài 10: Chất dẻo (6 Polymer thông dụng, 3R, Nhựa sinh học PLA/PGA) & Vật liệu Composite',
             html: `
-              <div class="overflow-x-auto">
-                <table class="w-full text-xs sm:text-sm border-collapse">
-                  <thead>
-                    <tr class="bg-slate-100 dark:bg-slate-800 text-left">
-                      <th class="p-2 border border-slate-200 dark:border-slate-700">Nhóm vật liệu</th>
-                      <th class="p-2 border border-slate-200 dark:border-slate-700">Tên Polymer &amp; Monomer đầu</th>
-                      <th class="p-2 border border-slate-200 dark:border-slate-700">Phản ứng / Lưu ý đặc biệt</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr><td class="p-2 border border-slate-200 dark:border-slate-700 font-bold text-blue-600">Chất dẻo</td><td class="p-2 border border-slate-200 dark:border-slate-700"><strong>PE</strong> (CH<sub>2</sub>=CH<sub>2</sub>), <strong>PP</strong> (CH<sub>2</sub>=CH-CH<sub>3</sub>), <strong>PVC</strong> (CH<sub>2</sub>=CHCl), <strong>PS</strong> (styrene), <strong>PMMA</strong> (methyl methacrylate), <strong>PPF</strong> (phenol + HCHO)</td><td class="p-2 border border-slate-200 dark:border-slate-700">Đa số là trùng hợp; riêng <strong>PPF (bakelite)</strong> là trùng ngưng. <strong>Composite</strong> = polymer nền + vật liệu cốt (sợi thủy tinh/carbon).</td></tr>
-                    <tr><td class="p-2 border border-slate-200 dark:border-slate-700 font-bold text-emerald-600">Tơ tự nhiên &amp; Bán tổng hợp</td><td class="p-2 border border-slate-200 dark:border-slate-700">Tự nhiên: <em>bông, đay (cellulose); tơ tằm, len (protein)</em>.<br>Bán tổng hợp (nhân tạo): <span class="hl-yellow">Tơ viscose, tơ cellulose acetate</span></td><td class="p-2 border border-slate-200 dark:border-slate-700"><span class="hl-red">Bẫy:</span> Tơ viscose &amp; acetate xuất phát từ cellulose tự nhiên chế hóa hóa học &rarr; thuộc nhóm <strong>bán tổng hợp</strong> (KHÔNG phải tơ tổng hợp!).</td></tr>
-                    <tr><td class="p-2 border border-slate-200 dark:border-slate-700 font-bold text-purple-600">Tơ tổng hợp</td><td class="p-2 border border-slate-200 dark:border-slate-700"><strong>Nylon-6,6</strong> (hexamethylenediamine + adipic acid); <strong>Nitron/Olon</strong> (CH<sub>2</sub>=CH-CN); <strong>Lapsan/PET</strong> (ethylene glycol + terephthalic acid)</td><td class="p-2 border border-slate-200 dark:border-slate-700">Tơ polyamide (nylon-6, nylon-6,6) &amp; tơ tằm kém bền trong acid/kiềm vì có nhóm -CO-NH- bị thủy phân! <strong>Tơ nitron</strong> là trùng hợp, giữ nhiệt tốt (dệt áo ấm).</td></tr>
-                    <tr><td class="p-2 border border-slate-200 dark:border-slate-700 font-bold text-amber-600">Cao su &amp; Keo dán</td><td class="p-2 border border-slate-200 dark:border-slate-700"><strong>Cao su thiên nhiên</strong> (polyisoprene đồng phân <em>cis</em>); <strong>Buna</strong> (buta-1,3-diene); <strong>Buna-S</strong> (+ styrene); <strong>Buna-N</strong> (+ acrylonitrile); <strong>Chloroprene</strong></td><td class="p-2 border border-slate-200 dark:border-slate-700">Buna-N chịu dầu mỡ tốt. <strong>Keo dán:</strong> nhựa vá săm (cao su tan trong dung môi hữu cơ), keo <strong>epoxy</strong> (2 thành phần siêu bền), keo <strong>urea-formaldehyde</strong>.</td></tr>
-                  </tbody>
-                </table>
-              </div>
-              <div class="realworld-box text-xs sm:text-sm">
-                <strong>♻️ 7 Mã Nhựa Tái chế (Cực hay lồng vào câu thực tiễn THPT QG mới):</strong><br>
-                <span class="hl-blue">1-PET</span> (chai nước suối — chỉ nên dùng 1 lần) &bull; <span class="hl-green">2-HDPE</span> (chai sữa, dầu gội — an toàn) &bull; <span class="hl-red">3-PVC</span> (ống nước, áo mưa — độc nếu đun nóng, sinh khí HCl/dioxin khi đốt) &bull; <span class="hl-green">4-LDPE</span> (túi nilon, màng bọc) &bull; <span class="hl-green">5-PP</span> (hộp đựng thức ăn quay lò vi sóng được — an toàn nhất!) &bull; <span class="hl-red">6-PS</span> (hộp xốp — không đựng đồ nóng/chua) &bull; <strong>7-Other</strong> (PC, nhựa sinh học PLA).
-              </div>
-            `
-          },
-          {
-            id: 'c4_s3',
-            title: '3. Chuyên sâu 9.0+: Bảng M Mắt xích Polymer, Đồng trùng hợp Buna-S/Buna-N, Lưu hóa Cao su & Nhựa sinh học',
-            html: `
-              <ul class="list-disc pl-5 space-y-2">
-                <li><strong>Bảng Khối lượng Mắt xích (M<sub>0</sub>) bắt buộc nhớ để tính Hệ số Polymer hóa <code>n = M<sub>polymer</sub> / M<sub>0</sub></code>:</strong>
-                  <div class="formula-strip">
-                    <div class="formula-chip text-xs"><strong>Chất dẻo phổ biến:</strong><br>PE: <code>28</code> &bull; PP: <code>42</code> &bull; PVC: <code>62,5</code><br>PS: <code>104</code> &bull; PMMA: <code>100</code> &bull; Teflon (-C<sub>2</sub>F<sub>4</sub>-): <code>100</code></div>
-                    <div class="formula-chip text-xs"><strong>Tơ &amp; Cao su kinh điển:</strong><br>Nitron: <code>53</code> &bull; Nylon-6: <code>113</code> &bull; Nylon-6,6: <code>226</code><br>PET: <code>192</code> &bull; Buna: <code>54</code> &bull; Isoprene: <code>68</code></div>
-                  </div>
-                </li>
-                <li><span class="hl-purple">Bài toán Đồng trùng hợp (Copolymer) — Tìm tỉ lệ mắt xích <code>a : b</code> (Rất hay ra Phần III Trả lời ngắn):</span>
-                  <div class="eq-box">
-                    <strong>1. Cao su Buna-S:</strong> <code>(-CH<sub>2</sub>-CH=CH-CH<sub>2</sub>-)<sub>a</sub>(-CH<sub>2</sub>-CH(C<sub>6</sub>H<sub>5</sub>)-)<sub>b</sub></code><br>
-                    &rarr; Chỉ mắt xích butadiene còn 1 nối đôi C=C nên tác dụng Br<sub>2</sub> tỉ lệ <code>a : a</code>!<br>
-                    &rArr; <strong>m<sub>cao su</sub> = 54a + 104b</strong> &nbsp;và&nbsp; <strong>n<sub>Br₂</sub> = a</strong> &rArr; Giải ra ngay tỉ lệ <code>a / b</code>!<br><br>
-                    <strong>2. Cao su Buna-N:</strong> <code>(-CH<sub>2</sub>-CH=CH-CH<sub>2</sub>-)<sub>a</sub>(-CH<sub>2</sub>-CH(CN)-)<sub>b</sub></code><br>
-                    &rarr; Nguyên tố Nitrogen chỉ nằm ở mắt xích acrylonitrile (b mol N):<br>
-                    &rArr; <strong>%m<sub>N</sub> = 14b / (54a + 53b) &times; 100%</strong> (cho <code>b = 1</code> rồi SHIFT SOLVE tìm <code>a</code> trong 2 giây!)
-                  </div>
-                </li>
-                <li><strong>Bài toán Lưu hóa Cao su (Tạo cầu nối Disulfide -S-S-):</strong>
-                  <br>Khi <code>k</code> mắt xích isoprene (<code>C<sub>5</sub>H<sub>8</sub>, M = 68</code>) tạo 1 cầu nối <code>-S-S-</code> (thay 2 nguyên tử H bằng 2 nguyên tử S &rarr; khối lượng tăng thêm <code>64 &minus; 2 = 62</code>):
-                  <div class="eq-box">
-                    <strong>%m<sub>S</sub> = 64 / (68k + 62) &times; 100%</strong> &nbsp;<em>(Nếu cầu nối 1 nguyên tử S thì tử số là 32, mẫu là 68k + 30)</em>
-                  </div>
-                </li>
-              </ul>
-              <div class="flexio-box text-xs sm:text-sm">
-                <strong>🧮 Ví dụ thực chiến + Flexio 799:</strong> Một loại cao su lưu hóa chứa <code>2%</code> lưu huỳnh (S) về khối lượng. Giả sử S tạo cầu nối disulfide <code>-S-S-</code> thay thế H ở nhóm -CH<sub>2</sub>-. Hỏi trung bình khoảng bao nhiêu mắt xích isoprene có 1 cầu nối disulfide?<br>
-                &rarr; Bấm Flexio: <code>64 &divide; (68X + 62) = 0.02</code> &rarr; <span class="fkey fkey-shift">SHIFT</span> <span class="fkey">CALC</span> <span class="fkey">=</span> &rarr; <strong>X &approx; 46,1 &rArr; 46 mắt xích</strong>!
-              </div>
-              <div class="realworld-box text-xs sm:text-sm">
-                <strong>🌱 Hóa học Xanh: Polymer phân hủy sinh học (Biodegradable Polymer) &amp; Nguyên tắc 4R</strong><br>
-                &bull; <strong>PLA (Poly(lactic acid)):</strong> Trùng ngưng lactic acid (từ lên men tinh bột ngô/mía), chứa nhóm ester nên vi sinh vật thủy phân hoàn toàn thành CO<sub>2</sub> và H<sub>2</sub>O sau vài tháng trong đất ẩm — dùng làm ống hút, cốc sinh học, chỉ khâu phẫu thuật tự tiêu!<br>
-                &bull; <strong>Nguyên tắc 4R giảm ô nhiễm nhựa:</strong> <em>Reduce</em> (Giảm dùng) &ndash; <em>Reuse</em> (Tái sử dụng) &ndash; <em>Recycle</em> (Tái chế đúng mã nhựa) &ndash; <em>Refuse</em> (Từ chối nhựa dùng 1 lần).
-              </div>
-            `
-          },
-          {
-            id: 'c4_s4',
-            title: '4. Siêu sâu Hữu cơ 12 (NV 2/3): Sơ đồ 3 Cấu trúc Mạch Polymer (SVG), Phương trình Tổng hợp & Mẹo Chống Bẫy Câu Đếm',
-            html: `
-              <div class="svg-card">
-                <div class="text-xs font-bold text-slate-600 dark:text-slate-300 mb-2 text-center">Hình 4.1: Trực quan hóa 3 Cấu trúc Mạch Polymer — Phân biệt Nhựa Nhiệt dẻo (tái chế được) vs Nhựa Nhiệt rắn (chịu nhiệt, không nóng chảy)</div>
-                <svg viewBox="0 0 680 175" class="w-full max-w-2xl" xmlns="http://www.w3.org/2000/svg">
-                  <rect x="6" y="6" width="668" height="163" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
-                  <!-- 1. Linear -->
-                  <rect x="18" y="18" width="202" height="138" rx="8" fill="#eff6ff" stroke="#93c5fd"/>
-                  <text x="119" y="36" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1d4ed8">1. Mạch Không phân nhánh</text>
-                  <path d="M 38 62 Q 78 52 118 62 T 198 62" fill="none" stroke="#2563eb" stroke-width="3.2" stroke-linecap="round"/>
-                  <path d="M 38 82 Q 78 72 118 82 T 198 82" fill="none" stroke="#2563eb" stroke-width="3.2" stroke-linecap="round"/>
-                  <path d="M 38 102 Q 78 92 118 102 T 198 102" fill="none" stroke="#2563eb" stroke-width="3.2" stroke-linecap="round"/>
-                  <text x="119" y="128" text-anchor="middle" font-size="9" font-weight="800" fill="#1e40af">PE, PP, PVC, PS, Nylon, Cellulose</text>
-                  <text x="119" y="144" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0284c7">→ Nóng chảy được (Nhiệt dẻo)</text>
-
-                  <!-- 2. Branched -->
-                  <rect x="238" y="18" width="204" height="138" rx="8" fill="#f0fdf4" stroke="#86efac"/>
-                  <text x="340" y="36" text-anchor="middle" font-size="10.5" font-weight="800" fill="#15803d">2. Mạch Phân nhánh</text>
-                  <line x1="258" y1="84" x2="422" y2="84" stroke="#16a34a" stroke-width="3.5" stroke-linecap="round"/>
-                  <line x1="295" y1="84" x2="318" y2="54" stroke="#16a34a" stroke-width="2.6"/>
-                  <line x1="350" y1="84" x2="375" y2="52" stroke="#16a34a" stroke-width="2.6"/>
-                  <line x1="322" y1="84" x2="344" y2="110" stroke="#16a34a" stroke-width="2.6"/>
-                  <line x1="382" y1="84" x2="404" y2="108" stroke="#16a34a" stroke-width="2.6"/>
-                  <text x="340" y="128" text-anchor="middle" font-size="9.5" font-weight="800" fill="#166534">Amylopectin &amp; Glycogen</text>
-                  <text x="340" y="144" text-anchor="middle" font-size="8.5" font-weight="700" fill="#15803d">→ Chỉ thuộc 2 chất kinh điển này!</text>
-
-                  <!-- 3. Cross-linked network -->
-                  <rect x="460" y="18" width="202" height="138" rx="8" fill="#fef2f2" stroke="#fca5a5"/>
-                  <text x="561" y="36" text-anchor="middle" font-size="10.5" font-weight="800" fill="#991b1b">3. Mạng Không gian</text>
-                  <line x1="480" y1="58" x2="642" y2="58" stroke="#dc2626" stroke-width="3"/>
-                  <line x1="480" y1="82" x2="642" y2="82" stroke="#dc2626" stroke-width="3"/>
-                  <line x1="480" y1="106" x2="642" y2="106" stroke="#dc2626" stroke-width="3"/>
-                  <!-- Cross-links (-S-S-) -->
-                  <line x1="510" y1="58" x2="510" y2="82" stroke="#eab308" stroke-width="3"/>
-                  <line x1="560" y1="82" x2="560" y2="106" stroke="#eab308" stroke-width="3"/>
-                  <line x1="605" y1="58" x2="605" y2="106" stroke="#eab308" stroke-width="3"/>
-                  <text x="561" y="128" text-anchor="middle" font-size="9" font-weight="800" fill="#991b1b">Cao su lưu hóa (-S-S-) &amp; Bakelite</text>
-                  <text x="561" y="144" text-anchor="middle" font-size="8.5" font-weight="700" fill="#dc2626">→ KHÔNG nóng chảy, KHÔNG tan!</text>
-                </svg>
-              </div>
-
-              <ul class="list-disc pl-5 space-y-2 mt-2">
-                <li><strong>4 Phương trình Tổng hợp Polymer kinh điển cần nhìn là nhận ra Monomer ngay:</strong>
-                  <div class="eq-box">
-                    1. <strong>Tơ Nylon-6,6 (Trùng ngưng):</strong> nH<sub>2</sub>N-[CH<sub>2</sub>]<sub>6</sub>-NH<sub>2</sub> + nHOOC-[CH<sub>2</sub>]<sub>4</sub>-COOH &rarr; (-HN-[CH<sub>2</sub>]<sub>6</sub>-NH-CO-[CH<sub>2</sub>]<sub>4</sub>-CO-)<sub>n</sub> + 2nH<sub>2</sub>O<br>
-                    2. <strong>Tơ Lapsan / Chai PET (Trùng ngưng):</strong> nHO-CH<sub>2</sub>CH<sub>2</sub>-OH + nHOOC-C<sub>6</sub>H<sub>4</sub>-COOH &rarr; (-O-CH<sub>2</sub>CH<sub>2</sub>-O-CO-C<sub>6</sub>H<sub>4</sub>-CO-)<sub>n</sub> + 2nH<sub>2</sub>O<br>
-                    3. <strong>Thủy tinh hữu cơ PMMA (Trùng hợp):</strong> nCH<sub>2</sub>=C(CH<sub>3</sub>)-COOCH<sub>3</sub> &rarr; (-CH<sub>2</sub>-C(CH<sub>3</sub>)(COOCH<sub>3</sub>)-)<sub>n</sub><br>
-                    4. <strong>Cao su Chloroprene (Trùng hợp):</strong> nCH<sub>2</sub>=C(Cl)-CH=CH<sub>2</sub> &rarr; (-CH<sub>2</sub>-C(Cl)=CH-CH<sub>2</sub>-)<sub>n</sub> (bền dầu, khó cháy!)
-                  </div>
-                </li>
-                <li><span class="hl-purple">Phân biệt 4 loại Keo dán trong chương trình mới GDPT 2018 (Rất dễ gỡ điểm Đúng/Sai):</span>
+              <h4 class="font-black text-base text-brand-700 dark:text-brand-300 mb-2">I. CHẤT DẺO (Plastics)</h4>
+              <ul class="list-disc pl-5 space-y-1.5">
+                <li><strong>Khái niệm &amp; Thành phần:</strong> <em>Tính dẻo</em> là tính bị biến dạng khi chịu nhiệt độ/áp lực và <strong>giữ nguyên sự biến dạng đó khi thôi tác dụng</strong>. Chất dẻo gồm thành phần chính là <strong>polymer</strong> + các <strong>chất phụ gia</strong> (chất hóa dẻo, chất độn, chất màu, chất ổn định...).</li>
+                <li><strong>Bảng 6 Chất dẻo thông dụng (Đầy đủ phản ứng, tính chất, cấu trúc, ứng dụng theo PDF):</strong>
                   <div class="overflow-x-auto mt-1.5">
-                    <table class="w-full text-xs sm:text-sm border-collapse">
+                    <table class="w-full text-xs border-collapse">
                       <thead>
                         <tr class="bg-slate-100 dark:bg-slate-800 text-left">
-                          <th class="p-2 border border-slate-200 dark:border-slate-700">Loại keo dán</th>
-                          <th class="p-2 border border-slate-200 dark:border-slate-700">Thành phần bản chất</th>
-                          <th class="p-2 border border-slate-200 dark:border-slate-700">Ứng dụng đặc trưng</th>
+                          <th class="p-2 border border-slate-200 dark:border-slate-700">Polymer (M<sub>0</sub>)</th>
+                          <th class="p-2 border border-slate-200 dark:border-slate-700">Phản ứng tạo thành &amp; Cấu trúc</th>
+                          <th class="p-2 border border-slate-200 dark:border-slate-700">Tính chất &amp; Ứng dụng thực tế</th>
                         </tr>
                       </thead>
                       <tbody>
-                        <tr><td class="p-2 border border-slate-200 dark:border-slate-700 font-bold">Nhựa vá săm</td><td class="p-2 border border-slate-200 dark:border-slate-700">Dung dịch keo của <strong>cao su</strong> hòa tan trong dung môi hữu cơ (toluene, xăng).</td><td class="p-2 border border-slate-200 dark:border-slate-700">Vá chỗ thủng săm lốp xe (bay hơi dung môi tạo màng cao su dính chặt).</td></tr>
-                        <tr><td class="p-2 border border-slate-200 dark:border-slate-700 font-bold text-blue-600">Keo dán Epoxy (Keo AB)</td><td class="p-2 border border-slate-200 dark:border-slate-700">2 thành phần: hợp chất chứa 2 nhóm <strong>epoxy</strong> + chất đóng rắn (thường là <strong>amine đa chức</strong>).</td><td class="p-2 border border-slate-200 dark:border-slate-700">Dán kim loại, gỗ, bê tông, gốm sứ cực chắc (chịu lực &amp; nhiệt rất cao).</td></tr>
-                        <tr><td class="p-2 border border-slate-200 dark:border-slate-700 font-bold text-emerald-600">Poly(urea-formaldehyde)</td><td class="p-2 border border-slate-200 dark:border-slate-700">Trùng ngưng giữa <strong>urea (NH<sub>2</sub>)<sub>2</sub>CO</strong> và <strong>formaldehyde HCHO</strong>.</td><td class="p-2 border border-slate-200 dark:border-slate-700">Sản xuất ván ép gỗ công nghiệp, chất kết dính chịu nước.</td></tr>
+                        <tr><td class="p-2 border border-slate-200 dark:border-slate-700 font-bold text-blue-600">PE (28)<br>Polyethylene</td><td class="p-2 border border-slate-200 dark:border-slate-700 font-mono">nCH<sub>2</sub>=CH<sub>2</sub> &rarr; (-CH<sub>2</sub>-CH<sub>2</sub>-)<sub>n</sub><br><em>Trùng hợp • Không phân nhánh</em></td><td class="p-2 border border-slate-200 dark:border-slate-700">Chất dẻo mềm, tính trơ tương đối của alkane. Làm chai đồ uống, túi nhựa/nylon, màng bọc thực phẩm, đồ chơi.</td></tr>
+                        <tr><td class="p-2 border border-slate-200 dark:border-slate-700 font-bold text-emerald-600">PP (42)<br>Polypropylene</td><td class="p-2 border border-slate-200 dark:border-slate-700 font-mono">nCH<sub>2</sub>=CH(CH<sub>3</sub>) &rarr; (-CH<sub>2</sub>-CH(CH<sub>3</sub>)-)<sub>n</sub><br><em>Trùng hợp • Không phân nhánh</em></td><td class="p-2 border border-slate-200 dark:border-slate-700">Bền nhiệt hơn PE (mã số 5 an toàn nhất!). Làm hộp đựng thực phẩm, bao gói, ống nước, chi tiết nhựa ô tô.</td></tr>
+                        <tr><td class="p-2 border border-slate-200 dark:border-slate-700 font-bold text-amber-600">PVC (62,5)<br>Poly(vinyl chloride)</td><td class="p-2 border border-slate-200 dark:border-slate-700 font-mono">nCH<sub>2</sub>=CHCl &rarr; (-CH<sub>2</sub>-CHCl-)<sub>n</sub><br><em>Trùng hợp • Không phân nhánh</em></td><td class="p-2 border border-slate-200 dark:border-slate-700">Rắn vô định hình, <strong>cách điện tốt, bền với acid</strong>. Làm vỏ cáp điện, ống thoát nước, áo mưa, giày ủng, vải giả da, khung cửa.</td></tr>
+                        <tr><td class="p-2 border border-slate-200 dark:border-slate-700 font-bold text-rose-600">PS (104)<br>Polystyrene</td><td class="p-2 border border-slate-200 dark:border-slate-700 font-mono">nCH<sub>2</sub>=CH-C<sub>6</sub>H<sub>5</sub> &rarr; (-CH<sub>2</sub>-CH(C<sub>6</sub>H<sub>5</sub>)-)<sub>n</sub><br><em>Trùng hợp • Không phân nhánh</em></td><td class="p-2 border border-slate-200 dark:border-slate-700">Sản xuất vỏ thiết bị điện tử (tivi, tủ lạnh, điều hòa), hộp xốp (không đựng đồ nóng!), vật liệu cách nhiệt.</td></tr>
+                        <tr class="bg-sky-50/60 dark:bg-sky-950/30"><td class="p-2 border border-slate-200 dark:border-slate-700 font-bold text-sky-700 dark:text-sky-300">PMMA (100)<br>Thủy tinh hữu cơ<br><em>(Plexiglass)</em></td><td class="p-2 border border-slate-200 dark:border-slate-700 font-mono">nCH<sub>2</sub>=C(CH<sub>3</sub>)-COOCH<sub>3</sub> &rarr; (-CH<sub>2</sub>-C(CH<sub>3</sub>)(COOCH<sub>3</sub>)-)<sub>n</sub><br><em>Trùng hợp • Không phân nhánh</em></td><td class="p-2 border border-slate-200 dark:border-slate-700">Chất rắn trong suốt, <span class="hl-green">cho ánh sáng truyền qua gần 90%</span>, bền khó vỡ! Làm kính máy bay, ô tô, kính bảo hiểm, bể cá.</td></tr>
+                        <tr><td class="p-2 border border-slate-200 dark:border-slate-700 font-bold text-purple-600">PPF (Novolac)<br>Poly(phenol formaldehyde)</td><td class="p-2 border border-slate-200 dark:border-slate-700">Trùng ngưng <strong>phenol (lấy dư) + HCHO</strong> trong môi trường <strong>acid (H<sup>+</sup>, t&deg;)</strong> &rarr; mạch <em>không phân nhánh</em> (tách nH<sub>2</sub>O).</td><td class="p-2 border border-slate-200 dark:border-slate-700">Sản xuất bột ép, chất kết dính trong cao su. <em>(Chú ý: Nếu đun HCHO dư/OH<sup>&minus;</sup> &rarr; Rezit mạng không gian làm vỏ công tắc điện!)</em></td></tr>
                       </tbody>
                     </table>
                   </div>
                 </li>
-                <li><span class="hl-red">Mẹo Chống Bẫy Câu Đếm "Số polymer điều chế bằng phản ứng TRÙNG NGƯNG":</span> Chỉ cần thuộc đúng <strong>5 cái tên Trùng ngưng kinh điển</strong>: <span class="hl-yellow">Nylon-6,6 &bull; Nylon-6 (cả 2) &bull; Nylon-7 &bull; PET (Lapsan) &bull; Nhựa PPF (Bakelite) / Urea-formaldehyde</span>. Toàn bộ PE, PP, PVC, PS, PMMA, Teflon, Nitron, các loại Cao su đều là <strong>TRÙNG HỢP</strong>!</li>
+                <li class="verbose-block"><strong>Tác hại lạm dụng chất dẻo &amp; Biện pháp hạn chế (3R + Nhựa sinh học):</strong> Rác nhựa phân hủy hàng trăm năm &rarr; đốt sinh khí độc/nhà kính (<em>không khí</em>); chôn lấp ngăn O<sub>2</sub>/nước/dinh dưỡng, giết vi sinh vật (<em>đất</em>); giết sinh vật thủy sinh (<em>nước</em>).
+                  <br>&bull; <strong>Nguyên tắc 3R:</strong> <strong>Reduce</strong> (Tiết giảm: dùng inox, thủy tinh, tre, giấy) &bull; <strong>Reuse</strong> (Tái sử dụng nhiều lần) &bull; <strong>Recycle</strong> (Tái chế: PVC, PP, PS, PET...).
+                  <br>&bull; <strong>Chất dẻo phân hủy sinh học:</strong> <span class="hl-green">Polylactic acid (PLA)</span> và <span class="hl-green">Polyglycolic acid (PGA)</span> bị vi khuẩn phân hủy trong thời gian ngắn &rarr; tối ưu cho đồ dùng 1 lần!
+                </li>
               </ul>
+
+              <h4 class="font-black text-base text-emerald-700 dark:text-emerald-300 mt-4 mb-2">II. VẬT LIỆU COMPOSITE (2 Thành phần &amp; 3 Loại phổ biến)</h4>
+              <p class="text-xs sm:text-sm mb-2"><strong>Vật liệu composite</strong> là vật liệu tổ hợp từ <strong>2 hay nhiều vật liệu khác nhau</strong>, tạo tính chất vượt trội (nhẹ, cách nhiệt/cách điện tốt, độ bền cơ học rất cao).</p>
+              <div class="overflow-x-auto">
+                <table class="w-full text-xs border-collapse">
+                  <thead>
+                    <tr class="bg-slate-100 dark:bg-slate-800 text-left">
+                      <th class="p-2 border border-slate-200 dark:border-slate-700">Thành phần</th>
+                      <th class="p-2 border border-slate-200 dark:border-slate-700">Bản chất &amp; Vai trò</th>
+                      <th class="p-2 border border-slate-200 dark:border-slate-700">Ví dụ (Chuẩn PDF)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td class="p-2 border border-slate-200 dark:border-slate-700 font-bold text-blue-600">1. Vật liệu NỀN</td><td class="p-2 border border-slate-200 dark:border-slate-700">Chủ yếu là polymer (nhiệt dẻo hoặc nhiệt rắn). <strong>Liên kết vật liệu cốt với nhau</strong> và tạo tính thống nhất cho composite.</td><td class="p-2 border border-slate-200 dark:border-slate-700">Nền hữu cơ (polyester, PPF, PVC, PP), nền kim loại, nền gốm.</td></tr>
+                    <tr><td class="p-2 border border-slate-200 dark:border-slate-700 font-bold text-emerald-600">2. Vật liệu CỐT</td><td class="p-2 border border-slate-200 dark:border-slate-700">Trộn vào nền để <strong>tăng tính chất cơ lí</strong> (giúp có đặc tính cơ học cần thiết).</td><td class="p-2 border border-slate-200 dark:border-slate-700">&bull; <em>Dạng sợi:</em> carbon, thủy tinh, vải, cellulose.<br>&bull; <em>Dạng bột:</em> nhôm, silica, gỗ, đá.<br>&bull; <em>Dạng hạt:</em> hạt kim loại...</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <!-- SVG 4.2: Composite + 7 Mã Nhựa Tái chế -->
+              <div class="svg-card">
+                <div class="text-xs font-bold text-slate-600 dark:text-slate-300 mb-2 text-center">Hình 4.2: Cấu tạo Vật liệu Composite (Cốt sợi / Cốt bột–hạt) &amp; 7 Mã Nhựa Tái chế Thực tiễn</div>
+                <svg viewBox="0 0 680 175" class="w-full max-w-2xl" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="6" y="6" width="668" height="163" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+                  <!-- Left: Composite -->
+                  <text x="172" y="25" text-anchor="middle" font-size="10.2" font-weight="900" fill="#0f766e">1. Ba loại Composite tiêu biểu (PDF Trang 7)</text>
+                  <rect x="18" y="36" width="96" height="118" rx="8" fill="#f1f5f9" stroke="#334155"/>
+                  <line x1="28" y1="52" x2="104" y2="52" stroke="#0f172a" stroke-width="3"/><line x1="28" y1="64" x2="104" y2="64" stroke="#0f172a" stroke-width="3"/><line x1="28" y1="76" x2="104" y2="76" stroke="#0f172a" stroke-width="3"/>
+                  <text x="66" y="98" text-anchor="middle" font-size="8.5" font-weight="900" fill="#0f172a">Sợi Carbon</text>
+                  <text x="66" y="113" text-anchor="middle" font-size="7.5" fill="#334155">Nhẹ, siêu bền</text>
+                  <text x="66" y="128" text-anchor="middle" font-size="7.2" fill="#475569">Hàng không vũ trụ,</text>
+                  <text x="66" y="140" text-anchor="middle" font-size="7.2" fill="#475569">ô tô, thể thao</text>
+
+                  <rect x="124" y="36" width="98" height="118" rx="8" fill="#eff6ff" stroke="#3b82f6"/>
+                  <line x1="134" y1="52" x2="212" y2="74" stroke="#2563eb" stroke-width="2"/><line x1="212" y1="52" x2="134" y2="74" stroke="#2563eb" stroke-width="2"/><line x1="134" y1="63" x2="212" y2="63" stroke="#60a5fa" stroke-width="2"/>
+                  <text x="173" y="98" text-anchor="middle" font-size="8.5" font-weight="900" fill="#1d4ed8">Sợi Thủy tinh</text>
+                  <text x="173" y="113" text-anchor="middle" font-size="7.5" fill="#1e40af">Cứng, cách điện</text>
+                  <text x="173" y="128" text-anchor="middle" font-size="7.2" fill="#1e3a8a">Vách ngăn máy bay,</text>
+                  <text x="173" y="140" text-anchor="middle" font-size="7.2" fill="#1e3a8a">đóng tàu, bồn chứa</text>
+
+                  <rect x="232" y="36" width="98" height="118" rx="8" fill="#fef3c7" stroke="#d97706"/>
+                  <circle cx="254" cy="56" r="5" fill="#b45309"/><circle cx="278" cy="64" r="6" fill="#92400e"/><circle cx="304" cy="54" r="5" fill="#d97706"/><circle cx="264" cy="74" r="4.5" fill="#78350f"/><circle cx="294" cy="72" r="5" fill="#b45309"/>
+                  <text x="281" y="98" text-anchor="middle" font-size="8.5" font-weight="900" fill="#92400e">Bột gỗ &amp; Bột đá</text>
+                  <text x="281" y="113" text-anchor="middle" font-size="7.5" fill="#78350f">Dễ tạo hình/màu</text>
+                  <text x="281" y="128" text-anchor="middle" font-size="7.2" fill="#78350f">Gỗ tổng hợp, ván</text>
+                  <text x="281" y="140" text-anchor="middle" font-size="7.2" fill="#78350f">sàn, tấm ốp, cửa</text>
+
+                  <line x1="344" y1="18" x2="344" y2="158" stroke="#cbd5e1" stroke-dasharray="4,4"/>
+
+                  <!-- Right: 7 Recycling Codes -->
+                  <text x="510" y="25" text-anchor="middle" font-size="10.2" font-weight="900" fill="#15803d">2. 7 Mã Nhựa Tái chế (Hóa Thực tiễn THPT QG)</text>
+                  <rect x="360" y="38" width="70" height="48" rx="7" fill="#eff6ff" stroke="#3b82f6"/><text x="395" y="56" text-anchor="middle" font-size="10" font-weight="900" fill="#1d4ed8">♻️ 1-PET</text><text x="395" y="74" text-anchor="middle" font-size="7.5" fill="#1e40af">Chai nước (1 lần)</text>
+                  <rect x="438" y="38" width="70" height="48" rx="7" fill="#ecfdf5" stroke="#10b981"/><text x="473" y="56" text-anchor="middle" font-size="10" font-weight="900" fill="#047857">♻️ 2-HDPE</text><text x="473" y="74" text-anchor="middle" font-size="7.5" fill="#065f46">Chai sữa (an toàn)</text>
+                  <rect x="516" y="38" width="70" height="48" rx="7" fill="#fef2f2" stroke="#ef4444"/><text x="551" y="56" text-anchor="middle" font-size="10" font-weight="900" fill="#dc2626">♻️ 3-PVC</text><text x="551" y="74" text-anchor="middle" font-size="7.5" fill="#991b1b">Ống nước (độc t°)</text>
+                  <rect x="594" y="38" width="70" height="48" rx="7" fill="#ecfdf5" stroke="#10b981"/><text x="629" y="56" text-anchor="middle" font-size="10" font-weight="900" fill="#047857">♻️ 4-LDPE</text><text x="629" y="74" text-anchor="middle" font-size="7.5" fill="#065f46">Túi nilon, màng</text>
+
+                  <rect x="360" y="98" width="96" height="54" rx="7" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/><text x="408" y="118" text-anchor="middle" font-size="10.5" font-weight="900" fill="#15803d">♻️ 5-PP ⭐</text><text x="408" y="135" text-anchor="middle" font-size="7.6" font-weight="800" fill="#166534">Hộp lò vi sóng</text><text x="408" y="146" text-anchor="middle" font-size="7.2" fill="#15803d">(An toàn nhất!)</text>
+                  <rect x="466" y="98" width="96" height="54" rx="7" fill="#fef2f2" stroke="#ef4444"/><text x="514" y="118" text-anchor="middle" font-size="10.5" font-weight="900" fill="#dc2626">♻️ 6-PS ⚠️</text><text x="514" y="135" text-anchor="middle" font-size="7.6" font-weight="800" fill="#991b1b">Hộp xốp</text><text x="514" y="146" text-anchor="middle" font-size="7.2" fill="#991b1b">(Cấm đựng đồ nóng!)</text>
+                  <rect x="572" y="98" width="92" height="54" rx="7" fill="#faf5ff" stroke="#a855f7"/><text x="618" y="118" text-anchor="middle" font-size="10.5" font-weight="900" fill="#7e22ce">♻️ 7-OTHER</text><text x="618" y="135" text-anchor="middle" font-size="7.6" font-weight="800" fill="#6b21a8">PC, nhựa sinh học</text><text x="618" y="146" text-anchor="middle" font-size="7.2" fill="#6b21a8">PLA / PGA</text>
+                </svg>
+                <div class="svg-hotspot-bar">
+                  <button type="button" class="svg-hotspot-btn" onclick="showSvgTip('tip-pol2', 'Cấu tạo nhựa sinh học PLA & PGA', 'PLA (Poly(lactic acid)) trùng ngưng từ CH₃-CH(OH)-COOH; PGA (Poly(glycolic acid)) trùng ngưng từ HO-CH₂-COOH. Do chứa liên kết ester (-COO-) nên vi sinh vật thủy phân hoàn toàn thành CO₂ và H₂O → dùng làm chỉ khâu phẫu thuật tự tiêu, cốc/ống hút sinh học!')">🌱 Nhựa sinh học PLA &amp; PGA</button>
+                  <button type="button" class="svg-hotspot-btn" onclick="showSvgTip('tip-pol2', 'Tại sao tuyệt đối không đốt rác thải nhựa PVC (số 3)?', 'PVC có chứa nguyên tử Chlorine (-CH₂-CHCl-)ₙ nên khi đốt cháy không hoàn toàn ở nhiệt độ thấp sẽ sinh khí HCl ăn mòn đường hô hấp và khí cực độc Dioxin gây ung thư!')">☠️ Cảnh báo đốt nhựa PVC</button>
+                </div>
+                <div id="tip-pol2" class="svg-tip-box hidden"></div>
+              </div>
+            `
+          },
+
+          /* === BÀI 11: TƠ – CAO SU – KEO DÁN TỔNG HỢP === */
+          {
+            id: 'c4_s3',
+            title: 'Bài 11: Tơ (Tự nhiên, Tổng hợp, Bán tổng hợp), Cao su (Tự nhiên & 5 Loại Tổng hợp) & 3 Keo dán Tổng hợp',
+            html: `
+              <!-- PHẦN I: TƠ -->
+              <h4 class="font-black text-base text-purple-700 dark:text-purple-300 mb-2">I. TƠ (Fibers — Polymer mạch không phân nhánh, xếp song song)</h4>
+              <div class="overflow-x-auto">
+                <table class="w-full text-xs border-collapse">
+                  <thead>
+                    <tr class="bg-slate-100 dark:bg-slate-800 text-left">
+                      <th class="p-2 border border-slate-200 dark:border-slate-700">Nhóm Tơ</th>
+                      <th class="p-2 border border-slate-200 dark:border-slate-700">Tên Tơ (M<sub>0</sub>) &amp; Thành phần / Điều chế</th>
+                      <th class="p-2 border border-slate-200 dark:border-slate-700">Tính chất đặc trưng &amp; Ứng dụng (Đầy đủ PDF)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td class="p-2 border border-slate-200 dark:border-slate-700 font-bold text-emerald-600" rowspan="3">Tơ Tự nhiên</td><td class="p-2 border border-slate-200 dark:border-slate-700"><strong>Bông:</strong> Quả cây bông (<strong>95–98% cellulose</strong>)</td><td class="p-2 border border-slate-200 dark:border-slate-700">Mềm nhẹ, thấm hút rất cao, dính bẩn/dầu nhưng giặt sạch được, không dị ứng &rarr; <strong>vải cotton</strong>.</td></tr>
+                    <tr><td class="p-2 border border-slate-200 dark:border-slate-700"><strong>Len:</strong> Lông cừu/dê/lạc đà/thỏ (<strong>polypeptide/protein</strong>)</td><td class="p-2 border border-slate-200 dark:border-slate-700">Mềm mịn, cách nhiệt, giữ ấm tốt &rarr; áo len, áo choàng, khăn, chăn, thảm.</td></tr>
+                    <tr><td class="p-2 border border-slate-200 dark:border-slate-700"><strong>Tơ tằm:</strong> Kén sâu tằm (<strong>protein polypeptide</strong>)</td><td class="p-2 border border-slate-200 dark:border-slate-700">Thoáng khí, hấp thụ nhiệt kém, ít bám bụi, óng ả, hút ẩm tốt &rarr; <strong>vải lụa mùa hè</strong>.</td></tr>
+
+                    <tr class="bg-blue-50/40 dark:bg-blue-950/20"><td class="p-2 border border-slate-200 dark:border-slate-700 font-bold text-blue-600" rowspan="3">Tơ Tổng hợp</td><td class="p-2 border border-slate-200 dark:border-slate-700"><strong>Capron / Nylon-6 (M=113):</strong> Polyamide — Trùng ngưng &varepsilon;-aminocaproic acid HOẶC Trùng hợp &varepsilon;-caprolactam</td><td class="p-2 border border-slate-200 dark:border-slate-700">Dai bền, dáng đẹp hơn tơ tằm, giặt mau khô, chống mài mòn; <span class="hl-red">kém bền nhiệt, acid &amp; kiềm</span> &rarr; võng, lưới bắt cá, chỉ khâu, dây thừng.</td></tr>
+                    <tr class="bg-blue-50/40 dark:bg-blue-950/20"><td class="p-2 border border-slate-200 dark:border-slate-700"><strong>Nylon-6,6 (M=226):</strong> Polyamide — Trùng ngưng <code>H<sub>2</sub>N[CH<sub>2</sub>]<sub>6</sub>NH<sub>2</sub></code> + <code>HOOC[CH<sub>2</sub>]<sub>4</sub>COOH</code> (+ 2nH<sub>2</sub>O)</td><td class="p-2 border border-slate-200 dark:border-slate-700">Dai mềm, bóng mượt, ít thấm nước; <span class="hl-red">kém bền nhiệt, acid &amp; kiềm</span> (nhóm <code>-CO-NH-</code>) &rarr; vải lót săm lốp xe, bít tất, dây dù, dây cáp.</td></tr>
+                    <tr class="bg-blue-50/40 dark:bg-blue-950/20"><td class="p-2 border border-slate-200 dark:border-slate-700"><strong>Nitron / Olon (M=53):</strong> Tơ Vinylic — Trùng hợp <code>CH<sub>2</sub>=CH-CN</code> (acrylonitrile, xt ROOR′, t&deg;)</td><td class="p-2 border border-slate-200 dark:border-slate-700">Dai, <span class="hl-green">bền nhiệt, giữ nhiệt rất tốt</span> &rarr; đan áo rét, áo ấm, vải bạt, mái hiên, cánh buồm, sợi gia cường.</td></tr>
+
+                    <tr class="bg-amber-50/50 dark:bg-amber-950/20"><td class="p-2 border border-slate-200 dark:border-slate-700 font-bold text-amber-600" rowspan="2">Tơ Bán tổng hợp<br><em>(Nhân tạo)</em></td><td class="p-2 border border-slate-200 dark:border-slate-700"><strong>Tơ Viscose:</strong> Cellulose xử lý hóa chất (cấu trúc giống cellulose)</td><td class="p-2 border border-slate-200 dark:border-slate-700">Dai bền, thấm mồ hôi, thoáng khí, bóng mượt, giá rẻ, <strong>dễ phân hủy sinh học</strong> &rarr; trang phục thoáng mát mùa hè.</td></tr>
+                    <tr class="bg-amber-50/50 dark:bg-amber-950/20"><td class="p-2 border border-slate-200 dark:border-slate-700"><strong>Tơ Cellulose acetate:</strong> Ra đời sớm nhất; hỗn hợp <strong>diacetate</strong> <code>[C<sub>6</sub>H<sub>7</sub>O<sub>2</sub>(OH)(OCOCH<sub>3</sub>)<sub>2</sub>]<sub>n</sub></code> &amp; <strong>triacetate</strong> <code>[C<sub>6</sub>H<sub>7</sub>O<sub>2</sub>(OCOCH<sub>3</sub>)<sub>3</sub>]<sub>n</sub></code></td><td class="p-2 border border-slate-200 dark:border-slate-700">Thay H của -OH bằng nhóm <strong>acetyl (CH<sub>3</sub>CO-)</strong>; đàn hồi, bền màu, khô nhanh, <strong>cách nhiệt tốt</strong> &rarr; may áo ấm (trộn với len), vải sa tanh, dệt kim.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <!-- PHẦN II: CAO SU -->
+              <h4 class="font-black text-base text-amber-700 dark:text-amber-300 mt-4 mb-2">II. CAO SU (Rubber — Tính đàn hồi: trở lại hình dạng ban đầu khi thôi lực)</h4>
+              <ul class="list-disc pl-5 space-y-1.5">
+                <li><strong>1. Cao su tự nhiên (từ mủ cây cao su):</strong> Polyisoprene <code>(-CH<sub>2</sub>-C(CH<sub>3</sub>)=CH-CH<sub>2</sub>-)<sub>n</sub></code> với toàn bộ nối đôi ở <span class="hl-yellow">cấu hình cis</span>! Không dẫn điện, không thấm khí/nước, không tan trong nước/ethanol nhưng <span class="hl-blue">tan trong xăng và benzene</span>. Nhược điểm: dễ lão hóa (không khí, ánh sáng, nhiệt) &amp; khoảng nhiệt đàn hồi hẹp &rarr; <strong>lưu hóa với S</strong> (cầu nối <code>-S-S-</code>) giúp đàn hồi cao, chịu nhiệt, lâu mòn, khó tan hơn!</li>
+                <li><strong>2. Năm loại Cao su Tổng hợp (Đầy đủ phản ứng &amp; tính chất chuẩn PDF):</strong>
+                  <div class="overflow-x-auto mt-1.5">
+                    <table class="w-full text-xs border-collapse">
+                      <thead><tr class="bg-slate-100 dark:bg-slate-800 text-left"><th class="p-2 border border-slate-200 dark:border-slate-700">Loại Cao su</th><th class="p-2 border border-slate-200 dark:border-slate-700">Phản ứng tạo thành</th><th class="p-2 border border-slate-200 dark:border-slate-700">Tính chất nổi bật &amp; Ứng dụng</th></tr></thead>
+                      <tbody>
+                        <tr><td class="p-2 border border-slate-200 dark:border-slate-700 font-bold">Cao su Buna (54)</td><td class="p-2 border border-slate-200 dark:border-slate-700 font-mono">Trùng hợp buta-1,3-diene (xt Na, t&deg;, P)</td><td class="p-2 border border-slate-200 dark:border-slate-700">Đàn hồi &amp; độ bền kém cao su tự nhiên; chống mòn, chịu uốn &rarr; lốp xe.</td></tr>
+                        <tr><td class="p-2 border border-slate-200 dark:border-slate-700 font-bold text-blue-600">Cao su Buna-S</td><td class="p-2 border border-slate-200 dark:border-slate-700 font-mono">Đồng trùng hợp buta-1,3-diene + styrene (Na)</td><td class="p-2 border border-slate-200 dark:border-slate-700">Đàn hồi &amp; độ bền cao &rarr; lốp ô tô/xe máy, đế giày, đệm lót, chống thấm.</td></tr>
+                        <tr><td class="p-2 border border-slate-200 dark:border-slate-700 font-bold text-emerald-600">Cao su Buna-N</td><td class="p-2 border border-slate-200 dark:border-slate-700 font-mono">Đồng trùng hợp buta-1,3-diene + acrylonitrile (Na)</td><td class="p-2 border border-slate-200 dark:border-slate-700"><span class="hl-green">Tính chống dầu cực tốt!</span> &rarr; găng tay y tế, vòng đệm, gioăng môi trường hóa chất.</td></tr>
+                        <tr><td class="p-2 border border-slate-200 dark:border-slate-700 font-bold">Cao su Isoprene (68)</td><td class="p-2 border border-slate-200 dark:border-slate-700 font-mono">Trùng hợp isoprene CH<sub>2</sub>=C(CH<sub>3</sub>)-CH=CH<sub>2</sub></td><td class="p-2 border border-slate-200 dark:border-slate-700">Đàn hồi tốt, bền, chịu nhiệt, chống mài mòn &rarr; lốp xe, đệm giảm xóc, thiết bị y tế.</td></tr>
+                        <tr><td class="p-2 border border-slate-200 dark:border-slate-700 font-bold text-rose-600">Cao su Chloroprene</td><td class="p-2 border border-slate-200 dark:border-slate-700 font-mono">Trùng hợp chloroprene <strong>CH<sub>2</sub>=C(Cl)-CH=CH<sub>2</sub></strong></td><td class="p-2 border border-slate-200 dark:border-slate-700">Đàn hồi cao, <span class="hl-red">KHÔNG CHÁY</span>, kháng dầu mỡ &amp; <strong>ozone</strong> &rarr; bọc ống thủy lực, ống nhún.</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </li>
+              </ul>
+
+              <!-- PHẦN III: KEO DÁN TỔNG HỢP -->
+              <h4 class="font-black text-base text-sky-700 dark:text-sky-300 mt-4 mb-2">III. KEO DÁN TỔNG HỢP (Không làm biến đổi bản chất 2 vật liệu rắn được dán!)</h4>
+              <p class="text-xs sm:text-sm mb-2"><strong>Bản chất kết dính:</strong> Tạo lớp màng rất mỏng bền vững (<span class="hl-blue">kết dính nội</span>) và bám chắc vào bề mặt hai mảnh vật liệu (<span class="hl-green">kết dính ngoại</span>).</p>
+              <div class="formula-strip">
+                <div class="formula-chip text-xs">
+                  <div class="font-extrabold text-amber-600 mb-1">1. Nhựa vá săm</div>
+                  <div>Dung dịch keo của <strong>cao su</strong> hòa tan trong dung môi hữu cơ (<strong>toluene, xylene, xăng</strong>) &rarr; bay hơi dung môi tạo màng cao su vá săm lốp.</div>
+                </div>
+                <div class="formula-chip text-xs border-blue-300 dark:border-blue-800">
+                  <div class="font-extrabold text-blue-600 mb-1">2. Keo dán Epoxy (Keo 2 thành phần AB)</div>
+                  <div>TP1: hợp chất chứa 2 nhóm <strong>epoxy</strong> ở 2 đầu + TP2: chất đóng rắn <strong>amine</strong> (VD: <code>H<sub>2</sub>N-[CH<sub>2</sub>]<sub>2</sub>-NH-[CH<sub>2</sub>]<sub>2</sub>-NH<sub>2</sub></code>) &rarr; tạo <strong>mạng không gian</strong> siêu bền (dán kim loại, gỗ, bê tông, thủy tinh, sứ).</div>
+                </div>
+                <div class="formula-chip text-xs border-emerald-300 dark:border-emerald-800">
+                  <div class="font-extrabold text-emerald-600 mb-1">3. Keo Urea – Formaldehyde</div>
+                  <div>Trùng ngưng: <code>n(NH<sub>2</sub>)<sub>2</sub>CO + nHCHO &rarr; (-NH-CO-NH-CH<sub>2</sub>-)<sub>n</sub> + nH<sub>2</sub>O</code>. Khi dùng thêm <span class="hl-red">chất đóng rắn loại ACID</span> (<strong>NH<sub>4</sub>Cl, oxalic acid, lactic acid</strong>) tạo mạng không gian! Dán gỗ, ván ép, chịu dầu mỡ.</div>
+                </div>
+              </div>
+
+              <!-- SVG 4.3: cis-Polyisoprene + Cơ chế Keo dán Epoxy & Kết dính nội/ngoại -->
+              <div class="svg-card">
+                <div class="text-xs font-bold text-slate-600 dark:text-slate-300 mb-2 text-center">Hình 4.3: Cấu hình <em>cis</em>-Polyisoprene (Cao su thiên nhiên) &amp; Cơ chế Kết dính Keo Epoxy (Mạng không gian)</div>
+                <svg viewBox="0 0 680 155" class="w-full max-w-2xl" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="6" y="6" width="668" height="143" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+                  <!-- Left: cis-polyisoprene -->
+                  <text x="165" y="25" text-anchor="middle" font-size="10" font-weight="900" fill="#b45309">1. Cấu hình cis-Polyisoprene (Mạch cùng phía!)</text>
+                  <line x1="125" y1="74" x2="195" y2="74" stroke="#dc2626" stroke-width="2.6"/>
+                  <line x1="125" y1="81" x2="195" y2="81" stroke="#dc2626" stroke-width="2.6"/>
+                  <text x="115" y="81" text-anchor="middle" font-size="11" font-weight="900" fill="#0f172a">C</text>
+                  <text x="205" y="81" text-anchor="middle" font-size="11" font-weight="900" fill="#0f172a">C</text>
+                  <!-- Top: CH3 and H -->
+                  <line x1="110" y1="68" x2="90" y2="48" stroke="#475569" stroke-width="2"/><text x="74" y="46" text-anchor="middle" font-size="9.5" font-weight="800" fill="#475569">CH₃</text>
+                  <line x1="210" y1="68" x2="230" y2="48" stroke="#475569" stroke-width="2"/><text x="242" y="46" text-anchor="middle" font-size="9.5" font-weight="800" fill="#475569">H</text>
+                  <!-- Bottom: Both -CH2- main chain on SAME side (cis!) -->
+                  <line x1="110" y1="88" x2="80" y2="112" stroke="#16a34a" stroke-width="2.6"/><text x="58" y="122" text-anchor="middle" font-size="9.5" font-weight="900" fill="#15803d">—CH₂</text>
+                  <line x1="210" y1="88" x2="240" y2="112" stroke="#16a34a" stroke-width="2.6"/><text x="262" y="122" text-anchor="middle" font-size="9.5" font-weight="900" fill="#15803d">CH₂—</text>
+                  <rect x="34" y="128" width="262" height="16" rx="4" fill="#dcfce7"/><text x="165" y="139" text-anchor="middle" font-size="8" font-weight="800" fill="#166534">2 mạch chính cùng phía (cis) → Mạch cuộn xoắn tạo ĐÀN HỒI!</text>
+
+                  <line x1="330" y1="18" x2="330" y2="138" stroke="#cbd5e1" stroke-dasharray="4,4"/>
+
+                  <!-- Right: Adhesive mechanism -->
+                  <text x="504" y="25" text-anchor="middle" font-size="10" font-weight="900" fill="#1d4ed8">2. Cơ chế Kết dính của Keo dán (Nội &amp; Ngoại)</text>
+                  <rect x="366" y="40" width="276" height="24" rx="5" fill="#cbd5e1" stroke="#475569"/><text x="504" y="56" text-anchor="middle" font-size="9" font-weight="800" fill="#1e293b">Vật liệu rắn A (Gỗ / Kim loại / Gốm sứ — KHÔNG đổi chất)</text>
+                  <rect x="366" y="72" width="276" height="28" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/><text x="504" y="90" text-anchor="middle" font-size="9" font-weight="900" fill="#1d4ed8">Màng keo mỏng bền vững (Kết dính NỘI • Mạng không gian)</text>
+                  <rect x="366" y="108" width="276" height="24" rx="5" fill="#cbd5e1" stroke="#475569"/><text x="504" y="124" text-anchor="middle" font-size="9" font-weight="800" fill="#1e293b">Vật liệu rắn B (Bám chắc mặt tiếp xúc = Kết dính NGOẠI)</text>
+                </svg>
+                <div class="svg-hotspot-bar">
+                  <button type="button" class="svg-hotspot-btn" onclick="showSvgTip('tip-pol3', 'So sánh Chất đóng rắn: Keo Epoxy vs Keo Urea-formaldehyde (Cực hay bẫy!)', '• Keo Epoxy dùng chất đóng rắn là AMINE đa chức (VD: H₂N-[CH₂]₂-NH-[CH₂]₂-NH₂) có tính base.\n• Keo Urea-formaldehyde dùng chất đóng rắn loại ACID (VD: NH₄Cl, oxalic acid, lactic acid)!')">🧪 So sánh Chất đóng rắn 2 loại keo</button>
+                  <button type="button" class="svg-hotspot-btn" onclick="showSvgTip('tip-pol3', 'Phân biệt Tính Dẻo vs Tính Đàn hồi', '• Tính dẻo (Chất dẻo): Biến dạng khi chịu nhiệt/áp lực và GIỮ NGUYÊN hình dạng mới khi thôi lực.\n• Tính đàn hồi (Cao su): Biến dạng khi chịu lực và TRỞ LẠI HÌNH DẠNG BAN ĐẦU khi thôi lực!')">⚖️ Tính Dẻo vs Đàn hồi</button>
+                </div>
+                <div id="tip-pol3" class="svg-tip-box hidden"></div>
+              </div>
+            `
+          },
+
+          /* === MỤC 4: TỔNG ÔN 9.0+ & ĐÍNH CHÍNH PDF === */
+          {
+            id: 'c4_s4',
+            title: '4. Tổng ôn 9.0+: Bảng M₀ 12 Polymer, Toán Đồng trùng hợp/Lưu hóa (Flexio 799) & Đính chính 2 Lỗi Tài liệu',
+            html: `
+              <div class="trap-box text-xs sm:text-sm mb-3">
+                <strong>🔍 ĐÍNH CHÍNH 2 LỖI IN ẤN TRONG TÀI LIỆU PDF CHƯƠNG POLYMER (Hoàng sửa ngay vào tập!):</strong>
+                <ol class="list-decimal pl-5 mt-1 space-y-1">
+                  <li><strong>Trang 6 (Nhựa phân hủy sinh học &amp; 3R):</strong> Tài liệu gõ nhầm chính tả <em>polyactic acid, polyglyconic acid</em> và <em>Reused</em> &rarr; tên chuẩn tiếng Anh GDPT 2018 là <span class="hl-green">polylactic acid (PLA)</span>, <span class="hl-green">polyglycolic acid (PGA)</span> và <span class="hl-green">Reuse</span>!</li>
+                  <li><strong>Trang 11 (Công thức Chloroprene):</strong> Phản ứng trùng hợp in thiếu 1 gạch nối đôi <code>CH<sub>2</sub>=C(Cl)-CH-CH<sub>2</sub></code> &rarr; công thức đúng phải là <span class="hl-green">CH<sub>2</sub>=C(Cl)-CH=CH<sub>2</sub></span> (2-chlorobuta-1,3-diene)! <em>(Và lưu ý thêm ở Trang 1: nhựa vá săm thực chất là dung dịch keo của cao su trong dung môi hữu cơ, được xếp vào mục Keo dán).</em></li>
+                </ol>
+              </div>
+
+              <ul class="list-disc pl-5 space-y-2">
+                <li><strong>Bảng Khối lượng Mắt xích (M<sub>0</sub>) bắt buộc nhớ để bấm <code>n = M<sub>polymer</sub> / M<sub>0</sub></code>:</strong>
+                  <div class="formula-strip">
+                    <div class="formula-chip text-xs"><strong>Chất dẻo kinh điển:</strong><br>PE: <code>28</code> &bull; PP: <code>42</code> &bull; PVC: <code>62,5</code><br>PS: <code>104</code> &bull; PMMA: <code>100</code> &bull; Teflon: <code>100</code></div>
+                    <div class="formula-chip text-xs"><strong>Tơ &amp; Cao su hay thi:</strong><br>Nitron: <code>53</code> &bull; Nylon-6: <code>113</code> &bull; Nylon-6,6: <code>226</code><br>PET: <code>192</code> &bull; Buna: <code>54</code> &bull; Isoprene: <code>68</code></div>
+                  </div>
+                </li>
+                <li><span class="hl-purple">3 Dạng Toán Polymer phân loại 8.5–9.0+ (Hay ra Phần III Trả lời ngắn):</span>
+                  <div class="eq-box">
+                    1. <strong>Đồng trùng hợp Cao su Buna-S (tỉ lệ mắt xích a : b):</strong><br>
+                    &nbsp;&nbsp;<code>m<sub>cao su</sub> = 54a + 104b</code> &nbsp;và&nbsp; <code>n<sub>Br₂</sub> = a</code> (chỉ mắt xích butadiene cộng Br<sub>2</sub>!) &rArr; Ra ngay <code>a : b</code>!<br>
+                    2. <strong>Đồng trùng hợp Cao su Buna-N (tỉ lệ a : b theo %N):</strong><br>
+                    &nbsp;&nbsp;<code>%m<sub>N</sub> = 14b / (54a + 53b) &times; 100%</code> (cho <code>b = 1</code>, bấm SHIFT SOLVE ra <code>a</code> trong 2 giây!)<br>
+                    3. <strong>Lưu hóa Cao su tạo cầu nối <code>-S-S-</code> (cứ k mắt xích isoprene có 1 cầu -S-S-):</strong><br>
+                    &nbsp;&nbsp;<code>%m<sub>S</sub> = 64 / (68k + 62) &times; 100%</code> (thay 2H bằng 2S nên tăng <code>64 &minus; 2 = 62</code>!)
+                  </div>
+                </li>
+                <li><span class="hl-red">Mẹo Chống Bẫy Câu Đếm Polymer TRÙNG NGƯNG (100% không nhầm):</span> Chỉ cần thuộc đúng <strong>6 cái tên Trùng ngưng</strong>: <span class="hl-yellow">Nylon-6,6 &bull; Nylon-6 (cả 2) &bull; Nylon-7 &bull; PET (Lapsan/Dacron) &bull; Nhựa PPF (Novolac/Rezit) &bull; Keo Urea-formaldehyde</span>. Toàn bộ PE, PP, PVC, PS, PMMA, Teflon, Nitron và 5 loại Cao su đều là <strong>TRÙNG HỢP</strong>!</li>
+              </ul>
+
+              <details class="mt-3 rounded-xl border border-amber-300 dark:border-amber-800 bg-amber-50/60 dark:bg-amber-950/30 p-3.5 text-xs sm:text-sm">
+                <summary class="font-extrabold text-amber-900 dark:text-amber-300 cursor-pointer">🎯 Ví dụ Thực chiến 9.0+ (Nhấn xem lời giải &amp; Flexio 799): Cao su lưu hóa chứa 2% S</summary>
+                <div class="mt-2.5 pt-2.5 border-t border-amber-200 dark:border-amber-800/60 space-y-1.5">
+                  <p><strong>Đề bài:</strong> Một loại cao su lưu hóa chứa <code>2%</code> lưu huỳnh (S) về khối lượng. Giả thiết S đã thay thế H ở nhóm -CH<sub>2</sub>- tạo cầu nối disulfide <code>-S-S-</code>. Trung bình có bao nhiêu mắt xích isoprene có 1 cầu nối disulfide?</p>
+                  <p><strong>Bấm Flexio 799 (1 dòng SHIFT SOLVE):</strong> <code>64 &divide; (68X + 62) = 0.02</code> &rarr; <span class="fkey fkey-shift">SHIFT</span> <span class="fkey">CALC</span> <span class="fkey">=</span> &rarr; <strong>X &approx; 46,1 &rArr; 46 mắt xích</strong>!</p>
+                </div>
+              </details>
             `
           }
         ],
         chainId: 'polymer_chain',
         miniMcq: {
-          q: 'Cặp tơ nào sau đây đều thuộc loại tơ bán tổng hợp (tơ nhân tạo)?',
-          opts: ['Tơ tằm và tơ viscose', 'Tơ viscose và tơ cellulose acetate', 'Tơ nylon-6,6 và tơ nitron', 'Tơ capron và tơ cellulose acetate'],
+          q: 'Chất đóng rắn thường được thêm vào khi sử dụng keo dán Epoxy và keo dán Urea–formaldehyde lần lượt thuộc loại chất nào sau đây?',
+          opts: ['Acid và Amine', 'Amine (như H₂N-[CH₂]₂-NH-[CH₂]₂-NH₂) và Acid (như NH₄Cl, oxalic acid)', 'Đều là dung dịch NaOH đặc', 'Đều là lưu huỳnh (S) đun nóng'],
           ans: 1,
-          exp: 'Tơ viscose và tơ cellulose acetate đều đi từ nguồn polymer thiên nhiên là cellulose rồi chế hóa hóa học nên là tơ bán tổng hợp.'
+          exp: 'Keo dán Epoxy dùng chất đóng rắn là AMINE đa chức; còn keo dán Urea–formaldehyde dùng chất đóng rắn loại ACID (ammonium chloride, oxalic acid, lactic acid) để khâu mạch thành mạng không gian!'
         },
         miniTf: {
-          stem: 'Xét các nhận định về vật liệu polymer trong thực tiễn:',
+          stem: 'Xét các kiến thức về Đại cương Polymer, Chất dẻo, Composite, Tơ, Cao su và Keo dán (Chuẩn PDF & GDPT 2018):',
           items: [
-            { text: 'a) Tơ nitron (olon) được tổng hợp bằng phản ứng trùng ngưng từ acrylonitrile (CH₂=CH-CN).', ans: false, exp: 'Sai! Tơ nitron được điều chế bằng phản ứng TRÙNG HỢP (phá vỡ nối đôi C=C).' },
-            { text: 'b) Không nên giặt quần áo bằng tơ tằm hoặc tơ nylon bằng xà phòng có độ kiềm cao hay nước quá nóng.', ans: true, exp: 'Đúng! Vì chúng đều chứa liên kết amide -CO-NH- dễ bị thủy phân trong môi trường kiềm hoặc acid.' },
-            { text: 'c) Cao su thiên nhiên là polymer của isoprene với các mắt xích đều ở dạng cấu hình cis.', ans: true, exp: 'Đúng! Chính cấu hình cis giúp mạch cao su thiên nhiên có độ đàn hồi cao.' },
-            { text: 'd) Hộp nhựa ký hiệu số 5 (PP) chịu nhiệt tốt và an toàn hơn để đựng thực phẩm nóng so với hộp xốp số 6 (PS).', ans: true, exp: 'Đúng! PP có nhiệt độ nóng chảy cao hơn và không giải phóng monomer styrene độc hại như PS khi gặp đồ nóng.' }
+            { text: 'a) Các polymer nhiệt rắn (như nhựa PPF/rezit dùng làm tay cầm chảo, vỏ công tắc điện) dễ nóng chảy khi đun nóng nên rất thuận tiện để tái chế nhiều lần.', ans: false, exp: 'Sai! Polymer nhiệt rắn KHÔNG nóng chảy mà bị phân hủy khi nung nóng nên chỉ tạo hình 1 lần và KHÔNG tái chế được!' },
+            { text: 'b) Phản ứng đun nóng poly(vinyl acetate) (PVAc) với dung dịch NaOH tạo poly(vinyl alcohol) (PVA) thuộc loại phản ứng giữ nguyên mạch polymer.', ans: true, exp: 'Đúng! Phản ứng chỉ xảy ra ở nhóm thế -OCOCH₃ đính vào mạch, không cắt đứt mạch chính carbon.' },
+            { text: 'c) Tơ cellulose acetate là tơ bán tổng hợp, thường là hỗn hợp của cellulose diacetate và cellulose triacetate.', ans: true, exp: 'Đúng! Nhóm -OH của cellulose được thay H bằng nhóm acetyl (CH₃CO-) tạo hỗn hợp diacetate và triacetate.' },
+            { text: 'd) Cao su chloroprene được điều chế bằng phản ứng trùng hợp chloroprene, có đặc tính không cháy và kháng dầu mỡ, ozone rất tốt.', ans: true, exp: 'Đúng! Do chứa nguyên tử Cl trong mạch nên cao su chloroprene khó cháy, bền cơ học và kháng dầu/ozone.' }
           ]
         }
       },
@@ -2199,7 +2822,11 @@
       { id: 'p31', ch: 'c3', type: 'mcq', q: 'Cho 5 đồng phân amine chứa vòng benzene ứng với công thức C₇H₉N. Trong số đó có bao nhiêu đồng phân là arylamine (amine thơm) và chất nào làm quỳ tím hóa xanh?', opts: ['4 arylamine; benzylamine (C₆H₅CH₂NH₂) làm xanh quỳ tím', '5 arylamine; không chất nào làm đổi màu quỳ tím', '3 arylamine; N-methylaniline làm xanh quỳ tím', '4 arylamine; o-toluidine làm xanh quỳ tím'], ans: 0, exp: 'Arylamine phải có N gắn trực tiếp vào vòng benzene (3 toluidine + C₆H₅NHCH₃ = 4 chất). Riêng benzylamine C₆H₅CH₂NH₂ có cầu -CH₂- nên là alkylamine, làm xanh quỳ tím!' },
       { id: 'p32', ch: 'c3', type: 'mcq', q: 'Tên bán hệ thống của Lysine (H₂N-[CH₂]₄-CH(NH₂)-COOH) và tên gọi của tripeptide Gly-Ala-Val lần lượt là:', opts: ['α,δ-diaminovaleric acid và glycylalanylvaline', 'α,ε-diaminocaproic acid và glycylalanylvaline', 'α,ε-diaminocaproic acid và valylalanylglycine', '2,6-diaminohexanoic acid và glycylalanylvalyl'], ans: 1, exp: 'Lysine có 6 C (acid caproic) với 2 nhóm -NH₂ ở vị trí C2 (α) và C6 (ε) → α,ε-diaminocaproic acid. Peptide đọc từ đầu N sang đầu C → glycylalanylvaline.' },
       { id: 'p33', ch: 'c3', type: 'mcq', q: 'Thực hiện phản ứng màu biuret cho lòng trắng trứng: Bước 1 cho 1 mL NaOH 30% + 1 giọt CuSO₄ 2%; Bước 2 thêm 1 mL lòng trắng trứng lắc đều. Nhận xét nào sau đây SAI?', opts: ['Sau bước 1 xuất hiện kết tủa màu xanh lam của Cu(OH)₂.', 'Sau bước 2 kết tủa tan ra tạo dung dịch phức màu tím đặc trưng.', 'Ở bước 1 có thể thay dung dịch NaOH 30% bằng dung dịch KOH 30%.', 'Ở bước 1 có thể thay dung dịch CuSO₄ 2% bằng dung dịch FeSO₄ 2%.'], ans: 3, exp: 'Phản ứng biuret đặc trưng với phức đồng(II) (có thể thay CuSO₄ bằng CuCl₂, Cu(NO₃)₂) nhưng TUYỆT ĐỐI KHÔNG thay bằng FeSO₄!' },
-      { id: 'p34', ch: 'c3', type: 'mcq', q: 'Đốt cháy hoàn toàn m gam một amine no, đơn chức, mạch hở X thu được 0,6 mol CO₂ và 0,9 mol H₂O. Số mol của amine X đã đốt cháy và công thức phân tử của X là:', opts: ['0,2 mol và C₃H₉N', '0,3 mol và C₂H₇N', '0,15 mol và C₄H₁₁N', '0,2 mol và C₂H₇N'], ans: 0, exp: 'Áp công thức vàng đốt cháy amine no, đơn, hở: n(amine) = (n(H₂O) − n(CO₂)) / 1,5 = (0,9 − 0,6) / 1,5 = 0,2 mol → Số C = 0,6 / 0,2 = 3 → C₃H₉N!' }
+      { id: 'p34', ch: 'c3', type: 'mcq', q: 'Đốt cháy hoàn toàn m gam một amine no, đơn chức, mạch hở X thu được 0,6 mol CO₂ và 0,9 mol H₂O. Số mol của amine X đã đốt cháy và công thức phân tử của X là:', opts: ['0,2 mol và C₃H₉N', '0,3 mol và C₂H₇N', '0,15 mol và C₄H₁₁N', '0,2 mol và C₂H₇N'], ans: 0, exp: 'Áp công thức vàng đốt cháy amine no, đơn, hở: n(amine) = (n(H₂O) − n(CO₂)) / 1,5 = (0,9 − 0,6) / 1,5 = 0,2 mol → Số C = 0,6 / 0,2 = 3 → C₃H₉N!' },
+      { id: 'p35', ch: 'c4', type: 'mcq', q: 'Phát biểu nào sau đây ĐÚNG khi nói về phản ứng tăng mạch (khâu mạch) polymer?', opts: ['Lưu hóa cao su tạo các cầu nối -CH₂- giữa các mạch polyisoprene.', 'Đun nhựa rezol ở 150°C tách H₂O tạo nhựa rezit có các cầu nối -CH₂- dạng mạng không gian.', 'Nhiệt phân polystyrene thu lại monomer styrene là phản ứng tăng mạch polymer.', 'Polymer sau khi khâu mạch sẽ dễ nóng chảy và dễ tan trong dung môi hữu cơ hơn.'], ans: 1, exp: 'Lưu hóa cao su tạo cầu nối disulfide -S-S-; còn nhựa rezol (150°C) tách H₂O tạo nhựa rezit với cầu nối -CH₂- bền chắc, khó nóng chảy và khó tan hơn!' },
+      { id: 'p36', ch: 'c4', type: 'mcq', q: 'Thủy tinh hữu cơ plexiglass (PMMA) có khả năng cho ánh sáng truyền qua gần 90% được điều chế bằng phản ứng trùng hợp monomer nào sau đây?', opts: ['CH₂=CH-COOCH₃', 'CH₂=C(CH₃)-COOCH₃', 'CH₃COO-CH=CH₂', 'CH₂=CH-C₆H₅'], ans: 1, exp: 'PMMA là poly(methyl methacrylate), điều chế bằng cách trùng hợp methyl methacrylate: CH₂=C(CH₃)-COOCH₃.' },
+      { id: 'p37', ch: 'c4', type: 'mcq', q: 'Trong cấu tạo của vật liệu composite, vai trò chính của vật liệu nền và vật liệu cốt lần lượt là:', opts: ['Tăng tính cơ lí và tạo màu sắc cho vật liệu', 'Liên kết vật liệu cốt tạo tính thống nhất và tăng tính chất cơ lí', 'Làm giảm khối lượng riêng và tăng khả năng tan trong nước', 'Phân hủy sinh học và làm chất đóng rắn'], ans: 1, exp: 'Vật liệu nền (polymer, kim loại, gốm) liên kết các vật liệu cốt tạo tính thống nhất; vật liệu cốt (sợi, bột, hạt) giúp tăng tính chất cơ lí.' },
+      { id: 'p38', ch: 'c4', type: 'mcq', q: 'Cặp polymer nào sau đây đều có khả năng phân hủy sinh học nhanh nhờ vi sinh vật (thân thiện môi trường)?', opts: ['PE và PVC', 'PS và Teflon', 'Polylactic acid (PLA) và Polyglycolic acid (PGA)', 'PP và Nhựa bakelite'], ans: 2, exp: 'PLA và PGA là các polyester sinh học dễ bị vi khuẩn phân hủy trong thời gian ngắn thành CO₂ và H₂O.' }
     ];
 
     /* =========================================================================
@@ -2310,7 +2937,11 @@
       { id: 'fc29', ch: 'Chương 3', front: 'Phân biệt phản ứng với HNO₂ của Amine bậc 1 (béo vs thơm), bậc 2 và bậc 3?', back: '• Bậc 1 béo: → R-OH + N₂↑ + H₂O\n• Aniline (0–5°C): → Muối diazonium [C₆H₅N₂]⁺Cl⁻ (40–50°C → Phenol + N₂↑)\n• Bậc 2 (0–5°C): → Nitrosoamine R-N(R\')-N=O + H₂O\n• Bậc 3: KHÔNG phản ứng!' },
       { id: 'fc30', ch: 'Chương 3', front: 'Công thức giải nhanh đốt cháy Amine no, đơn, hở & Số đồng phân C₅H₁₃N?', back: 'n(H₂O) − n(CO₂) = 1,5 · n(amine no, đơn, hở)\nC₅H₁₃N có 17 đồng phân (8 bậc 1 • 6 bậc 2 • 3 bậc 3 — không áp dụng 2ⁿ⁻¹!).' },
       { id: 'fc31', ch: 'Chương 3', front: 'Phân biệt Muối ammonium của Amine với Acid mạnh vs Acid yếu?', back: '• Với acid mạnh (CH₃NH₃Cl, C₆H₅NH₃Cl): CHỈ tác dụng base mạnh → KHÔNG lưỡng tính!\n• Với acid yếu (HCOONH₃C₂H₅, (C₂H₅NH₃)₂CO₃): Tác dụng CẢ acid mạnh lẫn base mạnh → LƯỠNG TÍNH!' },
-      { id: 'fc32', ch: 'Chương 3', front: 'Phân biệt Protein hình sợi vs Protein hình cầu & CTPT chuẩn của t-Peptide no?', back: '• Hình sợi (KHÔNG tan): α-keratin, collagen, myosin, fibroin.\n• Hình cầu (Tan tạo dd keo): albumin (lòng trắng trứng), hemoglobin.\n• CTPT chuẩn t-peptide no: CₙH₂ₙ₋ₜ₊₂NₜOₜ₊₁!' }
+      { id: 'fc32', ch: 'Chương 3', front: 'Phân biệt Protein hình sợi vs Protein hình cầu & CTPT chuẩn của t-Peptide no?', back: '• Hình sợi (KHÔNG tan): α-keratin, collagen, myosin, fibroin.\n• Hình cầu (Tan tạo dd keo): albumin (lòng trắng trứng), hemoglobin.\n• CTPT chuẩn t-peptide no: CₙH₂ₙ₋ₜ₊₂NₜOₜ₊₁!' },
+      { id: 'fc33', ch: 'Chương 4', front: 'Phân biệt Polymer Nhiệt dẻo vs Polymer Nhiệt rắn & 2 phản ứng Khâu mạch?', back: '• Nhiệt dẻo (PE, PP, PVC, PS): nóng chảy tạo hình nhiều lần, tái chế được.\n• Nhiệt rắn (PPF/Rezit): nung bị phân hủy (KO nóng chảy), KO tái chế!\n• Khâu mạch: Lưu hóa cao su (cầu -S-S-); Rezol → Rezit ở 150°C (cầu -CH₂-).' },
+      { id: 'fc34', ch: 'Chương 4', front: 'Hai thành phần cơ bản của Vật liệu Composite & 2 loại Polymer phân hủy sinh học?', back: '• Composite = Vật liệu NỀN (liên kết, tạo tính thống nhất) + Vật liệu CỐT (sợi/bột/hạt tăng cơ lí).\n• Nhựa sinh học dễ phân hủy: Polylactic acid (PLA) và Polyglycolic acid (PGA).' },
+      { id: 'fc35', ch: 'Chương 4', front: 'Thành phần của Tơ Cellulose acetate & Đặc tính nổi bật của Cao su Buna-N và Chloroprene?', back: '• Tơ cellulose acetate = hỗn hợp cellulose diacetate + triacetate (thay H bằng nhóm acetyl CH₃CO-).\n• Buna-N: chống dầu mỡ cực tốt.\n• Chloroprene: KHÔNG CHÁY, kháng dầu mỡ & ozone!' },
+      { id: 'fc36', ch: 'Chương 4', front: 'Cơ chế kết dính của Keo dán & Chất đóng rắn của Epoxy vs Urea-formaldehyde?', back: '• Cơ chế: tạo màng mỏng bền vững (kết dính nội) bám chắc 2 bề mặt (kết dính ngoại), KHÔNG biến đổi chất vật liệu.\n• Đóng rắn Epoxy: Amine đa chức (H₂N-[CH₂]₂-NH-[CH₂]₂-NH₂).\n• Đóng rắn Urea-formaldehyde: Chất loại ACID (NH₄Cl, oxalic acid, lactic acid)!' }
     ];
 
     /* =========================================================================
