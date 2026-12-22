@@ -1473,15 +1473,34 @@
            6. VIEW 2: FLASHCARDS (SRS LẶP LẠI NGẮT QUÃNG)
            ========================================================================= */
 
+        const FC_SPLIT_THRESHOLD = 15; // Chỉ chia phần khi bộ thẻ có > 15 từ
+        const FC_PART_SIZE = 10;       // Mỗi phần tối đa 10 từ
+
         let fcSelectedUnit = 'unit3';
+        let fcSelectedPart = 0;
         let fcIndex = 0;
         let fcFlipped = false;
         let fcFilterStatus = 'all'; // 'all' | 'unmastered' | 'mastered'
         let fcSearchQuery = '';
         let fcViewMode = 'card'; // 'card' | 'list'
 
+        function getUnitFlashcardScope() {
+            const allUnitCards = state.flashcards.filter(c => c.unit === fcSelectedUnit);
+            const isSearching = fcSearchQuery.trim().length > 0;
+            const isSplit = !isSearching && allUnitCards.length > FC_SPLIT_THRESHOLD;
+            const totalParts = isSplit ? Math.ceil(allUnitCards.length / FC_PART_SIZE) : 1;
+            if (fcSelectedPart >= totalParts) fcSelectedPart = 0;
+
+            const scopeCards = isSplit
+                ? allUnitCards.slice(fcSelectedPart * FC_PART_SIZE, (fcSelectedPart + 1) * FC_PART_SIZE)
+                : allUnitCards;
+
+            return { allUnitCards, scopeCards, isSplit, totalParts, isSearching };
+        }
+
         function getUnitFlashcards() {
-            let cards = state.flashcards.filter(c => c.unit === fcSelectedUnit);
+            const { scopeCards } = getUnitFlashcardScope();
+            let cards = scopeCards;
             if (fcFilterStatus === 'unmastered') cards = cards.filter(c => c.status !== 'mastered');
             else if (fcFilterStatus === 'mastered') cards = cards.filter(c => c.status === 'mastered');
             if (fcSearchQuery.trim()) {
@@ -1498,21 +1517,32 @@
         function shuffleUnitFlashcards() {
             const unitCards = state.flashcards.filter(c => c.unit === fcSelectedUnit);
             const otherCards = state.flashcards.filter(c => c.unit !== fcSelectedUnit);
-            unitCards.sort(() => Math.random() - 0.5);
-            state.flashcards = [...unitCards, ...otherCards];
+            if (!fcSearchQuery.trim() && unitCards.length > FC_SPLIT_THRESHOLD) {
+                const start = fcSelectedPart * FC_PART_SIZE;
+                const end = start + FC_PART_SIZE;
+                const before = unitCards.slice(0, start);
+                const part = unitCards.slice(start, end).sort(() => Math.random() - 0.5);
+                const after = unitCards.slice(end);
+                state.flashcards = [...before, ...part, ...after, ...otherCards];
+                showToast(`Đã xáo trộn các từ trong Phần ${fcSelectedPart + 1}!`, 'info');
+            } else {
+                unitCards.sort(() => Math.random() - 0.5);
+                state.flashcards = [...unitCards, ...otherCards];
+                showToast('Đã xáo trộn bộ thẻ từ vựng!', 'info');
+            }
             fcIndex = 0;
             fcFlipped = false;
             saveState();
-            showToast('Đã xáo trộn bộ thẻ từ vựng!', 'info');
             renderFlashcards();
         }
 
         function renderFlashcards() {
-            const allUnitCards = state.flashcards.filter(c => c.unit === fcSelectedUnit);
+            const { allUnitCards, scopeCards, isSplit, totalParts, isSearching } = getUnitFlashcardScope();
             const cards = getUnitFlashcards();
             if (fcIndex >= cards.length) fcIndex = 0;
             const card = cards[fcIndex];
-            const masteredCount = allUnitCards.filter(c => c.status === 'mastered').length;
+            const scopeMastered = scopeCards.filter(c => c.status === 'mastered').length;
+            const totalMastered = allUnitCards.filter(c => c.status === 'mastered').length;
 
             document.getElementById('app-content').innerHTML = `
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
@@ -1534,24 +1564,55 @@
                 </div>
 
                 <!-- Unit / Deck Selector -->
-                <div class="flex gap-2 overflow-x-auto pb-2 mb-4">
+                <div class="flex gap-2 overflow-x-auto pb-2 mb-3">
                     ${Object.keys(UNIT_LABELS).map(u => {
                         const count = state.flashcards.filter(c => c.unit === u).length;
                         return `
-                            <button onclick="fcSelectedUnit='${u}'; fcIndex=0; fcFlipped=false; fcSearchQuery=''; renderFlashcards();" class="shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold border transition ${fcSelectedUnit===u ? 'bg-primary-600 text-white border-primary-600 shadow-sm' : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-primary-400'}">
+                            <button onclick="fcSelectedUnit='${u}'; fcSelectedPart=0; fcIndex=0; fcFlipped=false; fcSearchQuery=''; renderFlashcards();" class="shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold border transition ${fcSelectedUnit===u ? 'bg-primary-600 text-white border-primary-600 shadow-sm' : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-primary-400'}">
                                 ${UNIT_LABELS[u]} (${count})
                             </button>
                         `;
                     }).join('')}
                 </div>
 
+                <!-- Auto Part Splitter (when deck has > 15 words -> max 10 words per part) -->
+                ${isSplit ? `
+                    <div class="mb-4 p-3.5 rounded-2xl bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-200/80 dark:border-indigo-900">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                            <span class="text-xs font-bold text-indigo-800 dark:text-indigo-300">
+                                <i class="fa-solid fa-scissors mr-1.5"></i>Chia thành ${totalParts} phần (tối đa ${FC_PART_SIZE} từ/phần để dễ nhớ)
+                            </span>
+                            <span class="text-[11px] font-semibold text-indigo-600 dark:text-indigo-400">
+                                Tổng bộ đã thuộc: ${totalMastered}/${allUnitCards.length} từ
+                            </span>
+                        </div>
+                        <div class="flex flex-wrap gap-1.5">
+                            ${Array.from({ length: totalParts }, (_, pIdx) => {
+                                const start = pIdx * FC_PART_SIZE;
+                                const end = Math.min(start + FC_PART_SIZE, allUnitCards.length);
+                                const chunk = allUnitCards.slice(start, end);
+                                const chunkDone = chunk.filter(c => c.status === 'mastered').length;
+                                const isAllDone = chunkDone === chunk.length && chunk.length > 0;
+                                const isActive = fcSelectedPart === pIdx;
+                                return `
+                                    <button onclick="fcSelectedPart=${pIdx}; fcIndex=0; fcFlipped=false; renderFlashcards();" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition flex items-center gap-1.5 ${isActive ? 'bg-primary-600 text-white border-primary-600 shadow-sm' : isAllDone ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800' : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-primary-400'}">
+                                        <span>Phần ${pIdx + 1}</span>
+                                        <span class="opacity-75 text-[10px]">(${start + 1}–${end})</span>
+                                        ${isAllDone ? '<i class="fa-solid fa-circle-check text-[11px]"></i>' : ''}
+                                    </button>
+                                `;
+                            }).join('')}
+                        </div>
+                    </div>
+                ` : ''}
+
                 <!-- Filter & Search Bar -->
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 mb-5 bg-white dark:bg-slate-900 p-3 rounded-2xl border border-slate-200 dark:border-slate-800">
                     <div class="flex flex-wrap items-center gap-1.5">
                         ${[
-                            { k: 'all', l: `Tất cả (${allUnitCards.length})` },
-                            { k: 'unmastered', l: `Cần ôn (${allUnitCards.length - masteredCount})` },
-                            { k: 'mastered', l: `Đã thuộc (${masteredCount})` }
+                            { k: 'all', l: `${isSplit ? `Phần ${fcSelectedPart + 1}` : 'Tất cả'} (${scopeCards.length})` },
+                            { k: 'unmastered', l: `Cần ôn (${scopeCards.length - scopeMastered})` },
+                            { k: 'mastered', l: `Đã thuộc (${scopeMastered})` }
                         ].map(f => `
                             <button onclick="fcFilterStatus='${f.k}'; fcIndex=0; fcFlipped=false; renderFlashcards();" class="px-3 py-1.5 rounded-lg text-xs font-bold transition ${fcFilterStatus===f.k ? 'bg-primary-100 dark:bg-primary-900/50 text-primary-700 dark:text-primary-300' : 'text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800'}">${f.l}</button>
                         `).join('')}
@@ -1566,9 +1627,16 @@
                 </div>
 
                 ${!cards.length ? `
-                    <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-10 text-center">
-                        <i class="fa-regular fa-folder-open text-4xl text-slate-300 mb-3"></i>
-                        <p class="text-sm text-slate-500 dark:text-slate-400">Không có thẻ từ vựng nào khớp với bộ lọc hiện tại.</p>
+                    <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-10 text-center space-y-3">
+                        <i class="fa-regular ${isSplit && fcFilterStatus==='unmastered' ? 'fa-circle-check text-emerald-500' : 'fa-folder-open text-slate-300'} text-4xl"></i>
+                        <p class="text-sm text-slate-500 dark:text-slate-400">
+                            ${isSplit && fcFilterStatus==='unmastered' ? `Tuyệt vời! Bạn đã thuộc hết các từ trong Phần ${fcSelectedPart + 1}.` : 'Không có thẻ từ vựng nào khớp với bộ lọc hiện tại.'}
+                        </p>
+                        ${isSplit && fcSelectedPart < totalParts - 1 && fcFilterStatus==='unmastered' ? `
+                            <button onclick="fcSelectedPart++; fcIndex=0; fcFlipped=false; renderFlashcards();" class="px-4 py-2 rounded-xl bg-primary-600 hover:bg-primary-700 text-white text-xs font-bold shadow-sm transition">
+                                Chuyển sang Phần ${fcSelectedPart + 2} <i class="fa-solid fa-arrow-right ml-1"></i>
+                            </button>
+                        ` : ''}
                     </div>
                 ` : fcViewMode === 'list' ? `
                     <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm">
@@ -1587,7 +1655,7 @@
                                 <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
                                     ${cards.map((c, idx) => `
                                         <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition">
-                                            <td class="p-3 font-mono text-slate-400">${idx + 1}</td>
+                                            <td class="p-3 font-mono text-slate-400">${isSplit ? fcSelectedPart * FC_PART_SIZE + idx + 1 : idx + 1}</td>
                                             <td class="p-3 font-bold text-primary-700 dark:text-primary-300">
                                                 <div class="flex items-center gap-2">
                                                     <button onclick="speakText('${c.word.replace(/\s*\([^)]*\)/g, '').replace(/'/g, "\\'")}')" class="w-7 h-7 rounded-full bg-primary-50 dark:bg-primary-900/40 text-primary-600 dark:text-primary-400 flex items-center justify-center shrink-0 hover:scale-105 transition">
@@ -1614,8 +1682,8 @@
                 ` : `
                     <div class="max-w-xl mx-auto">
                         <div class="flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-slate-400 mb-2">
-                            <span>Thẻ ${fcIndex + 1} / ${cards.length}</span>
-                            <span class="text-emerald-600 dark:text-emerald-400">Đã thuộc: ${masteredCount}/${allUnitCards.length}</span>
+                            <span>${isSplit ? `Phần ${fcSelectedPart + 1}/${totalParts} • ` : ''}Thẻ ${fcIndex + 1} / ${cards.length}</span>
+                            <span class="text-emerald-600 dark:text-emerald-400">Đã thuộc${isSplit ? ' phần này' : ''}: ${scopeMastered}/${scopeCards.length}</span>
                         </div>
                         <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden mb-5">
                             <div class="h-full bg-primary-600 transition-all duration-300" style="width: ${Math.round(((fcIndex + 1) / cards.length) * 100)}%"></div>
@@ -1663,6 +1731,11 @@
                             <button onclick="fcIndex=(fcIndex-1+${cards.length})%${cards.length}; fcFlipped=false; renderFlashcards();" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold">
                                 <i class="fa-solid fa-arrow-left mr-1"></i> Thẻ trước
                             </button>
+                            ${isSplit && fcSelectedPart < totalParts - 1 ? `
+                                <button onclick="fcSelectedPart++; fcIndex=0; fcFlipped=false; renderFlashcards();" class="px-3.5 py-2 rounded-xl bg-indigo-50 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300 text-xs font-bold hover:bg-indigo-100 transition">
+                                    Sang Phần ${fcSelectedPart + 2} <i class="fa-solid fa-forward-step ml-1"></i>
+                                </button>
+                            ` : ''}
                             <button onclick="fcIndex=(fcIndex+1)%${cards.length}; fcFlipped=false; renderFlashcards();" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold">
                                 Thẻ tiếp <i class="fa-solid fa-arrow-right ml-1"></i>
                             </button>
@@ -1744,6 +1817,7 @@
             });
             saveState();
             closeModal();
+            fcSelectedPart = 0;
             fcIndex = 0;
             fcFlipped = false;
             showToast(`Đã thêm từ "${word}"!`, 'success');
@@ -2731,6 +2805,7 @@ wear off|/weər ɒf/|phr v|fade away, subside, diminish|giảm dần, hết tác
         let ck1GlossaryReading = 'r1'; // 'r1' | 'r2' | 'r4' | 'all'
         let ck1GlossarySearch = '';
         let ck1GlossaryFlashcardMode = false;
+        let ck1GlossaryPart = 0;
         let ck1GlossaryCardIdx = 0;
         let ck1GlossaryCardFlipped = false;
 
@@ -2950,9 +3025,19 @@ wear off|/weər ɒf/|phr v|fade away, subside, diminish|giảm dần, hết tác
                                     {k:'r4', l:'Reading 4 (74 từ)'},
                                     {k:'all', l:'Tất cả (228 từ)'}
                                 ].map(f => `
-                                    <button onclick="ck1GlossaryReading='${f.k}'; ck1GlossaryCardIdx=0; ck1GlossaryCardFlipped=false; renderCK1Vocab();" class="px-3 py-1.5 rounded-lg text-xs font-bold border transition ${ck1GlossaryReading===f.k ? 'bg-primary-600 text-white border-primary-600' : 'bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300'}">${f.l}</button>
+                                    <button onclick="ck1GlossaryReading='${f.k}'; ck1GlossaryPart=0; ck1GlossaryCardIdx=0; ck1GlossaryCardFlipped=false; renderCK1Vocab();" class="px-3 py-1.5 rounded-lg text-xs font-bold border transition ${ck1GlossaryReading===f.k ? 'bg-primary-600 text-white border-primary-600' : 'bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300'}">${f.l}</button>
                                 `).join('')}
                             </div>
+                            <button onclick="ck1GlossaryFlashcardMode=!ck1GlossaryFlashcardMode; ck1GlossaryCardFlipped=false; renderCK1Vocab();" class="px-4 py-2 rounded-xl text-xs font-bold shadow-sm transition ${ck1GlossaryFlashcardMode ? 'bg-slate-800 text-white dark:bg-slate-700' : 'bg-gradient-to-r from-primary-600 to-blue-600 text-white'}">
+                                <i class="fa-solid ${ck1GlossaryFlashcardMode ? 'fa-table' : 'fa-layer-group'} mr-1.5"></i>
+                                ${ck1GlossaryFlashcardMode ? 'Xem dạng Bảng từ vựng' : 'Học Flashcard 3D lật thẻ'}
+                            </button>
+                        </div>
+
+                        <div class="mb-4 relative">
+                            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                            <input type="text" value="${ck1GlossarySearch}" oninput="ck1GlossarySearch=this.value; ck1GlossaryPart=0; ck1GlossaryCardIdx=0; renderCK1Vocab();" placeholder="Tìm từ tiếng Anh, từ đồng nghĩa hoặc nghĩa tiếng Việt..." class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-primary-500">
+                        </div>
                             <button onclick="ck1GlossaryFlashcardMode=!ck1GlossaryFlashcardMode; ck1GlossaryCardFlipped=false; renderCK1Vocab();" class="px-4 py-2 rounded-xl text-xs font-bold shadow-sm transition ${ck1GlossaryFlashcardMode ? 'bg-slate-800 text-white dark:bg-slate-700' : 'bg-gradient-to-r from-primary-600 to-blue-600 text-white'}">
                                 <i class="fa-solid ${ck1GlossaryFlashcardMode ? 'fa-table' : 'fa-layer-group'} mr-1.5"></i>
                                 ${ck1GlossaryFlashcardMode ? 'Xem dạng Bảng từ vựng' : 'Học Flashcard 3D lật thẻ'}
@@ -3004,10 +3089,43 @@ wear off|/weər ɒf/|phr v|fade away, subside, diminish|giảm dần, hết tác
 
         function renderCK1GlossaryFlashcard(words) {
             if (!words.length) return `<p class="text-center py-8 text-slate-500">Không tìm thấy từ nào phù hợp.</p>`;
-            const card = words[ck1GlossaryCardIdx];
+
+            const isSplit = words.length > FC_SPLIT_THRESHOLD;
+            const totalParts = isSplit ? Math.ceil(words.length / FC_PART_SIZE) : 1;
+            if (ck1GlossaryPart >= totalParts) ck1GlossaryPart = 0;
+
+            const partWords = isSplit
+                ? words.slice(ck1GlossaryPart * FC_PART_SIZE, (ck1GlossaryPart + 1) * FC_PART_SIZE)
+                : words;
+
+            if (ck1GlossaryCardIdx >= partWords.length) ck1GlossaryCardIdx = 0;
+            const card = partWords[ck1GlossaryCardIdx];
+
             return `
+                ${isSplit ? `
+                    <div class="mb-4 p-3 rounded-2xl bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-200/80 dark:border-indigo-900">
+                        <div class="text-xs font-bold text-indigo-800 dark:text-indigo-300 mb-2">
+                            <i class="fa-solid fa-scissors mr-1.5"></i>Chia thành ${totalParts} phần (tối đa ${FC_PART_SIZE} từ/phần)
+                        </div>
+                        <div class="flex flex-wrap gap-1.5 max-h-28 overflow-y-auto pr-1">
+                            ${Array.from({ length: totalParts }, (_, pIdx) => {
+                                const start = pIdx * FC_PART_SIZE;
+                                const end = Math.min(start + FC_PART_SIZE, words.length);
+                                const isActive = ck1GlossaryPart === pIdx;
+                                return `
+                                    <button onclick="ck1GlossaryPart=${pIdx}; ck1GlossaryCardIdx=0; ck1GlossaryCardFlipped=false; renderCK1Vocab();" class="px-2.5 py-1 rounded-lg text-xs font-bold border transition ${isActive ? 'bg-primary-600 text-white border-primary-600 shadow-sm' : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-primary-400'}">
+                                        Phần ${pIdx + 1} <span class="opacity-75 text-[10px]">(${start + 1}–${end})</span>
+                                    </button>
+                                `;
+                            }).join('')}
+                        </div>
+                    </div>
+                ` : ''}
+
                 <div class="max-w-lg mx-auto py-4">
-                    <div class="text-center text-xs font-bold text-slate-500 mb-3">Thẻ ${ck1GlossaryCardIdx + 1} / ${words.length}</div>
+                    <div class="text-center text-xs font-bold text-slate-500 mb-3">
+                        ${isSplit ? `Phần ${ck1GlossaryPart + 1}/${totalParts} • ` : ''}Thẻ ${ck1GlossaryCardIdx + 1} / ${partWords.length}
+                    </div>
                     <div class="perspective-1000 w-full h-72 cursor-pointer select-none" onclick="ck1GlossaryCardFlipped=!ck1GlossaryCardFlipped; document.getElementById('ck1-fc-inner').classList.toggle('rotate-y-180', ck1GlossaryCardFlipped);">
                         <div id="ck1-fc-inner" class="relative w-full h-full transform-style-3d ${ck1GlossaryCardFlipped ? 'rotate-y-180' : ''}">
                             <div class="absolute inset-0 backface-hidden bg-slate-50 dark:bg-slate-800 rounded-3xl border-2 border-slate-200 dark:border-slate-700 p-6 flex flex-col items-center justify-center text-center shadow-md">
@@ -3029,13 +3147,13 @@ wear off|/weər ɒf/|phr v|fade away, subside, diminish|giảm dần, hết tác
                         </div>
                     </div>
                     <div class="flex items-center justify-between gap-3 mt-5">
-                        <button onclick="ck1GlossaryCardIdx=(ck1GlossaryCardIdx-1+${words.length})%${words.length}; ck1GlossaryCardFlipped=false; renderCK1Vocab();" class="flex-1 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 font-bold text-sm">
+                        <button onclick="ck1GlossaryCardIdx=(ck1GlossaryCardIdx-1+${partWords.length})%${partWords.length}; ck1GlossaryCardFlipped=false; renderCK1Vocab();" class="flex-1 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 font-bold text-sm">
                             <i class="fa-solid fa-arrow-left mr-1"></i> Thẻ trước
                         </button>
-                        <button onclick="ck1GlossaryCardIdx=Math.floor(Math.random()*${words.length}); ck1GlossaryCardFlipped=false; renderCK1Vocab();" class="px-4 py-2.5 rounded-xl bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300 font-bold text-sm" title="Ngẫu nhiên">
+                        <button onclick="ck1GlossaryCardIdx=Math.floor(Math.random()*${partWords.length}); ck1GlossaryCardFlipped=false; renderCK1Vocab();" class="px-4 py-2.5 rounded-xl bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300 font-bold text-sm" title="Ngẫu nhiên trong phần này">
                             <i class="fa-solid fa-shuffle"></i>
                         </button>
-                        <button onclick="ck1GlossaryCardIdx=(ck1GlossaryCardIdx+1)%${words.length}; ck1GlossaryCardFlipped=false; renderCK1Vocab();" class="flex-1 py-2.5 rounded-xl bg-primary-600 text-white font-bold text-sm">
+                        <button onclick="ck1GlossaryCardIdx=(ck1GlossaryCardIdx+1)%${partWords.length}; ck1GlossaryCardFlipped=false; renderCK1Vocab();" class="flex-1 py-2.5 rounded-xl bg-primary-600 text-white font-bold text-sm">
                             Thẻ tiếp <i class="fa-solid fa-arrow-right ml-1"></i>
                         </button>
                     </div>
